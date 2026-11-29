@@ -1,0 +1,16 @@
+{
+ "line": "katex-verify",
+ "state": "held",
+ "by": "claude-code",
+ "instance": "c1ecc136",
+ "session": "5e20c5",
+ "since": "2026-11-29T14:51Z",
+ "until": "2026-11-29T15:51Z",
+ "branch": "work/katex-verify",
+ "paths": [
+  "src/texmine/js/",
+  "src/texmine/verify.py",
+  "tests/test_katex_parity.py",
+  ".github/workflows/"
+ ]
+}

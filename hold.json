@@ -1,6 +1,6 @@
 {
  "line": "skill-cold-start",
- "state": "held",
+ "state": "released",
  "by": "claude-code",
  "instance": "86f1e1f7",
  "session": "249382",
@@ -9,5 +9,6 @@
  "branch": "work/skill-cold-start",
  "paths": [
   "skills/"
- ]
+ ],
+ "released": "2026-11-29T23:10Z"
 }

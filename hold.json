@@ -1,6 +1,6 @@
 {
  "line": "incident--2026-11-29T150326Z-a938fa.md",
- "state": "held",
+ "state": "released",
  "by": "claude-code",
  "instance": "4b3b94fa",
  "session": "7ea35e",
@@ -9,5 +9,6 @@
  "branch": "work/incident--2026-11-29T150326Z-a938fa.md",
  "paths": [
   "incidents/review-2026-11-29T150326Z-a938fa.md"
- ]
+ ],
+ "released": "2026-11-29T22:41Z"
 }

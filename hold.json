@@ -1,15 +1,21 @@
 {
  "line": "adversarial-corpus",
- "state": "released",
+ "state": "held",
  "by": "claude-code",
- "instance": "c1ecc136",
- "session": "e7478a",
- "since": "2026-11-29T14:51Z",
- "until": "2026-11-29T15:51Z",
+ "instance": "d50ad6e1",
+ "session": "0cdfdd",
+ "since": "2026-11-29T22:41Z",
+ "until": "2026-11-29T23:41Z",
  "branch": "work/adversarial-corpus",
  "paths": [
   "tests/fixtures/adversarial/",
   "tests/test_adversarial_corpus.py"
  ],
- "released": "2026-11-29T14:56Z"
+ "took_over": {
+  "by": "claude-code",
+  "session": "e7478a",
+  "until": "2026-11-29T15:51Z",
+  "state": "released",
+  "branch": "work/adversarial-corpus"
+ }
 }

@@ -6,7 +6,7 @@ import os
 import pytest
 
 from texmine import catalog, document
-from texmine.macros import Macro, from_definition, load_site
+from texmine.macros import Macro, define, from_definition, load_site
 from texmine.plan import _wants_equation_gloss
 from texmine.render import annotate_tex, strip_annotations
 from texmine.symbols import mine
@@ -17,7 +17,9 @@ FIX = os.path.join(os.path.dirname(__file__), "fixtures", "macros")
 
 def _fams(tex: str, macros: dict | None = None) -> dict[str, list[str | None]]:
     tree = parse(tex, macros)
-    local = {**(macros or {}), **{m.name: m for m in definitions(tree)}}
+    local = dict(macros or {})
+    for m in definitions(tree):
+        define(local, m)
     occs, _ = mine("s1", tex, tree, [0], [0], local)
     out: dict[str, list[str | None]] = {}
     for o in occs:
@@ -185,3 +187,25 @@ def test_katex_builtin_table_neither_shadows_builtins_nor_drifts_from_katex():
         katex = {a.replace("\\\\", "\\"): b.replace("\\\\", "\\")
                  for a, b in re.findall(r'defineMacro\("(\\\\[A-Za-z]+)",\s*"([^"]*)"\)', fh.read())}
     assert {k: katex.get(k) for k in KATEX_BUILTINS} == KATEX_BUILTINS
+
+
+def test_providecommand_never_replaces_an_existing_name():
+    # KaTeX 0.16.22 renders all four as the comment says (checked by rendering, latex-macros review)
+    assert _fams(r"\providecommand{\R}{\mathcal{R}} x \in \R")["\\mathbb{R}"] == ["\\R"]  # KaTeX's alias wins
+    assert _fams(r"\newcommand{\Q}{\mathbb{Q}}\providecommand{\Q}{\mathcal{Q}} \Q") == {"\\mathbb{Q}": ["\\Q"]}
+    assert _fams(r"\providecommand{\alpha}{\mathcal{A}} \alpha") == {"\\alpha": [None]}  # a primitive
+    assert _fams(r"\providecommand{\Q}{\mathcal{Q}} \Q") == {"\\mathcal{Q}": ["\\Q"]}  # fresh: defined
+    site = {"\\R": Macro("\\R", 0, "\\mathcal{R}", origin="site")}
+    assert _fams(r"\providecommand{\R}{\mathbb{R}} \R", site) == {"\\mathcal{R}": ["\\R"]}  # site config first
+    # the parser agrees: a skipped \providecommand does not change the arity of what it shadows
+    t = {"\\abs": Macro("\\abs", 1, "\\left|#1\\right|")}
+    assert _fams(r"\providecommand{\abs}{A} \abs{x}", t) == {"x": [None]}
+
+
+def test_catalog_lists_only_definitions_that_took(tmp_path):
+    p = tmp_path / "p.md"
+    p.write_text("Let $\\providecommand{\\R}{\\mathcal{R}}\\providecommand{\\Q}{\\mathbb{Q}}$ and $x \\in \\R, q \\in \\Q$.\n")
+    cat = catalog.build(document.load(str(p)))
+    assert cat["spans"][0]["defines"] == ["\\Q"] and cat["spans"][0]["defines_only"]
+    assert cat["macros"]["\\Q"]["provide"] is True and "\\R" not in cat["macros"]
+    assert cat["families"]["\\mathbb{R}"]["macros"] == ["\\R"] and "\\mathcal{R}" not in cat["families"]

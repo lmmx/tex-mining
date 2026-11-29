@@ -62,6 +62,7 @@ class Macro:
     default: str | None = None  # default of an optional first argument (\newcommand[n][default])
     origin: str = "document"  # document | site
     supported: bool = True  # False: a definition we recognise but will not expand (delimited \def)
+    provide: bool = False  # \providecommand: defines the name only if nothing already does
 
     def expand(self, args: list[str]) -> str:
         """Substitute ``args`` (canonical TeX, already braced or atomic) for ``#1``…``#n``."""
@@ -71,7 +72,10 @@ class Macro:
         return re.sub(r"#([1-9])", sub, self.body)
 
     def to_dict(self) -> dict:
-        return asdict(self)
+        d = asdict(self)
+        if not d["provide"]:
+            del d["provide"]  # the catalogue's macro rows keep their shape for ordinary definitions
+        return d
 
 
 def arity(body: str) -> int:
@@ -94,7 +98,7 @@ def from_definition(cmd: str, name: str, spec: str, body: str) -> Macro | None:
         opts = re.findall(r"\[([^\]]*)\]", spec)
         n = int(opts[0]) if opts and opts[0].strip().isdigit() else 0
         default = opts[1] if len(opts) > 1 else None
-        return Macro(name, n, body, default=default)
+        return Macro(name, n, body, default=default, provide=cmd == "\\providecommand")
     # \def family: parameter text must be exactly #1#2...#n to be undelimited
     p = re.sub(r"\s+", "", spec)
     if p == "":
@@ -125,6 +129,27 @@ def load_site(path_or_obj: str | dict) -> dict[str, Macro]:
             continue
         out[name] = Macro(name, int(n) if isinstance(n, int) else arity(body), body, origin="site")
     return out
+
+
+def is_defined(name: str, table: dict[str, Macro]) -> bool:
+    """Whether ``name`` already means something before a definition is applied: an earlier or
+    site macro, one of KaTeX's own aliases, or a command texmine's builtin tables know. KaTeX's
+    check also covers every function it implements; commands texmine does not know are a residual
+    gap (a ``\\providecommand`` of one is applied)."""
+    from . import builtin  # local: builtin is a leaf table, imported lazily to keep this module light
+    return (name in table or name in KATEX_BUILTINS or builtin.lookup(name) is not None
+            or builtin.is_letterlike(name))
+
+
+def define(table: dict[str, Macro], m: Macro) -> bool:
+    """Apply one definition to ``table`` in place, as KaTeX and LaTeX do; return whether it took.
+
+    ``\\providecommand`` never replaces an existing name: ``\\providecommand{\\R}{\\mathcal{R}}``
+    on a KaTeX page still renders (and so still means) ``\\mathbb{R}``."""
+    if m.provide and is_defined(m.name, table):
+        return False
+    table[m.name] = m
+    return True
 
 
 def katex_builtins() -> dict[str, Macro]:

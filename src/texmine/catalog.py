@@ -15,7 +15,7 @@ from dataclasses import asdict
 
 from . import builtin, defmine
 from .document import Document, load, prose_with_placeholders, render_placeholders, sentences
-from .macros import table_summary
+from .macros import define, table_summary
 from .symbols import mine
 from .texparse import TexParseError, canon, definitions, parse
 
@@ -85,9 +85,10 @@ def build(doc: Document) -> dict:
             continue
         defs = definitions(tree)
         if defs:
-            table = {**table, **{m.name: m for m in defs}}
-            defined_in.update({m.name: sp.id for m in defs})
-            row["defines"] = [m.name for m in defs]
+            table = dict(table)
+            took = [m.name for m in defs if define(table, m)]  # a \providecommand of a known name is a no-op
+            defined_in.update({k: sp.id for k in took})
+            row["defines"] = took
         o, x = mine(sp.id, sp.tex, tree, occ_counter, sub_counter, table)
         if defs and not o:
             row["defines_only"] = True  # a macro preamble: nothing to annotate or gloss

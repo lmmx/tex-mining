@@ -20,7 +20,7 @@ from __future__ import annotations
 from collections.abc import Iterator
 from dataclasses import dataclass, field
 
-from .macros import DEF_CMDS, Macro, from_definition
+from .macros import DEF_CMDS, Macro, define, from_definition
 
 __all__ = ["Node", "TexParseError", "parse", "canon", "walk", "definitions"]
 
@@ -379,7 +379,7 @@ class _Parser:
             body = self.read_raw_group(as_node=True)
         mac = from_definition(cmd, name_node.text, spec, body.text)
         if mac is not None:
-            self.macros[mac.name] = mac
+            define(self.macros, mac)
         return Node("cmd", t.start, body.end, name=cmd, args=[name_node, body], text=spec)
 
     def parse_env_body(self, env: str, start: int) -> Node:

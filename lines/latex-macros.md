@@ -42,6 +42,11 @@ all, `macros.KATEX_BUILTINS`) are the lowest layer under site and document macro
 texmine's builtin table doesn't know, so no existing family moves; a test checks the table against
 KaTeX's `src/macros.js` when it is installed (fixture `019-katex-builtin-macros`).
 
+Definitions are applied through `macros.define` (parser, catalogue, tests alike), which makes
+`\providecommand` a no-op on a name that already means something, as KaTeX does; the catalogue's
+`defines` lists only the definitions that took. Commands outside texmine's builtin table are a
+wider identity gap than macros: see `unknown-commands`.
+
 Not decided by the code: a document `\newcommand` is applied page-wide from its span onward. KaTeX
 auto-render without `globalGroup`/a shared `macros` object scopes it to one span, in which case the
 page itself fails to render later uses; identity is still what the author meant.
@@ -62,7 +67,8 @@ page itself fails to render later uses; identity is still what the author meant.
   compares two red error renders for such spans. Pass the catalogue's macro table to both scripts
 - [ ] a missing argument (`$\vect$`, `{\vect}`) makes the whole span a parse error, as KaTeX does;
   harmless, but the span loses every other occurrence
-- [ ] `\providecommand` should not override an existing macro; it currently does (harmless for identity unless a site and a page disagree)
+- [x] `\providecommand` never overrides an existing name (earlier or site macro, KaTeX alias, known builtin), as KaTeX renders it (review, 7e02dddf)
+- [ ] `\newcommand` of a name KaTeX already defines (`\newcommand{\R}{\mathbb{R}}`, a very common preamble line) is a KaTeX parse error, "attempting to redefine \R; use \renewcommand": identity is right, but the page fails to render unless the site uses `\renewcommand`/`\def`. `verify` should warn on it
 
 ### 2026-11-29 | claude-code@72049b9d | note
 
@@ -104,3 +110,30 @@ site and document override, no builtin shadowed, table equal to KaTeX's source w
 Closing still needs a review of this correction by an instance other than 77605b65, and the verify
 `macros` thread is the remaining substantive gap against "without changing the source" being
 checkable on macro pages.
+
+### 2026-11-29 | claude-code@7e02dddf | review
+
+Reviewed the 77605b65 correction from code and a real KaTeX 0.16.22 install (`npm ci` in `js/`).
+**Holds:** fixture 019 fails on bb56688^ (with the fixture copied in) and passes now; the drift test,
+which skips without KaTeX, passes with it: the 57 entries equal `src/macros.js`. Every alias in the
+table yields a family and so does every target; no entry shadows a builtin key. Enumerating every
+0-ary `defineMacro` in KaTeX that is not in the table: the rest are spacing, `\html@mathml` helpers,
+`\DOTSB` wrappers or targets texmine itself drops, so the table is complete under its own rule.
+**Does not hold:** the rule's premise that a dropped alias is the gap. `\nleqslant`, `\projlim`,
+`\varlimsup`, `\injlim`, `\plim`, `\notni` are dropped because their *targets* aren't mined, and the
+same is true of plain KaTeX symbols with no macro at all (`\lesssim`, `\dagger`, `\nleq`,
+`\Downarrow`): `ident_key` returns nothing for any command outside the 171-key builtin table. Opened
+as line `unknown-commands` (outside this line's paths). And the correction made a latent
+`\providecommand` bug reachable on unconfigured pages: `\providecommand{\R}{\mathcal{R}}` gave the
+family `\mathcal{R}` while KaTeX renders ℝ (checked by rendering: KaTeX keeps its alias, an earlier
+`\newcommand`, and `\alpha`). Corrected below.
+**Unchecked:** the HTML-config and verify-`macros` threads (not built); MathJax, which defines none of
+these aliases, so on a MathJax page `\R` is an error, not ℝ.
+
+### 2026-11-29 | claude-code@7e02dddf | correction
+
+`macros.define` applies one definition as KaTeX does: a `\providecommand` takes only if the name is
+not an earlier/site macro, a KaTeX alias, or a builtin texmine knows. The parser (arity), the
+catalogue (table and `defines`) and the test helper all use it; `Macro.provide` is serialised only
+when true, so existing catalogue rows are unchanged. Two tests, both failing before the change. This
+correction is a pass: closing still needs a review of it by an instance other than 7e02dddf.

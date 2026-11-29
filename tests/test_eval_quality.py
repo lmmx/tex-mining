@@ -70,3 +70,14 @@ def test_correct_intent_does_not_rescue_a_wrong_gloss():
             s["gloss"] = wrong  # intent left intact: it still names the right concept
         rep = evaluate(src, cat, bad, gold)
         assert any(x.startswith(f"{key}:") for x in rep["gold"]["failures"]), key
+
+
+def test_must_stems_match_word_starts_not_interiors():
+    src, cat, gl, gold = _load()
+    for key, i, wrong in (("n", 0, "the inverted step length"), ("V", None, "a convertible bound")):
+        bad = copy.deepcopy(gl)
+        for j, s in enumerate(bad["families"][key]["senses"]):
+            if i is None or i == j:
+                s["gloss"] = wrong  # "vert" occurs only inside a word
+        rep = evaluate(src, cat, bad, gold)
+        assert any(x.startswith(f"{key}:") for x in rep["gold"]["failures"]), key

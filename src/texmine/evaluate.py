@@ -12,8 +12,9 @@ Two layers:
    - ``senses``: the number of senses (the overloading test);
    - ``scopes``: which sections each sense covers;
    - ``defined_at``: acceptable definition spans (any-of);
-   - ``must``: groups of alternatives, each needing at least one hit in what the symbol *is*
-     (gloss, template, variants), never satisfied by the intent alone;
+   - ``must``: groups of alternatives (stems, matched at the start of a word), each needing at
+     least one hit in what the symbol *is* (gloss, template, variants), never satisfied by the
+     intent alone;
    - ``per_sense``: ``{scope, must}`` for overloaded symbols: the sense with exactly that scope must
      hit each group (catches readings swapped between sections);
    - ``must_not``: words that betray a wrong reading, checked against what the symbol *is* (gloss,
@@ -64,8 +65,10 @@ def grounding(text: str, vocab: set[str]) -> tuple[float, list[str]]:
 
 
 def _hit(group: list[str], text: str) -> bool:
+    """One alternative of the group starts a word of ``text``. Alternatives are stems ("probab",
+    "vert"), so they match word *starts*, never word interiors: "inverted" must not satisfy "vert"."""
     t = text.lower()
-    return any(g.lower() in t for g in group)
+    return any(re.search(r"(?<![a-z])" + re.escape(g.lower()), t) for g in group)
 
 
 def evaluate(source: str, cat: dict, gl: dict, gold: dict | None = None) -> dict:

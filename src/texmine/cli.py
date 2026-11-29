@@ -203,17 +203,36 @@ def cmd_render(a) -> int:
     out = a.output or re.sub(r"(\.\w+)$", r".annotated\1", a.doc)
     r = render(a.doc, wd, out=out, display=tuple(a.display.split(",")), backend=a.backend,
                assets=a.assets, assets_url=a.assets_url, wrap_scripts=a.wrap_scripts,
-               operators=a.operators, mentions=a.mentions)
+               operators=a.operators, mentions=a.mentions,
+               data_file=a.data_file, data_url=a.data_url)
     print(f"{r['edits']} spans rewritten, {r['wrapped']} symbol occurrences wrapped → {out}")
     if a.backend == "katex":
         print("KaTeX must allow \\htmlData: trust: (c) => c.command === '\\\\htmlData', strict: 'ignore'")
     return 0
 
 
+def cmd_marginalia(a) -> int:
+    from .document import load
+    from .marginalia import render_marginalia
+    doc = load(a.doc)
+    with open(a.asides, encoding="utf-8") as fh:
+        raw = json.load(fh)
+    asides = raw["asides"] if isinstance(raw, dict) and "asides" in raw else raw
+    rendered = render_marginalia(doc, asides, style=a.style)
+    if a.output:
+        os.makedirs(os.path.dirname(os.path.abspath(a.output)), exist_ok=True)
+        with open(a.output, "w", encoding="utf-8") as fh:
+            fh.write(rendered)
+    else:
+        sys.stdout.write(rendered)
+    return 0
+
+
 def cmd_strip(a) -> int:
+    from .marginalia import strip_marginalia
     from .render import strip_annotations
     with open(a.doc, encoding="utf-8") as fh:
-        sys.stdout.write(strip_annotations(fh.read()))
+        sys.stdout.write(strip_marginalia(strip_annotations(fh.read())))
     return 0
 
 
@@ -271,9 +290,15 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--backend", choices=["katex", "mathjax"], default="katex")
     p.add_argument("--assets", choices=["inline", "link", "none"], default="inline")
     p.add_argument("--assets-url")
+    p.add_argument("--data-file", help="write payload JSON to an external sidecar file instead of inline <script>")
+    p.add_argument("--data-url", help="URL for data-texmine-src when --data-file is used")
     p.add_argument("--wrap-scripts", action="store_true", help="also wrap symbols inside sub/superscripts")
     p.add_argument("--operators", action="store_true", help="also wrap relations/operators (builtin glosses)")
     p.add_argument("--mentions", action="store_true", help="wrap prose mentions like 'the graph G'")
+    p = add("marginalia", cmd_marginalia, "inject contextual marginalia / block asides from JSON")
+    p.add_argument("asides", help="JSON file containing aside entries anchored by block index")
+    p.add_argument("--style", choices=["aside-block", "tufte-html", "markdown-admonition"], default="aside-block")
+    p.add_argument("-o", "--output")
     add("strip", cmd_strip, "remove texmine annotations from a rendered document (prints to stdout)")
     p = add("verify", cmd_verify, "KaTeX-render every annotated span; optional pixel parity (needs Node)")
     p.add_argument("--annotated", help="annotated document (default: <doc>.annotated.<ext>)")

@@ -27,10 +27,10 @@ pixel parity at scale, the MathJax backend, screen-reader behaviour.
 - [x] `assets/texmine.{js,css}`: tooltip + breadcrumb, keyboard via equation container (KaTeX HTML is aria-hidden), margin, legend, nomenclature
 - [x] postrender mode for sites that pre-render KaTeX (re-render via Node, swap by annotation TeX)
 - [x] round-trip strip test
-- [ ] postrender invariant test: re-scan output, strip annotation TeX, compare to source TeX (`verify` covers source mode only)
+- [x] postrender invariant test: re-scan output, strip annotation TeX, compare to source TeX (`tests/test_render_extras.py`)
 - [ ] a screen-reader pass (VoiceOver/NVDA) on the equation-container keyboard model
-- [ ] `--data file` for sites that strip inline `<script>` in Markdown
-- [ ] reconcile with tex_mining's `renderers/` (see engine-convergence): its `<button>` triggers vs this aria-hidden-aware container model
+- [x] `--data-file` / `--data-url` external JSON sidecar for sites that strip inline `<script>` in Markdown
+- [x] reconcile with tex_mining's `renderers/`: adopted `texmine`'s aria-hidden-aware container keyboard model, ported cross-document family highlighting (`.tm-same-fam`) into `texmine.{js,css}`, and ported insertion-only marginalia (`src/texmine/marginalia.py`, `texmine marginalia`, `skills/tex-marginalia`)
 
 ### 2026-11-29 | claude-code | pass
 
@@ -40,4 +40,14 @@ tex_mining's `katex-gotchas.md`: symbols stay *non-focusable*, because KaTeX's H
 `aria-hidden` and focusable descendants of aria-hidden content are an accessibility fault.
 The equation container takes focus instead, and arrow keys walk its symbols. This wants an
 adversarial reading.
+
+### 2026-11-29 | antigravity | pass
+
+Added `--data-file` / `--data-url` external JSON sidecar support (`render.py`, `cli.py`,
+`texmine.js` `data-texmine-src`), IDE-style cross-document symbol family highlighting
+(`.tm-same-fam` in `texmine.{js,css}`), insertion-only marginalia rendering
+(`src/texmine/marginalia.py`, `texmine marginalia` supporting `aside-block`, `tufte-html`, and
+`markdown-admonition` with byte-for-byte `strip_marginalia`), and retargeted
+`skills/tex-marginalia/SKILL.md` onto the unified `texmine` CLI. Verified with `node --check`
+on `texmine.js`, postrender strip invariant test, `pytest -q`, and `ruff check .`.
 

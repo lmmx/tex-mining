@@ -311,16 +311,27 @@ def asset(name: str) -> str:
     return resources.files("texmine").joinpath("assets", name).read_text(encoding="utf-8")
 
 
-def _data_block(payload: dict, assets: str, assets_url: str | None) -> str:
-    data = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    lines = [f"<!-- {MARK}:begin -->", f'<script type="application/json" id="texmine-data">{data}</script>']
+def _data_block(
+    payload: dict,
+    assets: str,
+    assets_url: str | None,
+    *,
+    data_url: str | None = None,
+) -> str:
+    lines = [f"<!-- {MARK}:begin -->"]
+    if data_url is None:
+        data = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+        lines.append(f'<script type="application/json" id="texmine-data">{data}</script>')
     if assets == "inline":
         lines.append(f"<style>{asset('texmine.css')}</style>")
-        lines.append(f"<script>{asset('texmine.js')}</script>")
+        src_attr = f' data-texmine-src="{html.escape(data_url, quote=True)}"' if data_url else ""
+        lines.append(f"<script{src_attr}>{asset('texmine.js')}</script>")
     elif assets == "link":
         base = (assets_url or "").rstrip("/")
-        lines.append(f'<link rel="stylesheet" href="{base}/texmine.css">')
-        lines.append(f'<script src="{base}/texmine.js" defer></script>')
+        prefix = f"{base}/" if base else ""
+        lines.append(f'<link rel="stylesheet" href="{prefix}texmine.css">')
+        src_attr = f' data-texmine-src="{html.escape(data_url, quote=True)}"' if data_url else ""
+        lines.append(f'<script src="{prefix}texmine.js"{src_attr} defer></script>')
     lines.append(f"<!-- {MARK}:end -->")
     return "\n" + "\n".join(lines) + "\n"
 
@@ -330,7 +341,7 @@ def _data_block(payload: dict, assets: str, assets_url: str | None) -> str:
 def render(path: str, wd: str, out: str | None = None, display: tuple[str, ...] = ("tooltip",),
            backend: str = "katex", assets: str = "inline", assets_url: str | None = None,
            wrap_scripts: bool = False, operators: bool = False, mentions: bool = False,
-           prerender: bool = True) -> dict:
+           prerender: bool = True, data_file: str | None = None, data_url: str | None = None) -> dict:
     cat = load_catalog(wd)
     gl = load_glossary(wd)
     doc = load(path)
@@ -398,7 +409,14 @@ def render(path: str, wd: str, out: str | None = None, display: tuple[str, ...] 
     payload = build_payload(cat, gl, wrapped, list(display))
     if prerender:
         payload["h"] = prerender_fragments(payload)
-    block = _data_block(payload, assets, assets_url)
+    resolved_data_url = data_url
+    if data_file:
+        os.makedirs(os.path.dirname(os.path.abspath(data_file)), exist_ok=True)
+        with open(data_file, "w", encoding="utf-8") as fh:
+            json.dump(payload, fh, ensure_ascii=False, separators=(",", ":"))
+        if resolved_data_url is None:
+            resolved_data_url = os.path.basename(data_file)
+    block = _data_block(payload, assets, assets_url, data_url=resolved_data_url)
     body_close = text.lower().rfind("</body>") if doc.fmt == "html" else -1
     if body_close >= 0:
         text = text[:body_close] + block + text[body_close:]

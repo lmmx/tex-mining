@@ -12,10 +12,17 @@
  */
 (function () {
   "use strict";
+  var curScript = document.currentScript;
   var el = document.getElementById("texmine-data");
-  if (!el) return;
-  var D;
-  try { D = JSON.parse(el.textContent); } catch (e) { return; }
+  if (el) {
+    try { init(JSON.parse(el.textContent)); } catch (e) { return; }
+  } else if (curScript && curScript.getAttribute("data-texmine-src")) {
+    fetch(curScript.getAttribute("data-texmine-src"))
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status)); })
+      .then(init)
+      .catch(function () {});
+  }
+  function init(D) {
   var modes = D.display || ["tooltip"];
   var has = function (m) { return modes.indexOf(m) >= 0; };
 
@@ -101,6 +108,20 @@
   document.body.appendChild(tip);
   var current = null, pinned = false, levels = [], li = 0;
 
+  function clearSameFam() {
+    document.querySelectorAll(".tm-same-fam").forEach(function (x) { x.classList.remove("tm-same-fam"); });
+  }
+  function highlightSameFam(famKey) {
+    clearSameFam();
+    if (!famKey) return;
+    document.querySelectorAll("[data-tm-o]").forEach(function (el) {
+      var o = D.o[el.getAttribute("data-tm-o")];
+      if (o && D.f[o[0]] && D.f[o[0]].k === famKey) el.classList.add("tm-same-fam");
+    });
+    document.querySelectorAll(".tm-mention").forEach(function (el) {
+      if (el.getAttribute("data-tm-f") === famKey) el.classList.add("tm-same-fam");
+    });
+  }
   function show(node, lvls) {
     levels = (lvls || levelsOf(node)).filter(function (n) { var d = describe(n); return d && (d.gloss || d.intent); });
     if (levels.indexOf(node) < 0) { if (!pinned) hide(); return; }
@@ -108,6 +129,7 @@
     var d = describe(node);
     if (!d || (!d.gloss && !d.intent)) { if (!pinned) hide(); return; }
     document.querySelectorAll(".tm-active").forEach(function (x) { x.classList.remove("tm-active"); });
+    highlightSameFam(d.fam ? d.fam.k : null);
     node.classList.add("tm-active");
     current = node;
     var h = "";
@@ -152,6 +174,7 @@
     tip.hidden = true;
     pinned = false;
     if (current) current.classList.remove("tm-active");
+    clearSameFam();
     current = null;
   }
   function jump(spanId) {
@@ -246,5 +269,6 @@
       return "<tr><td>" + tex(f.k) + "</td><td>" + s + "</td><td>" + esc((f.sec || []).filter(Boolean)[0] || "") + link + "</td></tr>";
     });
     host.innerHTML = "<h2>Notation</h2><table class=\"tm-nomenclature\"><thead><tr><th>symbol</th><th>meaning</th><th>introduced</th></tr></thead><tbody>" + rows.join("") + "</tbody></table>";
+  }
   }
 })();

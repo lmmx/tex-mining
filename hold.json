@@ -1,11 +1,11 @@
 {
  "line": "swarm-machinery",
- "state": "released",
+ "state": "held",
  "by": "claude-code",
- "instance": "72049b9d",
- "session": "5e4380",
- "since": "2026-11-29T15:03Z",
- "until": "2026-11-29T16:03Z",
+ "instance": "055a91f8",
+ "session": "7ab6e3",
+ "since": "2026-11-29T22:41Z",
+ "until": "2026-11-29T23:41Z",
  "branch": "work/swarm-machinery",
  "paths": [
   "tools/swarm.py",
@@ -22,10 +22,9 @@
  ],
  "took_over": {
   "by": "claude-code",
-  "session": "39f5ab",
-  "until": "2026-11-29T15:48Z",
+  "session": "5e4380",
+  "until": "2026-11-29T16:03Z",
   "state": "released",
   "branch": "work/swarm-machinery"
- },
- "released": "2026-11-29T15:04Z"
+ }
 }

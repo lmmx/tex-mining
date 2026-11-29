@@ -30,6 +30,29 @@ DEF_CMDS = NEWCOMMANDS | DEFS | OPERATOR_DEFS | {"\\let"}
 
 MAX_DEPTH = 16  # nested expansion limit (guards \def\a{\a})
 
+# KaTeX's own 0-ary alias macros (katex/src/macros.js, 0.16.22) whose name texmine's builtin table
+# does not know and whose target it does: a page can write \R or \infin with no macro config at
+# all, and KaTeX renders them. Without this layer they were dropped from the catalogue entirely.
+# The lowest layer: site and document macros override it. Identity only, like every macro here.
+KATEX_BUILTINS: dict[str, str] = {
+    "\\dotsb": "\\cdots", "\\dotsm": "\\cdots", "\\colonequals": "\\coloneqq",
+    "\\equalscolon": "\\eqqcolon", "\\darr": "\\downarrow", "\\lang": "\\langle", "\\rang": "\\rangle",
+    "\\uarr": "\\uparrow", "\\N": "\\mathbb{N}", "\\R": "\\mathbb{R}", "\\Z": "\\mathbb{Z}",
+    "\\alef": "\\aleph", "\\alefsym": "\\aleph", "\\Alpha": "\\mathrm{A}", "\\Beta": "\\mathrm{B}",
+    "\\bull": "\\bullet", "\\Chi": "\\mathrm{X}", "\\cnums": "\\mathbb{C}", "\\Complex": "\\mathbb{C}",
+    "\\empty": "\\emptyset", "\\Epsilon": "\\mathrm{E}", "\\Eta": "\\mathrm{H}", "\\exist": "\\exists",
+    "\\harr": "\\leftrightarrow", "\\hArr": "\\Leftrightarrow", "\\Harr": "\\Leftrightarrow",
+    "\\image": "\\Im", "\\infin": "\\infty", "\\Iota": "\\mathrm{I}", "\\isin": "\\in",
+    "\\Kappa": "\\mathrm{K}", "\\larr": "\\leftarrow", "\\lArr": "\\Leftarrow",
+    "\\Larr": "\\Leftarrow", "\\lrarr": "\\leftrightarrow", "\\lrArr": "\\Leftrightarrow",
+    "\\Lrarr": "\\Leftrightarrow", "\\Mu": "\\mathrm{M}", "\\natnums": "\\mathbb{N}",
+    "\\Nu": "\\mathrm{N}", "\\Omicron": "\\mathrm{O}", "\\plusmn": "\\pm", "\\rarr": "\\rightarrow",
+    "\\rArr": "\\Rightarrow", "\\Rarr": "\\Rightarrow", "\\real": "\\Re", "\\reals": "\\mathbb{R}",
+    "\\Reals": "\\mathbb{R}", "\\Rho": "\\mathrm{P}", "\\sdot": "\\cdot", "\\sub": "\\subset",
+    "\\sube": "\\subseteq", "\\supe": "\\supseteq", "\\Tau": "\\mathrm{T}", "\\thetasym": "\\vartheta",
+    "\\weierp": "\\wp", "\\Zeta": "\\mathrm{Z}"
+}
+
 
 @dataclass
 class Macro:
@@ -102,6 +125,10 @@ def load_site(path_or_obj: str | dict) -> dict[str, Macro]:
             continue
         out[name] = Macro(name, int(n) if isinstance(n, int) else arity(body), body, origin="site")
     return out
+
+
+def katex_builtins() -> dict[str, Macro]:
+    return {k: Macro(k, 0, v, origin="katex") for k, v in KATEX_BUILTINS.items()}
 
 
 def table_summary(table: dict[str, Macro]) -> dict[str, dict]:

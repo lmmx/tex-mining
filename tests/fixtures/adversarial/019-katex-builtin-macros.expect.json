@@ -1,0 +1,7 @@
+{
+  "description": "KaTeX defines \\R, \\reals, \\N, \\Z, \\isin, \\empty, \\rarr, \\infin, \\Alpha (and ~50 more aliases) itself, so a page with no macro configuration renders them. They resolve to their expansion's family (\\R and \\mathbb{R} are one family) instead of being dropped as unknown commands.",
+  "parse_errors": 0,
+  "display_count": 0,
+  "must_include_symbols": ["\\mathbb{R}", "\\mathbb{N}", "\\mathbb{Z}", "\\in", "\\emptyset", "\\rightarrow", "\\infty", "\\mathrm{A}", "f", "g", "x", "n"],
+  "must_exclude_symbols": ["\\R", "\\reals", "\\N", "\\Z", "\\isin", "\\empty", "\\rarr", "\\infin", "\\Alpha"]
+}

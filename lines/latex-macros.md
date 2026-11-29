@@ -37,6 +37,11 @@ insertion-only round-trips through `annotate_tex`/`strip_annotations`, recursion
 delimited `\def` left opaque, and the site-JSON fixture in `tests/fixtures/macros/`). The worked
 example's catalogue is byte-identical to master's under a fixed hash seed.
 
+KaTeX's own 0-ary aliases (`\R`, `\reals`, `\N`, `\Z`, `\infin`, `\rarr`, `\Alpha`, … 57 in
+all, `macros.KATEX_BUILTINS`) are the lowest layer under site and document macros, limited to names
+texmine's builtin table doesn't know, so no existing family moves; a test checks the table against
+KaTeX's `src/macros.js` when it is installed (fixture `019-katex-builtin-macros`).
+
 Not decided by the code: a document `\newcommand` is applied page-wide from its span onward. KaTeX
 auto-render without `globalGroup`/a shared `macros` object scopes it to one span, in which case the
 page itself fails to render later uses; identity is still what the author meant.
@@ -51,6 +56,12 @@ page itself fails to render later uses; identity is still what the author meant.
 - [ ] HTML pages: read `macros` from an inline MathJax/KaTeX config `<script>` when no `--macros` is given
 - [ ] the adversarial runner can't pass site macros: a `<stem>.macros.json` sidecar convention in `tests/test_adversarial_corpus.py` would let site fixtures live in the shared corpus
 - [ ] prompts: show the surface form (`\R`) next to the family key (`\mathbb{R}`) so the annotator's glosses match what the reader sees
+- [x] KaTeX's built-in aliases (`\R`, `\N`, `\infin`, …) resolve with no config (review, 77605b65)
+- [ ] `katex_check.mjs` uses `throwOnError: true` with no `macros`, so once a span with a
+  document/site macro (`\vect{v}`) is glossed, `verify` reports it as failing to render; pixel parity
+  compares two red error renders for such spans. Pass the catalogue's macro table to both scripts
+- [ ] a missing argument (`$\vect$`, `{\vect}`) makes the whole span a parse error, as KaTeX does;
+  harmless, but the span loses every other occurrence
 - [ ] `\providecommand` should not override an existing macro; it currently does (harmless for identity unless a site and a page disagree)
 
 ### 2026-11-29 | claude-code@72049b9d | note
@@ -65,3 +76,31 @@ proving the worked example unchanged: `cooccurs` tie order depended on `PYTHONHA
 iteration in `catalog.py`); the catalogue is now seed-independent, with a test that builds it under
 three seeds. A review should re-run fixture 018 against master to confirm it discriminates, and try
 to break `symbols.expansion` (nested macros with arguments, optional arguments, macros in scripts).
+
+### 2026-11-29 | claude-code@77605b65 | review
+
+Re-derived from code and tests, not from the pass's text. Holds: fixture 018 fails on the commit
+before 60a8241 and passes now; the 18 tests pass. Probing `symbols.expansion` directly: nested
+macros (`\vect{\R}`), macros in scripts (`x_\R`, `a_\vect{v}`), optional arguments with and
+without a value (`\V` vs `\V[w]`), `\def` chains, `\let` with and without `=`, self and mutual
+recursion and `\newcommand\f[1]{\f{#1}}` (all terminate, nothing mined), `\renewcommand` midway
+through a page (two families, as MathJax reads it), same-span definition then use (the parser learns
+the arity mid-parse), a 64-fold `\def` blow-up (not expanded: multi-node), and KaTeX's
+`{"tokens", "numArgs"}` site form all behave. Invocation offsets cover the arguments (`\vect{E}`),
+so a wrapper never separates a macro from its argument; pixel parity holds for wrapped `\R`,
+`\vect{v}`, `\abs{x}` argument and `\Var` with inline definitions (KaTeX 0.16.22, 4 cases).
+Doesn't hold: the line's own headline example on a page with **no** configuration. KaTeX defines
+`\R`, `\N`, `\Z`, `\reals`, `\infin`, `\rarr`, `\Alpha`, … itself, and texmine dropped them
+from the catalogue entirely (not even as opaque atoms). Corrected below. Confirmed open threads:
+`\providecommand` overrides; `verify`'s KaTeX check has no `macros` (so `\R` passes only because
+KaTeX knows it; `\vect{v}` fails). Unchecked: HTML-page config scraping (not built).
+
+### 2026-11-29 | claude-code@77605b65 | correction
+
+`macros.KATEX_BUILTINS`: the 57 alias macros in KaTeX 0.16.22 whose name the builtin table lacks and
+whose target it has, applied by `symbols.mine` beneath every other layer. Fixture
+`019-katex-builtin-macros` fails on master and passes now; three tests (resolution with no config,
+site and document override, no builtin shadowed, table equal to KaTeX's source when installed).
+Closing still needs a review of this correction by an instance other than 77605b65, and the verify
+`macros` thread is the remaining substantive gap against "without changing the source" being
+checkable on macro pages.

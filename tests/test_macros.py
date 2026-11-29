@@ -153,3 +153,35 @@ def test_catalog_is_independent_of_hash_seed():
                            env={**os.environ, "PYTHONHASHSEED": seed, "PYTHONPATH": src}).stdout
             for seed in ("0", "1", "2")}
     assert len(outs) == 1
+
+
+def test_katex_builtin_aliases_resolve_without_any_config():
+    f = _fams(r"x \in \R, y \in \mathbb{R}, \infin, a \rarr b")
+    assert f["\\mathbb{R}"] == ["\\R", None]
+    assert f["\\infty"] == ["\\infin"] and f["\\rightarrow"] == ["\\rarr"]
+    assert "\\R" not in f and "\\infin" not in f
+
+
+def test_site_and_document_macros_override_katex_builtins():
+    assert _fams(r"\R", {"\\R": Macro("\\R", 0, "\\mathcal{R}")}) == {"\\mathcal{R}": ["\\R"]}
+    assert _fams(r"\renewcommand{\R}{\mathcal{R}} x \in \R")["\\mathcal{R}"] == ["\\R"]
+
+
+def test_katex_builtin_table_neither_shadows_builtins_nor_drifts_from_katex():
+    import re
+
+    from texmine import builtin
+    from texmine.macros import KATEX_BUILTINS
+    from texmine.verify import js_dir
+
+    for name, body in KATEX_BUILTINS.items():
+        assert not builtin.lookup(name), name  # never re-family a symbol texmine already knows
+        assert body.count("#") == 0, name  # 0-ary: the parser's arity is unaffected
+    d = js_dir()
+    src = os.path.join(d, "node_modules", "katex", "src", "macros.js") if d else ""
+    if not os.path.exists(src):
+        pytest.skip("KaTeX source not installed (texmine setup-js)")
+    with open(src, encoding="utf-8") as fh:
+        katex = {a.replace("\\\\", "\\"): b.replace("\\\\", "\\")
+                 for a, b in re.findall(r'defineMacro\("(\\\\[A-Za-z]+)",\s*"([^"]*)"\)', fh.read())}
+    assert {k: katex.get(k) for k in KATEX_BUILTINS} == KATEX_BUILTINS

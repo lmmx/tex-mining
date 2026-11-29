@@ -20,7 +20,7 @@ import re
 from dataclasses import dataclass, field
 
 from . import builtin
-from .macros import MAX_DEPTH, Macro
+from .macros import MAX_DEPTH, Macro, katex_builtins
 from .texparse import ACCENT_CMDS, FONT_CMDS, TEXT_CMDS, Node, TexParseError, canon, parse
 
 ARROW_X = {"\\xrightarrow", "\\xleftarrow", "\\xleftrightarrow", "\\xRightarrow", "\\xLeftarrow",
@@ -501,9 +501,13 @@ def _extract_bound_families(tree: Node, macros: dict[str, Macro] | None = None) 
     return bound
 
 
+_KATEX = katex_builtins()
+
+
 def mine(span_id: str, tex: str, tree: Node, occ_counter: list[int], sub_counter: list[int],
          macros: dict[str, Macro] | None = None) -> tuple[list[Occurrence], list[Subexpr]]:
     """``tree`` must have been parsed with the same ``macros`` (for argument arity)."""
+    macros = {**_KATEX, **(macros or {})}  # KaTeX's aliases are all 0-ary: arity is unaffected
     m = _Miner(span_id, tex, occ_counter, sub_counter, macros)
     m.visit(tree, False)
     bound_fams = _extract_bound_families(tree, macros)

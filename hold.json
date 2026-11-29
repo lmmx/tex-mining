@@ -1,6 +1,6 @@
 {
  "line": "adversarial-corpus",
- "state": "held",
+ "state": "released",
  "by": "claude-code",
  "instance": "d50ad6e1",
  "session": "0cdfdd",
@@ -17,5 +17,6 @@
   "until": "2026-11-29T15:51Z",
   "state": "released",
   "branch": "work/adversarial-corpus"
- }
+ },
+ "released": "2026-11-29T22:41Z"
 }

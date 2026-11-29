@@ -4,6 +4,7 @@ Settles lines/katex-verify.md. Needs Node + js/node_modules/katex + Playwright's
 skipped otherwise (e.g. in CI without browsers).
 """
 
+import re
 import shutil
 import subprocess
 
@@ -40,3 +41,51 @@ def test_wrappers_are_pixel_invisible():
     res = {r["id"]: r for r in _node("pixel_parity.mjs", payload)}
     bad = {k: v for k, v in res.items() if not v["same"]}
     assert not bad, bad
+
+
+# Numbered top-level environments: the leading equation marker is NOT invisible (KaTeX 0.16.22:
+# +28.2px, the equation-number column); placed right after \begin{env}{args} it is. Starred
+# forms, aligned, matrices and cases are unaffected. Evidence: lines/katex-verify.md review.
+NUMBERED = [
+    ("equation", r"\begin{equation} u = 1 \end{equation}"),
+    ("align", r"\begin{align} u &= 1 \\ v &= 2 \end{align}"),
+    ("gather", r"\begin{gather} u = 1 \end{gather}"),
+    ("alignat", r"\begin{alignat}{2} u &= 1 &\quad v &= 2 \end{alignat}"),
+]
+UNAFFECTED = [
+    ("equation*", r"\begin{equation*} u = 1 \end{equation*}"),
+    ("align*", r"\begin{align*} u &= 1 \\ v &= 2 \end{align*}"),
+    ("aligned", r"\begin{aligned} u &= 1 \end{aligned}"),
+    ("pmatrix", r"\begin{pmatrix} a & b \end{pmatrix}"),
+]
+MARK = r"\htmlData{tm-e=s1}{}"
+
+
+def _parity(pairs):
+    res = _node("pixel_parity.mjs", [{"id": i, "a": a, "b": b, "display": True} for i, a, b in pairs])
+    return {r["id"]: r for r in res if not r["same"]}
+
+
+@pytest.mark.skipif(not _can_run(), reason="needs node + katex + playwright chromium")
+def test_marker_after_begin_is_invisible_in_every_environment():
+    """The placement a fix should use: after \\begin{env} and its mandatory {args}."""
+    pairs = []
+    for name, tex in NUMBERED + UNAFFECTED:
+        head = re.match(r"\\begin\{[^}]*\}(?:\{[^}]*\})?", tex).group(0)
+        pairs.append((name, tex, head + MARK + tex[len(head):]))
+    assert not _parity(pairs)
+
+
+@pytest.mark.skipif(not _can_run(), reason="needs node + katex + playwright chromium")
+def test_leading_marker_is_invisible_outside_numbered_environments():
+    assert not _parity([(n, t, MARK + t) for n, t in UNAFFECTED])
+
+
+@pytest.mark.skipif(not _can_run(), reason="needs node + katex + playwright chromium")
+@pytest.mark.xfail(strict=True, reason="render.annotate_tex puts the tm-e marker before \\begin{equation|align|"
+                   "gather|alignat}, which widens the render; fix in render.py (render-texmine paths)")
+def test_engine_marker_is_invisible_in_numbered_environments():
+    from texmine.render import annotate_tex
+
+    pairs = [(n, t, annotate_tex(t, [], [], "s1", eq_marker=True, glossed_subs=set())[0]) for n, t in NUMBERED]
+    assert not _parity(pairs)

@@ -30,5 +30,15 @@ jobs:
             python3 tools/swarm.py check
           fi
       - run: (cd js && npm install --no-audit --no-fund) || echo "node helpers unavailable"
+      - name: Playwright Chromium for pixel parity (tests/test_katex_parity.py skips without it)
+        if: matrix.python == '3.13'
+        run: |
+          cd js
+          if npm install --no-save --no-audit --no-fund playwright@1.63.0 && npx playwright install --with-deps chromium; then
+            echo "playwright ready"
+          else
+            npm uninstall --no-save playwright || true
+            echo "::warning::playwright unavailable: pixel parity skipped"
+          fi
       - run: python3 -m pytest -q
       - run: git config --global user.email ci@example.com && git config --global user.name ci && python3 -m pytest -q tools/test_swarm.py

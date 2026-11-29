@@ -82,6 +82,14 @@ def verify(doc_path: str, wd: str, annotated: str | None = None, pixels: bool = 
     else:
         print(f"ok   span structure preserved ({len(d0.spans)} spans)")
     pairs = [(a, b) for a, b in zip(d0.spans, d1.spans, strict=False) if a.tex != b.tex]
+    # a span whose *original* KaTeX cannot render is the source's problem, not the rewrite's:
+    # report it, and leave it out of the render and pixel checks (both sides would be error text)
+    orig = _node("katex_check.mjs", [{"id": a.id, "tex": a.tex, "display": a.kind == "display"} for a, _ in pairs])
+    broken = {r["id"] for r in orig if not r["ok"]}
+    for r in orig:
+        if not r["ok"]:
+            print(f"note source [{r['id']}] does not render in KaTeX either (skipped): {r['error'][:160]}")
+    pairs = [(a, b) for a, b in pairs if a.id not in broken]
     res = _node("katex_check.mjs", [{"id": b.id, "tex": b.tex, "display": b.kind == "display"} for _, b in pairs])
     bad = [r for r in res if not r["ok"]]
     fails += len(bad)

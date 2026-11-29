@@ -1,11 +1,11 @@
 {
  "line": "render-texmine",
- "state": "released",
+ "state": "held",
  "by": "claude-code",
- "instance": "d50ad6e1",
- "session": "2a03cd",
- "since": "2026-11-29T22:41Z",
- "until": "2026-11-29T23:47Z",
+ "instance": "7e02dddf",
+ "session": "57bbc7",
+ "since": "2026-11-29T23:01Z",
+ "until": "2026-11-30T00:01Z",
  "branch": "work/render-texmine",
  "paths": [
   "src/texmine/render.py",
@@ -14,10 +14,9 @@
  ],
  "took_over": {
   "by": "claude-code",
-  "session": "f22f0a",
-  "until": "2026-11-29T15:51Z",
+  "session": "2a03cd",
+  "until": "2026-11-29T23:47Z",
   "state": "released",
   "branch": "work/render-texmine"
- },
- "released": "2026-11-29T22:48Z"
+ }
 }

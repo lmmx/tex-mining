@@ -468,7 +468,9 @@ def render(path: str, wd: str, out: str | None = None, display: tuple[str, ...] 
                 wrapped.pop(sp["id"], None)  # leave the original element untouched
                 continue
             out_html = r["html"]
-            if sp["kind"] == "display":
+            # KaTeX's displayMode output already carries its own katex-display wrapper; add one
+            # only if it is missing, or display margins double on the page
+            if sp["kind"] == "display" and not out_html.startswith('<span class="katex-display"'):
                 out_html = f'<span class="katex-display">{out_html}</span>'
             edits.append((sp["start"], sp["end"], out_html))
     if "asides" in display and gl.get("asides"):

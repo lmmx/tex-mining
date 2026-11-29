@@ -28,7 +28,7 @@ receipts, flags, depart. 12 tests in tools/test_swarm.py.
 
 ## Threads
 
-- [ ] first real swarm under this protocol: launch, custody, run record (verifies the harness path end to end)
+- [x] first real swarm under this protocol: launch, custody, run record (verifies the harness path end to end)
 - [ ] continuation sensor: a `work/<line>` branch ahead of master whose hold was released without a handoff mark (stranded work)
 - [ ] departure-feedback checkpoint: a cursor (ref) for `swarm.py feedback`, so the launcher reads only new Sensed/Utility lines
 - [ ] consolidation beyond counts: flag lines whose premise changed on master after their last mark
@@ -67,3 +67,13 @@ Bootstrap note: this pass was made before the medium existed on master, so witho
 Dogfooded claim → work branch → integrate on master: the primary path (direct fast-forward of
 master) works in this cloud harness. Fixed brief offering a participant review pressure on its own
 pass (now `review*`, never drawn for that instance; test added).
+
+### 2026-11-29 | claude-code@72049b9d | pass
+
+First swarm under this protocol: run `20261129T145027Z-aa5787`, 6 siblings told only `take one`.
+All 6 completed, integrated to master, released their holds and reported `unpushed_work: false`.
+All were archived at the first custody sweep (~12 min after launch), and the run record matches
+(started 6, archived 6, refused 0, unarchived 0). `check --base` passes over the batch. The custody
+audit found journal names guessed ahead of their commits (incident `2026-11-29T150326Z-a938fa`); fixed
+mechanically (`swarm.py journal`, and a refusal in `check --base`; test added). The first half of
+done_when is met; this line now needs a review by a different instance.

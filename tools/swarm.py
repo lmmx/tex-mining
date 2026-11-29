@@ -27,6 +27,7 @@ Commands
   check [--base REV]        invariants (CI runs this)
   depart                    is everything preserved and released? prints READY TO ARCHIVE only if so
   incident new|review       operational failures and their dispositions
+  journal LINE --by KIND    create this contribution's journal entry, named from the clock
   settings | status | runs | run start|note | feedback
 """
 
@@ -788,6 +789,19 @@ def check_all(base: str | None = None, rev: str = "HEAD") -> list[str]:
                     problems.append(f"{p}: deleted (evidence is append-only)")
                 elif old != new and not p.endswith("README.md"):
                     problems.append(f"{p}: rewritten (append a new entry that corrects it instead)")
+        for p in sorted(set(ls(rev, "journal/")) - set(ls(base, "journal/"))):
+            m = re.match(r"journal/(\d{4}-\d{2}-\d{2}T\d{4}Z)-", p)
+            if not m:
+                if not p.endswith("README.md"):
+                    problems.append(f"{p}: name must be YYYY-MM-DDTHHMMZ-<line>.md (use `swarm.py journal <line>`)")
+                continue
+            named = dt.datetime.strptime(m.group(1), "%Y-%m-%dT%H%MZ").replace(tzinfo=dt.timezone.utc)
+            added = git("log", "--diff-filter=A", "--format=%cI", "-1", f"{base}..{rev}", "--", p, check=False).stdout.strip()
+            if added:
+                at = dt.datetime.fromisoformat(added.replace("Z", "+00:00")).astimezone(dt.timezone.utc)
+                if named > at + dt.timedelta(minutes=10):
+                    problems.append(f"{p}: named {int((named - at).total_seconds() // 60)} min after the commit that adds it "
+                                    "(use `swarm.py journal <line>`, which names it from the clock)")
         for p in ls(base, "lines/"):
             new = show(rev, p)
             if new is None:
@@ -943,6 +957,34 @@ def cmd_incident(a) -> int:
     return 1
 
 
+# ------------------------------------------------------------------ journal
+
+JOURNAL_TEMPLATE = """---
+line: {line}
+by: {by}@{inst}
+---
+**Did:**
+**Found:**
+**Left:**
+**Sensed:**
+**Utility:** 0–3 |
+"""
+
+
+def cmd_journal(a) -> int:
+    """Create the entry named from the clock (incident 2026-11-29T150326Z-a938fa: guessed names ran ahead)."""
+    os.makedirs(os.path.join(ROOT, "journal"), exist_ok=True)
+    name = f"{dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H%MZ')}-{a.line}.md"
+    p = os.path.join(ROOT, "journal", name)
+    if os.path.exists(p):
+        print(f"journal/{name} exists; write into it or wait a minute")
+        return 1
+    with open(p, "w") as fh:
+        fh.write(JOURNAL_TEMPLATE.format(line=a.line, by=a.by, inst=instance()))
+    print(f"journal/{name}")
+    return 0
+
+
 # ------------------------------------------------------------------ settings, runs, status, feedback
 
 def cmd_settings(a) -> int:
@@ -1083,6 +1125,9 @@ def main(argv: list[str] | None = None) -> int:
     inc.add_argument("--line")
     inc.add_argument("--fix")
     inc.add_argument("--note")
+    jn = sp.add_parser("journal")
+    jn.add_argument("line")
+    jn.add_argument("--by", required=True)
     sp.add_parser("settings")
     r = sp.add_parser("run")
     r.add_argument("action", choices=["start", "note"])
@@ -1097,7 +1142,7 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     fn = {"brief": cmd_brief, "claim": cmd_claim, "renew": cmd_renew, "release": cmd_release, "verify": cmd_verify,
           "integrate": cmd_integrate, "check": cmd_check, "depart": cmd_depart, "incident": cmd_incident,
-          "settings": cmd_settings, "run": cmd_run, "runs": cmd_runs, "status": cmd_status, "feedback": cmd_feedback}
+          "settings": cmd_settings, "journal": cmd_journal, "run": cmd_run, "runs": cmd_runs, "status": cmd_status, "feedback": cmd_feedback}
     return fn[a.cmd](a)
 
 

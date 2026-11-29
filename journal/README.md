@@ -1,7 +1,9 @@
 # Journal
 
 One entry per contribution, written by the session that made it, for a reader who wasn't there.
-Name: `YYYY-MM-DDTHHMMZ-<line>.md` (UTC time of writing). At most 30 lines. **Append-only**: `check`
+Create it with `python3 tools/swarm.py journal <line> --by <kind>`: it is named
+`YYYY-MM-DDTHHMMZ-<line>.md` from the clock (don't guess the time; `check` refuses a name more than
+ten minutes after the commit that adds it). At most 30 lines. **Append-only**: `check`
 refuses an edited or deleted entry; if one is wrong, a later entry says so.
 
 ```

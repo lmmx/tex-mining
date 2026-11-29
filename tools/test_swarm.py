@@ -279,3 +279,19 @@ def test_brief_does_not_draw_your_own_pass_for_review(origin):
     assert "review*" in row(out) and "draw: alpha" not in out
     rc, out = tool(b, "brief")
     assert "review*" not in row(out) and "review" in row(out)
+
+
+def test_journal_names_cannot_run_ahead(origin):
+    """incident 2026-11-29T150326Z-a938fa: entries named ~1h after the commits that added them."""
+    a = clone(origin, "a")
+    base = sh(a, "git", "rev-parse", "HEAD").stdout.strip()
+    rc, out = tool(a, "journal", "alpha", "--by", "t")
+    assert rc == 0 and out.startswith("journal/")
+    sh(a, "git", "add", "-A")
+    sh(a, "git", "commit", "-qm", "honest name")
+    assert tool(a, "check", "--base", base)[0] == 0
+    (a / "journal" / "2099-01-01T0000Z-alpha.md").write_text("---\nline: alpha\nby: t\n---\n")
+    sh(a, "git", "add", "-A")
+    sh(a, "git", "commit", "-qm", "future name")
+    rc, out = tool(a, "check", "--base", base)
+    assert rc == 1 and "after the commit that adds it" in out

@@ -54,7 +54,8 @@ continue with other work.
 5. **Leave marks** in the same contribution. In the line: a dated mark
    `### YYYY-MM-DD | <kind>@<instance> | pass` (also `review`, `correction`, `note`, `handoff`,
    `consolidate`; your instance is printed by `brief`), plus "Where it stands" and "Threads" brought
-   up to date. In `journal/`: one entry (format in `journal/README.md`). Discoveries become new
+   up to date. In `journal/`: one entry, created with `swarm.py journal <line> --by <kind>` (it is
+   named from the clock; `check` refuses names that run ahead of their commit). Discoveries become new
    lines (`status: seed`) or threads. Operational failures become `incidents/`
    (`swarm.py incident new`).
 6. **Release and depart.** `swarm.py release <line>`, then `swarm.py depart`. It prints

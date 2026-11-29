@@ -1,6 +1,6 @@
 {
  "line": "adversarial-corpus",
- "state": "held",
+ "state": "released",
  "by": "claude-code",
  "instance": "c1ecc136",
  "session": "e7478a",
@@ -10,5 +10,6 @@
  "paths": [
   "tests/fixtures/adversarial/",
   "tests/test_adversarial_corpus.py"
- ]
+ ],
+ "released": "2026-11-29T14:56Z"
 }

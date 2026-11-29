@@ -1,6 +1,6 @@
 {
  "line": "render-texmine",
- "state": "held",
+ "state": "released",
  "by": "claude-code",
  "instance": "d50ad6e1",
  "session": "2a03cd",
@@ -18,5 +18,6 @@
   "until": "2026-11-29T15:51Z",
   "state": "released",
   "branch": "work/render-texmine"
- }
+ },
+ "released": "2026-11-29T22:48Z"
 }

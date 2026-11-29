@@ -1,6 +1,6 @@
 {
  "line": "render-texmine",
- "state": "held",
+ "state": "released",
  "by": "claude-code",
  "instance": "8c5188cc",
  "session": "f22f0a",
@@ -11,5 +11,6 @@
   "src/texmine/render.py",
   "src/texmine/assets/",
   "src/texmine/marginalia.py"
- ]
+ ],
+ "released": "2026-11-29T14:53Z"
 }

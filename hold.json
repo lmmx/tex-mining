@@ -1,0 +1,14 @@
+{
+ "line": "adversarial-corpus",
+ "state": "held",
+ "by": "claude-code",
+ "instance": "c1ecc136",
+ "session": "e7478a",
+ "since": "2026-11-29T14:51Z",
+ "until": "2026-11-29T15:51Z",
+ "branch": "work/adversarial-corpus",
+ "paths": [
+  "tests/fixtures/adversarial/",
+  "tests/test_adversarial_corpus.py"
+ ]
+}

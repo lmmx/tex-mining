@@ -4,20 +4,19 @@ Settles lines/katex-verify.md. Needs Node + js/node_modules/katex + Playwright's
 skipped otherwise (e.g. in CI without browsers).
 """
 
-import json
-import os
 import shutil
 import subprocess
 
 import pytest
 
-JS = os.path.join(os.path.dirname(__file__), "..", "js")
+from texmine.verify import _node, js_dir
 
 
 def _can_run() -> bool:
-    if not shutil.which("node") or not os.path.isdir(os.path.join(JS, "node_modules", "katex")):
+    d = js_dir()
+    if not shutil.which("node") or not d:
         return False
-    p = subprocess.run(["node", "-e", "require('playwright')"], capture_output=True, cwd=JS)
+    p = subprocess.run(["node", "-e", "require('playwright')"], capture_output=True, cwd=d)
     return p.returncode == 0
 
 
@@ -38,9 +37,6 @@ CASES = [
 @pytest.mark.skipif(not _can_run(), reason="needs node + katex + playwright chromium")
 def test_wrappers_are_pixel_invisible():
     payload = [{"id": i, "a": a, "b": b, "display": d} for i, a, b, d in CASES]
-    p = subprocess.run(["node", os.path.join(JS, "pixel_parity.mjs")], input=json.dumps(payload),
-                       text=True, capture_output=True, cwd=JS, timeout=300)
-    assert p.returncode == 0, p.stderr
-    res = {r["id"]: r for r in json.loads(p.stdout)}
+    res = {r["id"]: r for r in _node("pixel_parity.mjs", payload)}
     bad = {k: v for k, v in res.items() if not v["same"]}
     assert not bad, bad

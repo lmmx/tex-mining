@@ -1,0 +1,168 @@
+"""Measure annotation quality, deterministically.
+
+Two layers:
+
+1. **Grounding** (any document, no gold): for each gloss and intent, the share of its content
+   words that occur somewhere in the document (prose or math). A word that occurs nowhere is
+   *imported*. That's fine for standard vocabulary ("probability", "matrix") but is the signature
+   of a hallucinated or textbook-imported gloss when it dominates. The least-grounded glosses are
+   listed for review. This is a proxy, not a verdict: it flags; a reviewer decides.
+
+2. **Gold** (when ``gold.json`` exists): checks written by someone who read the document:
+   - ``senses``: the number of senses (the overloading test);
+   - ``scopes``: which sections each sense covers;
+   - ``defined_at``: acceptable definition spans (any-of);
+   - ``must``: per sense, groups of alternatives, each group needing at least one hit;
+   - ``must_not``: words that betray a wrong reading, checked against what the symbol *is* (gloss,
+     template, variants), not its intent, which may name what it must not be confused with;
+   - ``template_slots``: slots the template must use;
+   - equations: ``must`` and ``must_not``;
+   - ``coverage``: every family that needs inference must be annotated.
+
+``texmine eval`` prints a report and exits non-zero when gold checks fail, so a committed gold
+set is a regression test on *meaning*, not just on parsing.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+
+STOP = set("""a an the of to in on at by for from with without into onto over under between among and or nor
+but if then else when while as is are was were be been being this that these those it its their there here
+which who whom whose what where why how than so such not no any each every all some one two three first
+second also only just more most less least very can may must should would could will shall do does did done
+has have had per via its itself them they he she we you i our your his her about after before up down out
+off again further once same other own both either neither whether because until since though although let""".split())
+
+
+def _words(text: str) -> list[str]:
+    text = re.sub(r"\$[^$]*\$", " ", text or "")  # inline math is checked separately
+    return [w for w in re.findall(r"[a-z][a-z\-]{2,}", text.lower()) if w not in STOP]
+
+
+def _stem(w: str) -> str:
+    for suf in ("ations", "ation", "ings", "ing", "ies", "ied", "ed", "es", "s", "ly"):
+        if w.endswith(suf) and len(w) - len(suf) >= 4:
+            return w[: -len(suf)]
+    return w
+
+
+def doc_vocabulary(source: str) -> set[str]:
+    return {_stem(w) for w in re.findall(r"[a-z][a-z\-]{2,}", source.lower())}
+
+
+def grounding(text: str, vocab: set[str]) -> tuple[float, list[str]]:
+    ws = _words(text)
+    if not ws:
+        return 1.0, []
+    imported = [w for w in ws if _stem(w) not in vocab]
+    return 1 - len(imported) / len(ws), imported
+
+
+def _hit(group: list[str], text: str) -> bool:
+    t = text.lower()
+    return any(g.lower() in t for g in group)
+
+
+def evaluate(source: str, cat: dict, gl: dict, gold: dict | None = None) -> dict:
+    vocab = doc_vocabulary(source)
+    rows = []
+    fams = gl.get("families", {})
+    for key, e in fams.items():
+        if e.get("source") == "builtin":
+            continue
+        for i, s in enumerate(e.get("senses", [])):
+            for field in ("gloss", "intent"):
+                g, imported = grounding(s.get(field, ""), vocab)
+                rows.append({"item": f"{key} sense {i} {field}", "grounding": round(g, 2), "imported": imported})
+    for sid, e in gl.get("equations", {}).items():
+        for field in ("gloss", "intent"):
+            g, imported = grounding(e.get(field) or "", vocab)
+            rows.append({"item": f"{sid} {field}", "grounding": round(g, 2), "imported": imported})
+    for aid, a in gl.get("asides", {}).items():
+        g, imported = grounding(a.get("body", ""), vocab)
+        rows.append({"item": f"aside {aid}", "grounding": round(g, 2), "imported": imported})
+    mean = round(sum(r["grounding"] for r in rows) / len(rows), 3) if rows else None
+    report = {"grounding_mean": mean, "least_grounded": sorted(rows, key=lambda r: r["grounding"])[:8],
+              "coverage": None, "gold": None}
+    need = [k for k, f in cat.get("families", {}).items() if f.get("needs_llm")]
+    if need:
+        report["coverage"] = round(sum(1 for k in need if k in fams) / len(need), 3)
+    if gold:
+        report["gold"] = _gold(cat, gl, gold)
+    return report
+
+
+def _gold(cat: dict, gl: dict, gold: dict) -> dict:
+    fails, passes = [], 0
+    fams = gl.get("families", {})
+
+    def check(cond: bool, msg: str) -> None:
+        nonlocal passes
+        if cond:
+            passes += 1
+        else:
+            fails.append(msg)
+
+    for key, g in gold.get("families", {}).items():
+        e = fams.get(key)
+        if e is None:
+            fails.append(f"{key}: not annotated")
+            continue
+        senses = e.get("senses", [])
+        if "senses" in g:
+            check(len(senses) == g["senses"], f"{key}: {len(senses)} senses, gold says {g['senses']}")
+        if "scopes" in g and len(senses) == len(g["scopes"]):
+            got = sorted(sorted(s.get("scope")) if isinstance(s.get("scope"), list) else ["all"] for s in senses)
+            want = sorted(sorted(x) if isinstance(x, list) else ["all"] for x in g["scopes"])
+            check(got == want, f"{key}: scopes {got}, gold {want}")
+        if "defined_at" in g:
+            das = {s.get("defined_at") for s in senses}
+            check(bool(das & set(g["defined_at"])), f"{key}: defined_at {sorted(map(str, das))} not in {g['defined_at']}")
+        text_all = " ".join(f"{s.get('gloss', '')} {s.get('intent', '')} {s.get('template') or ''}" for s in senses)
+        text_all += " " + " ".join((e.get("variants") or {}).values())
+        for grp in g.get("must", []):
+            check(_hit(grp, text_all), f"{key}: none of {grp} in its annotation")
+        # a wrong reading shows in what the symbol *is* (gloss, template, variant glosses); an intent
+        # may legitimately name the thing it must not be confused with ("distinct from the energy E")
+        identity = " ".join(f"{s.get('gloss', '')} {s.get('template') or ''}" for s in senses)
+        identity += " " + " ".join((e.get("variants") or {}).values())
+        for bad in g.get("must_not", []):
+            check(bad.lower() not in identity.lower(), f"{key}: its gloss says {bad!r} (a wrong reading)")
+        for slot in g.get("template_slots", []):
+            check(any("{" + slot + "}" in (s.get("template") or "") for s in senses),
+                  f"{key}: template does not use {{{slot}}}")
+    for sid, g in gold.get("equations", {}).items():
+        e = gl.get("equations", {}).get(sid)
+        if e is None:
+            fails.append(f"{sid}: equation not annotated")
+            continue
+        text = f"{e.get('gloss', '')} {e.get('intent', '')}"
+        for grp in g.get("must", []):
+            check(_hit(grp, text), f"{sid}: none of {grp} in its gloss")
+        for bad in g.get("must_not", []):
+            check(bad.lower() not in text.lower(), f"{sid}: contains {bad!r}")
+    if "min_coverage" in gold:
+        need = [k for k, f in cat.get("families", {}).items() if f.get("needs_llm")]
+        cov = sum(1 for k in need if k in fams) / len(need) if need else 1.0
+        check(cov >= gold["min_coverage"], f"coverage {cov:.2f} below {gold['min_coverage']}")
+    return {"passed": passes, "failed": len(fails), "failures": fails}
+
+
+def format_report(rep: dict) -> str:
+    out = [f"grounding (share of gloss words found in the document): mean {rep['grounding_mean']}",
+           f"coverage (families needing inference that are annotated): {rep['coverage']}",
+           "least grounded (review these first):"]
+    for r in rep["least_grounded"]:
+        out.append(f"  {r['grounding']:.2f}  {r['item']}  imported: {', '.join(r['imported'][:6])}")
+    if rep["gold"] is not None:
+        g = rep["gold"]
+        out.append(f"gold: {g['passed']} passed, {g['failed']} failed")
+        out += [f"  FAIL {f}" for f in g["failures"]]
+    return "\n".join(out)
+
+
+def load_gold(path: str) -> dict:
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)

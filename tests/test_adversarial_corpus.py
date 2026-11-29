@@ -1,7 +1,8 @@
 """Parametrised cross-engine adversarial test suite.
 
 Runs every fixture in ``tests/fixtures/adversarial/`` against its sibling
-``.expect.json`` on *both* ``texmine`` and ``tex_mining`` so engine convergence
+``.expect.json`` on ``texmine`` (the retired ``tex_mining`` engine scored 8/17 here; see
+lines/engine-convergence.md), so regressions
 decisions rest on reproducible evidence rather than opinion.
 
 Known gaps on either engine are marked ``xfail(strict=True)`` with a short
@@ -16,7 +17,6 @@ from typing import Any
 
 import pytest
 
-from tex_mining.symbol_miner import mine_document as mine_tex_mining
 from texmine import catalog as texmine_catalog
 from texmine import document as texmine_document
 
@@ -49,21 +49,6 @@ def _run_texmine(src: Path) -> dict[str, Any]:
         "font_collisions": {k for k, f in cat["families"].items() if f.get("collisions")},
         "prose_mentions": {m["letter"] for m in cat.get("mentions", [])},
         "sup_roles": {k: set(f.get("sup_roles", {}).keys()) for k, f in cat["families"].items()},
-    }
-
-
-def _run_tex_mining(src: Path) -> dict[str, Any]:
-    cat = mine_tex_mining(src)
-    return {
-        "spans": [e.raw_tex.strip() for e in cat.expressions],
-        "display_count": sum(1 for e in cat.expressions if e.display),
-        "parse_errors": 0,
-        "symbols": {s.canonical_tex for s in cat.symbols},
-        "subexprs": {sp.tex.strip() for e in cat.expressions for sp in e.sub_spans},
-        "bound_only": {s.canonical_tex for s in cat.symbols if s.only_bound},
-        "font_collisions": set(),  # not yet implemented in tex_mining
-        "prose_mentions": set(),  # not yet implemented in tex_mining
-        "sup_roles": {},  # not yet implemented in tex_mining
     }
 
 
@@ -107,22 +92,13 @@ def _assert_expectations(res: dict[str, Any], expect: dict[str, Any]) -> None:
 
 
 XFAILS: dict[tuple[str, str], str] = {
-    ("tex_mining", "003-code-comments-attrs"): "tex_mining does not mask HTML comments or tag attributes",
-    ("tex_mining", "005-gitlab-math-delims"): "tex_mining does not scan GitLab $`...`$ or ```math fences",
-    ("tex_mining", "006-html-entities-in-math"): "tex_mining does not html-unescape entities inside HTML math spans",
-    ("tex_mining", "009-prose-mentions-and-articles"): "tex_mining does not mine bare prose symbol mentions",
-    ("tex_mining", "010-font-collisions-and-confusables"): "tex_mining does not detect font collisions across E/\\mathrm{E}/\\mathcal{E}",
-    ("tex_mining", "011-superscript-roles"): "tex_mining does not classify superscript roles (index vs power vs inverse)",
-    ("tex_mining", "013-env-args-and-nested-sets"): "tex_mining leaks optional env alignment args ([r]/[t]) as symbols",
-    ("tex_mining", "015-bound-dummy-variables"): "tex_mining only detects set-builder bound vars inside \\left\\{...\\right\\}",
-    ("tex_mining", "017-inline-text-with-embedded-dollar"): "tex_mining inline $ scanner does not track brace depth across \\text{$...$}",
 }
 
 
 def _params() -> list[Any]:
     out = []
     for stem, src, exp in FIXTURES:
-        for engine in ("texmine", "tex_mining"):
+        for engine in ("texmine",):
             marks = []
             reason = XFAILS.get((engine, stem))
             if reason:
@@ -134,5 +110,5 @@ def _params() -> list[Any]:
 @pytest.mark.parametrize(("engine", "stem", "src", "exp"), _params())
 def test_adversarial_fixture(engine: str, stem: str, src: Path, exp: Path) -> None:
     expect = json.loads(exp.read_text(encoding="utf-8"))
-    res = _run_texmine(src) if engine == "texmine" else _run_tex_mining(src)
+    res = _run_texmine(src)
     _assert_expectations(res, expect)

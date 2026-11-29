@@ -91,6 +91,17 @@ not `trust: true`). If you can't change the site's KaTeX options, see
 the span structure is unchanged, that every annotated span renders, and (with
 `--pixels`) that each one is pixel-identical to the original. Report its result to the user.
 
+## 6. Evaluate faithfulness
+
+```bash
+scripts/texmine eval post.md          # grounding in the text, plus gold checks if post's folder has gold.json
+```
+
+Read the "least grounded" list. These glosses use the most words that occur nowhere in the
+document, which is often a sign of textbook meaning imported over the author's own. Fix or
+justify each one before publishing. A `gold.json` (format in `src/texmine/evaluate.py`) turns
+your judgement about a document into a regression test.
+
 ## Quality bar for your annotations (when you are the worker)
 
 - `gloss`: what it *is*, a noun phrase in the document's terms, ≤ 90 chars.

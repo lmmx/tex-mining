@@ -242,6 +242,30 @@ def cmd_verify(a) -> int:
     return verify(a.doc, _wd(a), annotated=a.annotated, pixels=a.pixels)
 
 
+def cmd_eval(a) -> int:
+    from .evaluate import evaluate, format_report, load_gold
+    wd = _wd(a)
+    cat = load_catalog(wd)
+    gl = load_glossary(wd)
+    with open(a.doc, encoding="utf-8") as fh:
+        source = fh.read()
+    gold_path = a.gold or os.path.join(os.path.dirname(os.path.abspath(a.doc)), "gold.json")
+    gold = load_gold(gold_path) if os.path.exists(gold_path) else None
+    rep = evaluate(source, cat, gl, gold)
+    if a.json:
+        print(json.dumps(rep, ensure_ascii=False, indent=1))
+    else:
+        print(format_report(rep))
+    return 1 if rep["gold"] and rep["gold"]["failed"] else 0
+
+
+def cmd_setup_js(a) -> int:
+    from .verify import js_dir, setup_js
+    d = setup_js()
+    print(f"KaTeX installed for texmine at {d}" if js_dir() else "setup-js ran but KaTeX was not found afterwards")
+    return 0 if js_dir() else 1
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="texmine", description=__doc__)
     ap.add_argument("--version", action="version", version=__version__)
@@ -308,6 +332,11 @@ def main(argv: list[str] | None = None) -> int:
     p = add("verify", cmd_verify, "KaTeX-render every annotated span; optional pixel parity (needs Node)")
     p.add_argument("--annotated", help="annotated document (default: <doc>.annotated.<ext>)")
     p.add_argument("--pixels", action="store_true")
+    p = add("eval", cmd_eval, "measure annotation faithfulness: grounding in the text, plus gold checks if present")
+    p.add_argument("--gold", help="gold.json (default: next to the document)")
+    p.add_argument("--json", action="store_true")
+    p = sp.add_parser("setup-js", help="install the pinned KaTeX that verify/postrender/pre-rendering use (needs npm)")
+    p.set_defaults(fn=cmd_setup_js)
     a = ap.parse_args(argv)
     return a.fn(a)
 

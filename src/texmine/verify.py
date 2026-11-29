@@ -18,15 +18,43 @@ import subprocess
 from .document import load
 from .render import strip_annotations
 
-JS = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "js")
+PKG_JS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "js")
+REPO_JS = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "js")
+CACHE_JS = os.path.join(os.environ.get("XDG_CACHE_HOME", os.path.expanduser("~/.cache")), "texmine", "js")
+
+
+def js_dir() -> str | None:
+    """Where ``node_modules/katex`` lives: $TEXMINE_JS_DIR, the repo's js/, or the user cache."""
+    for d in (os.environ.get("TEXMINE_JS_DIR"), REPO_JS, CACHE_JS):
+        if d and os.path.isdir(os.path.join(d, "node_modules", "katex")):
+            return d
+    return None
+
+
+def setup_js() -> str:
+    """Install the pinned KaTeX into the user cache (what an installed texmine uses)."""
+    npm = shutil.which("npm")
+    if not npm:
+        raise RuntimeError("npm is required for setup-js (install Node.js ≥ 18)")
+    os.makedirs(CACHE_JS, exist_ok=True)
+    shutil.copy(os.path.join(PKG_JS, "package.json"), os.path.join(CACHE_JS, "package.json"))
+    p = subprocess.run([npm, "install", "--no-audit", "--no-fund", "--silent"], cwd=CACHE_JS, text=True,
+                       capture_output=True)
+    if p.returncode:
+        raise RuntimeError(p.stderr.strip()[:1000])
+    return CACHE_JS
 
 
 def _node(script: str, payload: list) -> list:
     node = shutil.which("node")
-    if not node or not os.path.isdir(os.path.join(JS, "node_modules", "katex")):
-        raise RuntimeError("Node and js/node_modules/katex are required: (cd js && npm install)")
-    p = subprocess.run([node, os.path.join(JS, script)], input=json.dumps(payload), text=True,
-                       capture_output=True, cwd=JS, timeout=600)
+    d = js_dir()
+    if not node or not d:
+        raise RuntimeError("Node and KaTeX are required: run `texmine setup-js` (or `cd js && npm install` in a checkout)")
+    # the scripts ship in the package; Node resolves `katex` from NODE_PATH
+    env = {**os.environ, "TEXMINE_JS_BASE": d,
+           "NODE_PATH": os.pathsep.join(x for x in (os.path.join(d, "node_modules"), os.environ.get("NODE_PATH")) if x)}
+    p = subprocess.run([node, os.path.join(PKG_JS, script)], input=json.dumps(payload), text=True,
+                       capture_output=True, cwd=d, timeout=600, env=env)
     if p.returncode:
         raise RuntimeError(p.stderr.strip()[:2000])
     return json.loads(p.stdout)

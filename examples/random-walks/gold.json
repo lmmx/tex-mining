@@ -1,0 +1,30 @@
+{
+ "_about": "Gold checks for random-walks.md, written from the document by reading it, not from the glossary. Each `must` entry is a group of alternatives; one hit per group is required. `must_not` words betray a wrong reading (e.g. the font collision E / \\mathcal{E} read as expectation).",
+ "min_coverage": 1.0,
+ "families": {
+  "n": {"senses": 2, "scopes": [[1, 4], [5]], "must": [["vert"], ["step"]]},
+  "p": {"template_slots": ["sub.0", "sub.1", "sup.0"], "must": [["probab"], ["step"]]},
+  "P": {"must": [["transition"], ["matrix"]]},
+  "\\pi": {"defined_at": ["s17", "s20", "s22"], "must": [["stationary", "long-run", "equilibrium"]]},
+  "E": {"must": [["edge"]], "must_not": ["expectation", "energy"]},
+  "\\mathcal{E}": {"must": [["energy"]], "must_not": ["expectation", "edge set"]},
+  "d": {"must": [["degree"]]},
+  "\\gamma": {"must": [["spectral gap", "gap"]], "must_not": ["euler"]},
+  "\\lambda": {"must": [["eigenvalue"]]},
+  "\\varepsilon": {"must": [["toleran", "accuracy", "within", "distance"]]},
+  "\\mu": {"must": [["distribution"]]},
+  "\\nu": {"must": [["distribution"]]},
+  "G": {"must": [["graph"]]},
+  "V": {"must": [["vert"]]},
+  "X": {"must": [["position", "walk", "vertex"]]},
+  "t": {"must": [["step", "time"]]}
+ },
+ "equations": {
+  "s19": {"must": [["unchanged", "invariant", "stationar", "leaves"]]},
+  "s22": {"must": [["degree", "proportional"]]},
+  "s25": {"must": [["total variation", "distance"]]},
+  "s31": {"must": [["mixing time", "first time", "first t", "least t", "smallest"]]},
+  "s38": {"must": [["energy"]]},
+  "s43": {"must": [["gap", "1/\\gamma", "\\gamma"], ["log"]]}
+ }
+}

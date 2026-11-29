@@ -34,7 +34,7 @@ doesn't expose KaTeX options:
 
 `--backend mathjax` writes `\data{tm-o=…}{…}` (MathJax `html` extension; load
 `[tex]/html` and add `'html'` to `packages`). The JS currently looks for KaTeX containers;
-MathJax support is **untested** (`docs/ideas.md`).
+MathJax support is **untested** (`lines/mathjax-backend.md`).
 
 ## Markdown caveats
 

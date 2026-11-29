@@ -7,9 +7,10 @@
 import { createRequire } from "module";
 import fs from "fs";
 import path from "path";
-import katex from "katex";
-const require = createRequire(import.meta.url);
-const { chromium } = require("playwright");
+const require = createRequire(process.env.TEXMINE_JS_BASE ? process.env.TEXMINE_JS_BASE.replace(/\/?$/, "/") : import.meta.url);
+const katex = require("katex");
+let chromium;
+try { ({ chromium } = require("playwright")); } catch { ({ chromium } = createRequire(import.meta.url)("playwright")); }
 const input = JSON.parse(await new Promise((res) => { let s = ""; process.stdin.on("data", (d) => (s += d)); process.stdin.on("end", () => res(s)); }));
 const cssPath = require.resolve("katex/dist/katex.min.css");
 const css = fs.readFileSync(cssPath, "utf8").replace(/url\(fonts\//g, "url(file://" + path.dirname(cssPath) + "/fonts/");

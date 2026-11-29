@@ -1,16 +1,22 @@
 {
  "line": "annotation-quality-eval",
- "state": "released",
+ "state": "held",
  "by": "claude-code",
- "instance": "080f9021",
- "session": "9214b4",
- "since": "2026-11-29T14:51Z",
- "until": "2026-11-29T15:51Z",
+ "instance": "8c1626d2",
+ "session": "6d79c6",
+ "since": "2026-11-29T22:40Z",
+ "until": "2026-11-29T23:40Z",
  "branch": "work/annotation-quality-eval",
  "paths": [
   "src/texmine/evaluate.py",
   "examples/*/gold.json",
   "tests/test_eval_quality.py"
  ],
- "released": "2026-11-29T14:53Z"
+ "took_over": {
+  "by": "claude-code",
+  "session": "9214b4",
+  "until": "2026-11-29T15:51Z",
+  "state": "released",
+  "branch": "work/annotation-quality-eval"
+ }
 }

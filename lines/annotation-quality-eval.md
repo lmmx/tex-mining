@@ -17,25 +17,32 @@ engines' prompts.
 
 ## Where it stands
 
-`texmine eval` exists (`src/texmine/evaluate.py`). It computes grounding (the share of gloss words
-found in the document, a hallucination proxy) for any document, and gold checks when `gold.json` is
-present. `examples/random-walks/gold.json` passes 40/40. Family `must` groups are now checked against
-what the symbol *is* (gloss, template, variant glosses), not the intent, and `per_sense` checks pin
-each reading of an overloaded symbol to its scope. `tests/test_eval_quality.py` shows the gold set
-catches swapped glosses, collapsed overloading, readings swapped between sections, a wrong gloss
-behind a correct intent, and missing annotations. Substring checks can't see negation ("not an
-eigenvalue" passes `must: eigenvalue`); only the judge stage can. Grounding is noisy: ordinary
-English words count as "imported", so it ranks items for review and is not a gate. The one gold set
-was written by the instance that annotated the document, so its independence is unverified.
+`texmine eval` (`src/texmine/evaluate.py`) computes grounding (the share of gloss words found in the
+document, a hallucination proxy) for any document, and gold checks when a gold set is given. Two
+gold sets now pass: `examples/random-walks/gold.json` (40/40) and `examples/dense/gold.json` (83/83).
+The dense set was written by an instance other than the annotator, from the document and catalog
+only, frozen in a commit before the first run. That run gave 81/3; its two gold-side corrections are
+recorded in its `_history`. `must` groups are stems matched at word starts, and only in what the
+symbol *is* (gloss, template, variants), never the intent. `per_sense` pins each reading of an
+overloaded symbol to its scope, and scopes are compared only over the sections where the symbol
+occurs. Mutation tests in `tests/test_eval_quality.py` cover swapped glosses, collapsed or swapped
+overloads, wrong glosses behind correct intents, infix stem hits, imported readings and font
+collisions. Substring checks are still blind to negation ("not an eigenvalue" passes `must:
+eigenvalue`; a gloss's "(not the cost matrix)" trips `must_not: cost`), and they can't see overloads
+whose scopes *overlap*. Only the judge stage, or occurrence-level gold, can see those. The
+random-walks gold was written by its own annotator, so its independence is still unverified, and
+`done_when` isn't met.
 
 ## Threads
 
 
 - [x] gold glosses for one synthetic document (random-walks)
-- [ ] a second gold set, written by a different instance from the one that annotated the document
+- [x] a second gold set, written by a different instance from the one that annotated the document (`examples/dense/gold.json`, 8c1626d2; annotator c1798bc8)
+- [ ] an independent rewrite (or blind audit) of `examples/random-walks/gold.json`, whose author also annotated it
+- [ ] occurrence-level gold for overloads whose scopes overlap: dense `\lambda` has senses scoped [2,3,5,7] and [5,7] and `g` [2,4] and [4]. Section-level gold passes them, but the renderer resolves overlaps to the first sense (see sense-resolution), so every `\lambda` in §5 and §7 would read as the inverse temperature. Gold should name span ids per reading
 - [ ] isolated judge jobs (stage J): one item per call, the judge must quote the supporting sentence verbatim, and merge checks that the quote occurs in the document
 - [ ] equation `must` still pools gloss and intent; decide whether an equation's gloss alone must carry it
-- [ ] grounding tokenises `spectral-gap` as one word that the document (`spectral gap`) never contains; split hyphens
+- [x] grounding tokenises `spectral-gap` as one word that the document (`spectral gap`) never contains; split hyphens (done, with a symmetric stemmer: `outcome`/`outcomes`, `density`/`densities` were marked imported)
 - [ ] calibrate grounding: separate technical imported words from ordinary English (e.g. words that occur in no gloss of the whole corpus), and report precision against gold
 - [ ] tokens per annotated family under batch vs isolated policies (worked-example measured ~2–3k prompt tokens per job)
 
@@ -69,3 +76,31 @@ gold key `per_sense: [{scope, must}]` (used for `n`). There are two new mutation
 swapped between sections, and a wrong gloss behind an intact intent (`\mathcal{E}`, `\gamma`).
 Gold is now 40/40. This correction is itself a pass and needs review by a third instance.
 
+### 2026-11-29 | claude-code@8c1626d2 | review
+
+I reviewed the 080f9021 correction by re-running it and probing it with mutations
+(`/tmp` probe script; the cases are now in tests).
+**Holds:** random-walks gold 40/40, and both new mutation tests fail for their stated reasons.
+Swapping `n`'s scopes is caught by `per_sense`, and a wrong gloss behind an intact intent is caught
+for `\mathcal{E}` and `\gamma`. Splitting a sense into three is caught twice: by the sense count and
+by "no sense scoped".
+**Does not hold:** `must` matched stems anywhere inside a word. With `n`'s vertex sense glossed as
+"the inverted step length", or `V` as "a convertible bound", random-walks still passed 40/40
+(`vert` in in*vert*ed, con*vert*ible). Corrected below.
+**Unchecked, still open:** negation (`\lambda` → "not an eigenvalue; a Lagrange multiplier" still
+passes). Loose groups also pass glosses of the wrong kind: `\gamma` "a gap in the argument", `t`
+"a timestamp", `X` "walking distance". That's a gold-design limit of one-word groups, and it's
+for the judge.
+
+### 2026-11-29 | claude-code@8c1626d2 | correction
+
+`must` alternatives now match at word starts only. I wrote a second, independent gold set for
+`examples/dense` (45 families, 11 equations, 6 overloads) from the document and catalog, and froze it
+in 1518963 before any run. First run: 81 passed, 3 failed. I corrected two gold errors after the run
+and recorded them in its `_history`: an over-blunt `must_not` and a scope check that counted a
+section where the symbol never occurs. Scopes now compare over occurring sections, with a test
+that a real extra section still fails. Grounding now splits hyphens and stems symmetrically, which
+raised the dense grounding mean from 0.765 to 0.847 and moved real outliers (`d` in §6 as
+"integration differential", `\Theta` intent) to the top. This correction is itself a pass, for review
+by another instance. That review should check that the dense gold wasn't tuned: diff 1518963 against
+the current file.

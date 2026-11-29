@@ -42,18 +42,24 @@ off again further once same other own both either neither whether because until 
 
 def _words(text: str) -> list[str]:
     text = re.sub(r"\$[^$]*\$", " ", text or "")  # inline math is checked separately
-    return [w for w in re.findall(r"[a-z][a-z\-]{2,}", text.lower()) if w not in STOP]
+    # hyphenated compounds count as their parts: "spectral-gap" is grounded by "spectral gap"
+    return [w for w in re.findall(r"[a-z]{3,}", text.lower()) if w not in STOP]
 
 
 def _stem(w: str) -> str:
+    """Crude, but symmetric: a word and its inflections share a stem ("outcome"/"outcomes",
+    "density"/"densities", "row"/"rows"), so a gloss isn't marked imported for a plural."""
     for suf in ("ations", "ation", "ings", "ing", "ies", "ied", "ed", "es", "s", "ly"):
-        if w.endswith(suf) and len(w) - len(suf) >= 4:
-            return w[: -len(suf)]
+        if w.endswith(suf) and len(w) - len(suf) >= (3 if suf == "s" else 4):
+            w = w[: -len(suf)]
+            break
+    if len(w) >= 5 and w[-1] in "ey":
+        w = w[:-1]
     return w
 
 
 def doc_vocabulary(source: str) -> set[str]:
-    return {_stem(w) for w in re.findall(r"[a-z][a-z\-]{2,}", source.lower())}
+    return {_stem(w) for w in re.findall(r"[a-z]{3,}", source.lower())}
 
 
 def grounding(text: str, vocab: set[str]) -> tuple[float, list[str]]:
@@ -117,11 +123,20 @@ def _gold(cat: dict, gl: dict, gold: dict) -> dict:
             fails.append(f"{key}: not annotated")
             continue
         senses = e.get("senses", [])
+        # a scope is compared only over the sections where the symbol occurs: claiming a section
+        # it never appears in changes no reading, so it is not a disagreement about meaning
+        occurs = set((cat.get("families", {}).get(key) or {}).get("sections") or [])
+
+        def norm(sc):
+            if not isinstance(sc, list):
+                return ["all"]
+            return sorted(x for x in sc if x in occurs) if occurs else sorted(sc)
+
         if "senses" in g:
             check(len(senses) == g["senses"], f"{key}: {len(senses)} senses, gold says {g['senses']}")
         if "scopes" in g and len(senses) == len(g["scopes"]):
-            got = sorted(sorted(s.get("scope")) if isinstance(s.get("scope"), list) else ["all"] for s in senses)
-            want = sorted(sorted(x) if isinstance(x, list) else ["all"] for x in g["scopes"])
+            got = sorted(norm(s.get("scope")) for s in senses)
+            want = sorted(norm(x) for x in g["scopes"])
             check(got == want, f"{key}: scopes {got}, gold {want}")
         if "defined_at" in g:
             das = {s.get("defined_at") for s in senses}
@@ -137,8 +152,8 @@ def _gold(cat: dict, gl: dict, gold: dict) -> dict:
         # per-sense checks: the sense covering exactly this scope must say this. Pooled ``must`` and
         # sorted ``scopes`` cannot tell an overloaded symbol whose readings are swapped between sections
         for ps in g.get("per_sense", []):
-            want = sorted(ps["scope"]) if isinstance(ps.get("scope"), list) else ["all"]
-            match = [s for s in senses if (sorted(s["scope"]) if isinstance(s.get("scope"), list) else ["all"]) == want]
+            want = norm(ps.get("scope"))
+            match = [s for s in senses if norm(s.get("scope")) == want]
             if not match:
                 fails.append(f"{key}: no sense scoped {want}")
                 continue

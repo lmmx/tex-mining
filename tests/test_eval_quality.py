@@ -81,3 +81,54 @@ def test_must_stems_match_word_starts_not_interiors():
                 s["gloss"] = wrong  # "vert" occurs only inside a word
         rep = evaluate(src, cat, bad, gold)
         assert any(x.startswith(f"{key}:") for x in rep["gold"]["failures"]), key
+
+
+DENSE = os.path.join(os.path.dirname(__file__), "..", "examples", "dense")
+
+
+def _load_dense():
+    wd = os.path.join(DENSE, ".texmine", "sinkhorn-mirror")
+    with open(os.path.join(DENSE, "sinkhorn-mirror.md"), encoding="utf-8") as fh:
+        src = fh.read()
+    load = lambda p: json.load(open(p, encoding="utf-8"))  # noqa: E731
+    return (src, load(os.path.join(wd, "catalog.json")), load(os.path.join(wd, "glossary.json")),
+            load(os.path.join(DENSE, "gold.json")))
+
+
+def test_dense_example_passes_its_independent_gold():
+    src, cat, gl, gold = _load_dense()
+    rep = evaluate(src, cat, gl, gold)
+    assert rep["gold"]["failed"] == 0, rep["gold"]["failures"]
+    assert rep["coverage"] == 1.0
+
+
+def test_dense_gold_catches_swapped_overloads_and_imported_readings():
+    src, cat, gl, gold = _load_dense()
+    bad = copy.deepcopy(gl)
+    s = bad["families"]["\\eta"]["senses"]
+    s[0]["scope"], s[1]["scope"] = s[1]["scope"], s[0]["scope"]  # step size read in §4
+    for x in bad["families"]["\\varepsilon"]["senses"]:
+        x["gloss"] = "small tolerance for the stopping rule"  # random-walks' reading, imported
+    for x in bad["families"]["L"]["senses"]:
+        x["gloss"] = "the Lagrangian"  # L / \mathcal{L} font collision
+    fails = evaluate(src, cat, bad, gold)["gold"]["failures"]
+    for key in ("\\eta:", "\\varepsilon:", "L:"):
+        assert any(f.startswith(key) for f in fails), (key, fails)
+
+
+def test_vacuous_scope_section_is_not_a_disagreement_but_a_real_one_is():
+    src, cat, gl, gold = _load_dense()
+    bad = copy.deepcopy(gl)
+    tau = bad["families"]["\\tau"]["senses"]
+    tau[0]["scope"] = sorted(set(tau[0]["scope"]) | {0, 7})  # tau never occurs in §0 or §7
+    assert evaluate(src, cat, bad, gold)["gold"]["failed"] == 0
+    tau[0]["scope"] = sorted(set(tau[0]["scope"]) | {6})  # but it does occur in §6
+    assert any(f.startswith("\\tau:") for f in evaluate(src, cat, bad, gold)["gold"]["failures"])
+
+
+def test_grounding_stems_inflections_and_hyphens_symmetrically():
+    from texmine.evaluate import doc_vocabulary, grounding
+
+    vocab = doc_vocabulary("the outcomes, two densities, the rows, a spectral gap")
+    for gloss in ("an outcome", "a density", "a row", "the spectral-gap"):
+        assert grounding(gloss, vocab)[0] == 1.0, gloss

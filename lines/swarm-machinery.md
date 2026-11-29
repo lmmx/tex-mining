@@ -61,3 +61,9 @@ Rebuilt the machinery from the current mibz2 (`frontier/tools`, `frontier/SWARM.
 Left out deliberately: flux (bounded refill), continuation branches (`integrate` runs the gates
 locally, so nobody waits on CI), the regulatory-swarm projection, and workstation queues.
 Bootstrap note: this pass was made before the medium existed on master, so without a hold.
+
+### 2026-11-29 | claude-code@72049b9d | note
+
+Dogfooded claim → work branch → integrate on master: the primary path (direct fast-forward of
+master) works in this cloud harness. Fixed brief offering a participant review pressure on its own
+pass (now `review*`, never drawn for that instance; test added).

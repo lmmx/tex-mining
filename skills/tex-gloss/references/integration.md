@@ -20,7 +20,7 @@ is appended at the end of the document. If math renders later than that, load
 
 Pass the same `trust`/`strict` options to the generator's KaTeX call (markdown-it-katex,
 remark-math + rehype-katex, pandoc's `--katex` (client-side), etc.). If the generator
-doesn't expose KaTeX options, there are two routes:
+doesn't expose KaTeX options:
 
 1. **postrender**: run texmine on the *built* HTML (`texmine scan/plan/…/render site/post.html`). It
    finds each rendered `.katex` element by its `<annotation encoding="application/x-tex">`,

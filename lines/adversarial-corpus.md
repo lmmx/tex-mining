@@ -27,11 +27,12 @@ that are labels (`e^{t}_{z,r}`) vs powers (`x^2`) vs inverses (`u^{-1}`); negati
 
 ### 2026-11-29 | claude-code | note
 
-Phenomena seen on a real published translation (not committed; reproduce synthetically):
-- digit-base state labels `1_1, 1_2, 1_{12}, 2_1 …` each become their own family (noise; should
-  they collapse to one "label pattern" family `{n}_{1}`?);
-- prose capitals that are *other* objects than same-letter math symbols ("prefer A to B" vs
-  `\mathrm{B}_1`); mitigated: only symbols also used without scripts are matched;
-- confusable `\mathrm{E}_o` / `\mathrm{E}_0` in one document; `lint` catches it;
-- the whole document uses inline math only (no display spans), so stage 2 relies on the
+Phenomena to reproduce as synthetic fixtures:
+- digit-base state labels `1_1, 1_2, 1_{12}, 2_1 …`: each currently becomes its own family
+  (noise). Should they collapse to one label-pattern family?
+- prose capitals that name a *different* object from a same-letter math symbol (options "A"
+  and "B" in prose, productions `\mathrm{B}_1` in math). Mitigated: only symbols that are also
+  used without scripts are matched as prose mentions;
+- confusable subscripts in one document (`X_o` next to `X_0`); `lint` catches this;
+- a document whose math is all inline (no display spans), so stage 2 relies on the
   "≥ 3 symbols or has sub-expressions" rule.

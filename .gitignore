@@ -12,3 +12,6 @@ node_modules/
 .texmine/
 .tex-mining/
 !examples/**/.texmine/
+
+# generated locally by tools/swarm.py status
+STATUS.md

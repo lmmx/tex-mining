@@ -1,6 +1,7 @@
 name: ci
 on:
   push:
+    branches: [master]
   pull_request:
 jobs:
   test:
@@ -10,6 +11,8 @@ jobs:
         python: ["3.10", "3.13"]
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
@@ -18,5 +21,14 @@ jobs:
           node-version: "22"
       - run: pip install pytest ruff
       - run: ruff check .
+      - name: swarm invariants (evidence conservation against the base)
+        run: |
+          BASE="${{ github.event.pull_request.base.sha || github.event.before }}"
+          if git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            python3 tools/swarm.py check --base "$BASE"
+          else
+            python3 tools/swarm.py check
+          fi
       - run: (cd js && npm install --no-audit --no-fund) || echo "node helpers unavailable"
-      - run: pytest -q
+      - run: python3 -m pytest -q
+      - run: git config --global user.email ci@example.com && git config --global user.name ci && python3 -m pytest -q tools/test_swarm.py

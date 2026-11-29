@@ -1,0 +1,24 @@
+{
+  "job": "F003",
+  "items": [
+    {
+      "key": "K",
+      "senses": [
+        {
+          "gloss": "Gibbs kernel $e^{-C/\\varepsilon}$, the cost matrix exponentiated entrywise",
+          "intent": "the optimal plan factors as $\\operatorname{diag}(u)\\,K\\,\\operatorname{diag}(v)$, so Sinkhorn only rescales $K$; it is the KL reference in $F(P)=\\mathrm{KL}(P\\|K)$ and its projective diameter sets the contraction rate (§2–6)",
+          "scope": "all",
+          "defined_at": "s39",
+          "template": null
+        }
+      ],
+      "variants": {
+        "K_{ij}": "Gibbs kernel entry for source $x_i$ and target $y_j$, $e^{-C_{ij}/\\varepsilon}$",
+        "K_{i'j'}": "Gibbs kernel entry at $(i', j')$, used in the projective diameter $\\Delta$",
+        "K_{ij'}": "Gibbs kernel entry at $(i, j')$, used in the projective diameter $\\Delta$",
+        "K_{i'j}": "Gibbs kernel entry at $(i', j)$, used in the projective diameter $\\Delta$"
+      },
+      "confidence": "high"
+    }
+  ]
+}

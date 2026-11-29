@@ -1,0 +1,61 @@
+{
+  "job": "F015",
+  "items": [
+    {
+      "key": "p",
+      "senses": [
+        {"gloss": "member of the exponential family with natural parameter $\\theta$", "intent": "the distributions forming the statistical manifold $\\mathcal{M}$; KL between two members equals the Bregman divergence of $\\psi$, which is what links Sinkhorn to mirror descent (§4–5)", "scope": "all", "defined_at": "s67", "template": "exponential-family distribution with natural parameter ${sub}$"}
+      ],
+      "variants": {},
+      "confidence": "high"
+    },
+    {
+      "key": "\\theta",
+      "senses": [
+        {"gloss": "natural parameter of the exponential family", "intent": "one of the two coordinate systems on $\\mathcal{M}$; the Fisher metric is the Hessian of $\\psi$ in these coordinates, and for transport it is $(f,g)/\\varepsilon$, the scaled dual potentials (§4–5)", "scope": "all", "defined_at": "s70", "template": null}
+      ],
+      "variants": {"\\theta'": "a second natural parameter, compared against $\\theta$ in the Bregman divergence"},
+      "confidence": "high"
+    },
+    {
+      "key": "\\psi",
+      "senses": [
+        {"gloss": "log-partition function of the exponential family", "intent": "strictly convex potential whose gradient maps natural to expectation parameters, whose Hessian is the Fisher metric, and whose Bregman divergence is KL; for transport it is the log total mass of the scaled plan", "scope": "all", "defined_at": "s71", "template": null}
+      ],
+      "variants": {"\\psi^{*}": "convex conjugate of the log-partition function; its gradient maps expectation back to natural parameters"},
+      "confidence": "high"
+    },
+    {
+      "key": "T",
+      "senses": [
+        {"gloss": "sufficient statistic of the exponential family", "intent": "its expectation gives the expectation parameters $\\eta$; for transport it is the pair of indicator vectors of $i$ and $j$, so $\\eta$ becomes the two marginals of the plan", "scope": "all", "defined_at": "s69", "template": null}
+      ],
+      "variants": {},
+      "confidence": "high"
+    },
+    {
+      "key": "z",
+      "senses": [
+        {"gloss": "outcome of the exponential-family distribution", "intent": "the random outcome the family is defined over; in the transport instance it is an index pair $(i,j)$ of the coupling", "scope": "all", "defined_at": "s93", "template": null}
+      ],
+      "variants": {},
+      "confidence": "high"
+    },
+    {
+      "key": "\\Theta",
+      "senses": [
+        {"gloss": "set of admissible natural parameters", "intent": "domain of $\\theta$ indexing the family $\\mathcal{M}$; not otherwise used", "scope": "all", "defined_at": null, "template": null}
+      ],
+      "variants": {},
+      "confidence": "medium"
+    },
+    {
+      "key": "\\mathcal{M}",
+      "senses": [
+        {"gloss": "statistical manifold of the exponential family $\\{p_\\theta\\}$ (not the max cost $M$)", "intent": "the space carrying natural and expectation coordinates and the Fisher metric; the geometric stage on which Sinkhorn is read as mirror descent (§4–6)", "scope": "all", "defined_at": "s72", "template": null}
+      ],
+      "variants": {},
+      "confidence": "high"
+    }
+  ]
+}

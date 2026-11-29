@@ -1,0 +1,25 @@
+{
+  "job": "F001",
+  "items": [
+    {
+      "key": "P",
+      "senses": [
+        {
+          "gloss": "transport plan (coupling) of $\\mu$ and $\\nu$, an $m \\times k$ matrix of masses",
+          "intent": "the unknown of the Kantorovich and entropic problems, ranging over $\\Pi(\\mu,\\nu)$ (§1–2); its iterates $P^{(\\ell)}$ are what Sinkhorn updates and what mirror descent moves in KL geometry (§3, §5)",
+          "scope": "all",
+          "defined_at": "s21",
+          "template": null
+        }
+      ],
+      "variants": {
+        "P_{ij}": "mass sent from $x_i$ to $y_j$ under the plan",
+        "P^{\\star}": "optimal entropic plan, $\\operatorname{diag}(u) K \\operatorname{diag}(v)$",
+        "P_{ij}^{\\star}": "entry $u_i K_{ij} v_j$ of the optimal entropic plan",
+        "P^{(\\ell)}": "current Sinkhorn plan $\\operatorname{diag}(u^{(\\ell)}) K \\operatorname{diag}(v^{(\\ell)})$ at iteration $\\ell$",
+        "P^{(\\ell+1)}": "next Sinkhorn plan, the KL projection of $P^{(\\ell)}$ onto the row constraints"
+      },
+      "confidence": "high"
+    }
+  ]
+}

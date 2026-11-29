@@ -19,6 +19,16 @@ The only observable change is fewer inline line-break opportunities (KaTeX fuses
 
 ## Threads
 
-- [ ] `js/katex_check.mjs`: batch-render JSON on stdin, report errors
-- [ ] `js/pixel_parity.mjs`: Playwright screenshots of original vs annotated per span, pixel diff
-- [ ] wire both into `texmine verify` / `tex-mining validate` and CI (skip if Node absent)
+- [x] `js/katex_check.mjs`: batch-render JSON on stdin, report errors
+- [x] `js/pixel_parity.mjs`: Playwright screenshots of original vs annotated per span, pixel diff
+- [x] wire into `texmine verify` (`tests/test_pipeline.py::test_verify_katex` runs when Node is present)
+- [ ] wire pixel parity into CI (Playwright browser in Actions)
+- [ ] same check for tex_mining's `subspan` renderer (does it wrap operators? which claim holds?)
+- [ ] `--operators` mode (wrapping relations/binaries) has not been pixel-checked at scale
+
+### 2026-11-29 | claude-code | note
+
+Evidence: `texmine verify examples/random-walks/random-walks.md --pixels` → 50/50 spans
+pixel-identical (KaTeX 0.16.22, Chromium, DPR 1). This covers identifiers, scripts,
+applications, sub-expressions and the empty equation marker, not wrapped operators.
+

@@ -1,0 +1,82 @@
+{
+  "job": "F005",
+  "agent": "claude worker",
+  "items": [
+    {
+      "key": "\\lambda",
+      "senses": [
+        {
+          "gloss": "eigenvalue of the transition matrix $P$, indexed in decreasing order",
+          "intent": "its second-largest eigenvalue $\\lambda_2$ defines the spectral gap $\\gamma = 1-\\lambda_2$, which controls the mixing-time bound in §5",
+          "scope": "all",
+          "defined_at": "s34",
+          "template": "{sub}-th largest eigenvalue of $P$"
+        }
+      ],
+      "variants": {
+        "\\lambda_{1}": "largest eigenvalue of $P$, equal to 1",
+        "\\lambda_{2}": "second-largest eigenvalue of $P$; the spectral gap is $1-\\lambda_2$",
+        "\\lambda_{n}": "smallest eigenvalue of $P$, at least $-1$"
+      },
+      "confidence": "high"
+    },
+    {
+      "key": "\\gamma",
+      "senses": [
+        {
+          "gloss": "spectral gap of the walk, $1-\\lambda_2$",
+          "intent": "the single number attached to the network that governs forgetting: large gap means fast mixing, a bottleneck makes it small; appears as $1/\\gamma$ in the mixing-time bound (§5)",
+          "scope": "all",
+          "defined_at": "s36",
+          "template": null
+        }
+      ],
+      "variants": {},
+      "confidence": "high"
+    },
+    {
+      "key": "f",
+      "senses": [
+        {
+          "gloss": "real-valued function on the vertices, $f : V \\to \\mathbb{R}$",
+          "intent": "test function in the variational characterisation of $\\gamma$: minimising Dirichlet energy over non-constant $f$ gives the gap, and small energy signals a bottleneck",
+          "scope": "all",
+          "defined_at": "s37",
+          "template": null
+        }
+      ],
+      "variants": {},
+      "confidence": "high"
+    },
+    {
+      "key": "\\mathcal{E}",
+      "senses": [
+        {
+          "gloss": "Dirichlet energy of a function on $V$",
+          "intent": "measures how much $f$ varies across edges, weighted by $\\pi_u P_{uv}$; its ratio to $\\operatorname{Var}_\\pi(f)$, minimised, equals the spectral gap $\\gamma$ (§4)",
+          "scope": "all",
+          "defined_at": "s38",
+          "template": null
+        }
+      ],
+      "variants": {},
+      "confidence": "high"
+    },
+    {
+      "key": "\\operatorname{Var}",
+      "senses": [
+        {
+          "gloss": "variance of a function under the stationary distribution $\\pi$",
+          "intent": "normalises the Dirichlet energy in the variational formula $\\gamma = \\min_f \\mathcal{E}(f)/\\operatorname{Var}_\\pi(f)$; the text does not define it explicitly",
+          "scope": "all",
+          "defined_at": null,
+          "template": null
+        }
+      ],
+      "variants": {
+        "\\operatorname{Var}_{\\pi}": "variance of $f$ with respect to the stationary distribution $\\pi$"
+      },
+      "confidence": "medium"
+    }
+  ]
+}

@@ -22,10 +22,10 @@
     "[s25 · §3 3. Distance to stationarity] To measure how far the walk is from equilibrium we use total variation distance, $\\| \\mu - \\nu \\|_{\\mathrm{TV}} = \\frac{1}{2} \\sum_{v \\in V} | \\mu(v) - \\nu(v) |,$"
    ],
    "appears_with": [
-    "V",
-    "v",
     "\\mathrm{TV}",
-    "\\nu"
+    "\\nu",
+    "V",
+    "v"
    ]
   },
   {
@@ -45,10 +45,10 @@
     "[s25 · §3 3. Distance to stationarity] To measure how far the walk is from equilibrium we use total variation distance, $\\| \\mu - \\nu \\|_{\\mathrm{TV}} = \\frac{1}{2} \\sum_{v \\in V} | \\mu(v) - \\nu(v) |,$"
    ],
    "appears_with": [
-    "V",
-    "v",
+    "\\mathrm{TV}",
     "\\mu",
-    "\\mathrm{TV}"
+    "V",
+    "v"
    ]
   },
   {
@@ -67,12 +67,12 @@
     "[s31 · §3 3. Distance to stationarity] The mixing time is the first time at which every starting point is within $\\varepsilon$ of $\\pi$: $t_{\\mathrm{mix}}(\\varepsilon) = \\min \\{ t : \\max_{u} \\| p^{(t)}_{u \\cdot} - \\pi \\|_{\\mathrm{TV}} \\le \\varepsilon \\}.$"
    ],
    "appears_with": [
-    "V",
-    "v",
     "\\mu",
     "\\nu",
-    "\\varepsilon",
-    "\\mathrm{mix}"
+    "V",
+    "v",
+    "t",
+    "u"
    ],
    "flags": [
     "no-definition-found"
@@ -98,8 +98,8 @@
     "[s45 · §5 5. The bound] After $n \\ge t_{\\mathrm{mix}}(\\varepsilon)$ steps, the law of $X_n$ is within $\\varepsilon$ of $\\pi$ no matter where the walk started."
    ],
    "appears_with": [
-    "\\mathrm{mix}",
     "t",
+    "\\mathrm{mix}",
     "\\pi",
     "u",
     "\\mathrm{TV}",
@@ -124,8 +124,8 @@
     "[s45 · §5 5. The bound] After $n \\ge t_{\\mathrm{mix}}(\\varepsilon)$ steps, the law of $X_n$ is within $\\varepsilon$ of $\\pi$ no matter where the walk started."
    ],
    "appears_with": [
-    "\\varepsilon",
     "t",
+    "\\varepsilon",
     "\\pi",
     "u",
     "\\mathrm{TV}",
@@ -137,5 +137,5 @@
   }
  ],
  "prompt_version": "1",
- "hash": "5da0a70d0171"
+ "hash": "117cc7b01f4c"
 }

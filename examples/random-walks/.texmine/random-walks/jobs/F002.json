@@ -59,7 +59,7 @@
     "v",
     "P",
     "\\varepsilon",
-    "\\mathrm{mix}"
+    "\\mathrm{TV}"
    ],
    "superscript_roles": {
     "index": 3
@@ -97,5 +97,5 @@
   }
  ],
  "prompt_version": "1",
- "hash": "5b8166fdefba"
+ "hash": "b6810e4679e1"
 }

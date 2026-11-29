@@ -35,10 +35,10 @@
    "appears_with": [
     "v",
     "P",
-    "\\varepsilon",
-    "\\mathrm{mix}",
+    "t",
     "u",
-    "t"
+    "\\varepsilon",
+    "\\mathrm{mix}"
    ],
    "flags": [
     "used-before-defined"
@@ -46,5 +46,5 @@
   }
  ],
  "prompt_version": "1",
- "hash": "cb105a6f224a"
+ "hash": "18dce70e170d"
 }

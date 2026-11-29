@@ -1,0 +1,14 @@
+{
+ "job": "E005",
+ "agent": "claude worker",
+ "items": [
+  {"span": "s43",
+   "gloss": "the mixing time is at most $1/\\gamma$ times the log of $1/(\\varepsilon \\pi_{\\min})$, which equals $1/(1-\\lambda_2)$ times the sum of $\\log(1/\\varepsilon)$ and $\\log(1/\\pi_{\\min})$.",
+   "intent": "the note's main result: it bounds the mixing time by the spectral gap, so a large gap means fast forgetting; the second line rewrites $\\gamma$ as $1-\\lambda_2$ and splits the logarithm.",
+   "subexpressions": {"x21": "mixing time at tolerance $\\varepsilon$, the quantity being bounded", "x22": "inverse of the spectral gap, the relaxation scale", "x23": "inverse of tolerance times the smallest stationary probability", "x24": "inverse spectral gap written as $1/(1-\\lambda_2)$", "x25": "sum of the tolerance term and the smallest-stationary-probability term", "x26": "inverse tolerance; its log is the cost of a finer accuracy", "x27": "inverse of the smallest stationary probability; its log is a graph-dependent offset"}},
+  {"span": "s45",
+   "gloss": "the number of steps $n$ taken so far is at least the mixing time $t_{\\mathrm{mix}}(\\varepsilon)$.",
+   "intent": "turns the bound into a guarantee: once $n$ reaches the mixing time, the law of $X_n$ is within $\\varepsilon$ of $\\pi$ whatever the starting vertex.",
+   "subexpressions": {"x28": "mixing time at tolerance $\\varepsilon$, the threshold for the number of steps"}}
+ ]
+}

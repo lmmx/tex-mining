@@ -130,3 +130,20 @@ def test_verify_katex(wd):
     path, w, cat = wd
     test_merge_validates_and_render_roundtrips(wd)
     assert verify(path, w, annotated=path + ".out.md", pixels=False) == 0
+
+
+def test_strip_does_not_eat_escaped_brace():
+    tex = r"\text{if } \{u, v\} \in E"
+    o, x = mine("s1", tex, parse(tex), [0], [0])
+    new, _ = annotate_tex(tex, [vars(q) for q in o], [vars(q) for q in x], "s1", eq_marker=True,
+                          glossed_subs={q.id for q in x})
+    assert strip_annotations(new) == tex
+
+
+@pytest.mark.parametrize("tex", [r"\dfrac{1}{d(u)}", r"\frac{a}{b}", r"\frac ab", r"{x}_i + \{y\}", r"\sqrt x^2"])
+def test_strip_roundtrip_group_shapes(tex):
+    o, x = mine("s1", tex, parse(tex), [0], [0])
+    new, _ = annotate_tex(tex, [vars(q) for q in o], [vars(q) for q in x], "s1", eq_marker=True,
+                          glossed_subs={q.id for q in x})
+    parse(new)
+    assert strip_annotations(new) == tex

@@ -89,3 +89,6 @@
 @media (prefers-reduced-motion: reduce) {
   .tm-flash { animation: none; }
 }
+#texmine-nomenclature a, .tm-legend a { color: var(--tm-accent); text-decoration: none; }
+.tm-scope { font-size: 0.75em; color: var(--tm-muted); margin-left: 0.3em; }
+.tm-legend-item + .tm-legend-item::before { content: "; "; }

@@ -156,7 +156,8 @@ def annotate_tex(tex: str, occs: list[dict], subs: list[dict], span_id: str, *,
 
     inserts: list[tuple[int, int, int, str]] = []  # pos, order (0=close,1=open), tiebreak, text
     for s, e, attr, br in kept:
-        open_t = ("{" if br else "") + f"{cmd}{{{attr}}}{{"
+        # tm-b marks braces *we* added (bare macro argument), so stripping is unambiguous
+        open_t = ("{" if br else "") + f"{cmd}{{{attr}{',tm-b=1' if br else ''}}}{{"
         close_t = "}" + ("}" if br else "")
         inserts.append((s, 1, -e, open_t))
         inserts.append((e, 0, -s, close_t))
@@ -174,7 +175,9 @@ def annotate_tex(tex: str, occs: list[dict], subs: list[dict], span_id: str, *,
     return "".join(out), wrapped
 
 
-_STRIP = re.compile(r"\{?\\(?:htmlData|data)\{tm-[^{}]*\}\{")
+# a leading "{" belongs to the wrapper only when the wrapper says so (tm-b=1); otherwise
+# it is the author's group brace or TeX's escaped "\{"
+_STRIP = re.compile(r"(?:(?<!\\)\{(?=\\(?:htmlData|data)\{tm-[^{}]*tm-b=1\}))?\\(?:htmlData|data)\{tm-[^{}]*\}\{")
 
 
 def strip_annotations(text: str) -> str:
@@ -259,6 +262,8 @@ def build_payload(cat: dict, gl: dict, wrapped: dict[str, list[str]], display: l
                     fam_list.append(fi)
         e_out[sid] = {"g": e.get("gloss", ""), "i": e.get("intent", ""), "f": fam_list,
                       "d": sp["kind"] == "display", "sec": sec_label.get(sp["section"], "")}
+        if sp["kind"] == "display" and _author_wrote_where(cat, sp):
+            e_out[sid]["nl"] = 1  # the author already explains it: no generated legend
         for xid, xv in e.get("subexpressions", {}).items():
             x_out[xid] = xv["gloss"]
     return {"v": 1, "display": display, "f": f_out, "o": o_out, "e": e_out, "x": x_out,
@@ -294,6 +299,12 @@ def prerender_fragments(payload: dict) -> dict[str, str]:
         return {}
     keys = sorted(frags)
     return {keys[int(r["id"])]: r["html"] for r in res if r["ok"]}
+
+
+def _author_wrote_where(cat: dict, sp: dict) -> bool:
+    """True if the prose right after a display equation starts with "where"/"here"."""
+    nxt = next((r for r in cat["sentences"] if r["block"] > sp["block"]), None)
+    return bool(nxt and re.match(r"\s*(where|here|in which|with)\b", nxt["text"], re.I))
 
 
 def asset(name: str) -> str:

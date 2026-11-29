@@ -1,0 +1,52 @@
+{
+  "job": "F002",
+  "agent": "claude worker",
+  "items": [
+    {
+      "key": "u",
+      "senses": [
+        {
+          "gloss": "vertex of $G$, used as the starting vertex or as a summation/maximisation index",
+          "intent": "names the walk's starting point (first index of $P_{uv}$, $p^{(t)}_{uv}$); the mixing time takes the worst case $\\max_u$ over starts, and $u$ is summed over in the Dirichlet energy (§3–4)",
+          "scope": "all",
+          "defined_at": "s10",
+          "template": null
+        }
+      ],
+      "variants": {},
+      "confidence": "high"
+    },
+    {
+      "key": "p",
+      "senses": [
+        {
+          "gloss": "t-step transition probability of the walk",
+          "intent": "equals the matrix entry $(P^t)_{uv}$; its row $p^{(t)}_{u\\cdot}$ is the walk's law after $t$ steps, whose distance to $\\pi$ defines the mixing time (§3)",
+          "scope": "all",
+          "defined_at": "s12",
+          "template": "probability of going from {sub.0} to {sub.1} in {sup.0} steps"
+        }
+      ],
+      "variants": {
+        "p_{u\\cdot}^{(t)}": "distribution of the walk's position after $t$ steps when started at $u$"
+      },
+      "confidence": "high"
+    },
+    {
+      "key": "t",
+      "senses": [
+        {
+          "gloss": "number of steps of the walk (time)",
+          "intent": "counts steps in $p^{(t)}_{uv}$ and is the quantity minimised in the mixing time $t_{\\mathrm{mix}}(\\varepsilon)$, which the spectral-gap bound controls (§5)",
+          "scope": "all",
+          "defined_at": "s12",
+          "template": null
+        }
+      ],
+      "variants": {
+        "t_{\\mathrm{mix}}": "mixing time: first time every start is within $\\varepsilon$ of $\\pi$ in total variation"
+      },
+      "confidence": "high"
+    }
+  ]
+}

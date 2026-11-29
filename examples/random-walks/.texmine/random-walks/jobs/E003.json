@@ -57,10 +57,10 @@
      "tex": "\\{ t : \\max_{u} \\| p^{(t)}_{u \\cdot} - \\pi \\|_{\\mathrm{TV}} \\le \\varepsilon \\}"
     }
    ],
-   "context": "The mixing time is the first time at which every starting point is within $\\varepsilon$ of $\\pi$: $t_{\\mathrm{mix}}(\\varepsilon) = \\min \\{ t : \\max_{u} \\| p^{(t)}_{u \\cdot} - \\pi \\|_{\\mathrm{TV}} \\le \\varepsilon \\}.$ 4."
+   "context": "The mixing time is the first time at which every starting point is within $\\varepsilon$ of $\\pi$: $t_{\\mathrm{mix}}(\\varepsilon) = \\min \\{ t : \\max_{u} \\| p^{(t)}_{u \\cdot} - \\pi \\|_{\\mathrm{TV}} \\le \\varepsilon \\}.$"
   }
  ],
  "depends_on": "stage 1 merged",
  "prompt_version": "1",
- "hash": "98dffe7d4de5"
+ "hash": "24f84fbe6c5c"
 }

@@ -5,8 +5,8 @@
   "kind": "families",
   "isolated": false,
   "items": 8,
-  "hash": "408327321e79",
-  "approx_prompt_tokens": 3367
+  "hash": "2940bb7bbe2f",
+  "approx_prompt_tokens": 3278
  },
  {
   "id": "F002",
@@ -14,8 +14,8 @@
   "kind": "families",
   "isolated": false,
   "items": 3,
-  "hash": "5b8166fdefba",
-  "approx_prompt_tokens": 2204
+  "hash": "b6810e4679e1",
+  "approx_prompt_tokens": 2112
  },
  {
   "id": "F003",
@@ -23,8 +23,8 @@
   "kind": "families",
   "isolated": false,
   "items": 1,
-  "hash": "cb105a6f224a",
-  "approx_prompt_tokens": 1783
+  "hash": "18dce70e170d",
+  "approx_prompt_tokens": 1691
  },
  {
   "id": "F004",
@@ -32,8 +32,8 @@
   "kind": "families",
   "isolated": false,
   "items": 5,
-  "hash": "5da0a70d0171",
-  "approx_prompt_tokens": 2453
+  "hash": "117cc7b01f4c",
+  "approx_prompt_tokens": 2355
  },
  {
   "id": "F005",
@@ -41,8 +41,8 @@
   "kind": "families",
   "isolated": false,
   "items": 5,
-  "hash": "754a0fe9915c",
-  "approx_prompt_tokens": 2390
+  "hash": "2874c2d61bac",
+  "approx_prompt_tokens": 2295
  },
  {
   "id": "E001",
@@ -51,7 +51,7 @@
   "isolated": false,
   "items": 2,
   "hash": "4cc08a27826b",
-  "approx_prompt_tokens": 1089
+  "approx_prompt_tokens": 997
  },
  {
   "id": "E002",
@@ -60,7 +60,7 @@
   "isolated": false,
   "items": 3,
   "hash": "60a90fff4d4c",
-  "approx_prompt_tokens": 1126
+  "approx_prompt_tokens": 1034
  },
  {
   "id": "E003",
@@ -68,8 +68,8 @@
   "kind": "equations",
   "isolated": false,
   "items": 2,
-  "hash": "98dffe7d4de5",
-  "approx_prompt_tokens": 1163
+  "hash": "24f84fbe6c5c",
+  "approx_prompt_tokens": 1071
  },
  {
   "id": "E004",
@@ -78,7 +78,7 @@
   "isolated": false,
   "items": 2,
   "hash": "ee0766091d17",
-  "approx_prompt_tokens": 1128
+  "approx_prompt_tokens": 1036
  },
  {
   "id": "E005",
@@ -87,6 +87,6 @@
   "isolated": false,
   "items": 2,
   "hash": "9123af2fd51c",
-  "approx_prompt_tokens": 1300
+  "approx_prompt_tokens": 1208
  }
 ]

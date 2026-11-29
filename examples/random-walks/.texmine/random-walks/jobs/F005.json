@@ -27,10 +27,10 @@
    "appears_with": [
     "\\gamma",
     "n",
-    "\\varepsilon",
-    "\\mathrm{mix}",
     "t",
-    "\\pi"
+    "\\varepsilon",
+    "\\pi",
+    "\\mathrm{mix}"
    ],
    "flags": [
     "no-definition-found"
@@ -58,10 +58,10 @@
    "appears_with": [
     "\\lambda",
     "\\pi",
-    "\\mathcal{E}",
     "\\operatorname{Var}",
+    "\\mathcal{E}",
     "f",
-    "\\varepsilon"
+    "t"
    ]
   },
   {
@@ -83,12 +83,12 @@
     "[s41 · §4 4. The spectral gap] Small energy means $f$ varies little across edges: a bottleneck."
    ],
    "appears_with": [
-    "\\mathcal{E}",
     "\\pi",
+    "\\mathcal{E}",
     "V",
     "u",
-    "v",
-    "P"
+    "P",
+    "v"
    ]
   },
   {
@@ -108,11 +108,11 @@
     "[s39 · §4 4. The spectral gap] and the gap has the variational characterisation $\\gamma = \\min_f \\mathcal{E}(f) / \\operatorname{Var}_\\pi(f)$ over non-constant $f$."
    ],
    "appears_with": [
-    "f",
     "\\pi",
+    "f",
     "u",
-    "v",
     "P",
+    "v",
     "\\operatorname{Var}"
    ],
    "same_letter_other_fonts": [
@@ -137,10 +137,10 @@
     "[s39 · §4 4. The spectral gap] and the gap has the variational characterisation $\\gamma = \\min_f \\mathcal{E}(f) / \\operatorname{Var}_\\pi(f)$ over non-constant $f$."
    ],
    "appears_with": [
+    "\\pi",
     "\\mathcal{E}",
     "\\gamma",
-    "f",
-    "\\pi"
+    "f"
    ],
    "flags": [
     "no-definition-found"
@@ -148,5 +148,5 @@
   }
  ],
  "prompt_version": "1",
- "hash": "754a0fe9915c"
+ "hash": "2874c2d61bac"
 }

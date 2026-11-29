@@ -215,15 +215,15 @@
       a.innerHTML = rich(e.g) + (e.i ? '<span class="tm-side-intent">' + rich(e.i) + "</span>" : "");
       c.insertAdjacentElement("afterend", a);
     }
-    if (has("legend") && e.f && e.f.length) {
+    if (has("legend") && e.f && e.f.length && !e.nl) {
       var items = e.f.map(function (fi) {
         var f = D.f[fi], s = f.s[0] || {};
-        return s.g ? tex(f.k) + " " + rich(s.g) : null;
+        return s.g ? '<span class="tm-legend-item">' + tex(f.k) + ": " + rich(s.g) + "</span>" : null;
       }).filter(Boolean);
       if (items.length) {
         var l = document.createElement("p");
         l.className = "tm-legend";
-        l.innerHTML = "<span>where</span> " + items.join("; ");
+        l.innerHTML = "<span>where</span> " + items.join("");
         c.insertAdjacentElement("afterend", l);
       }
     }
@@ -238,7 +238,10 @@
       (document.querySelector("article") || document.querySelector("main") || document.body).appendChild(host);
     }
     var rows = D.f.filter(function (f) { return f.src !== "builtin" && f.s.length; }).map(function (f) {
-      var s = f.s.map(function (x) { return rich(x.g); }).join("<br>");
+      var s = f.s.map(function (x) {
+        var sc = (f.s.length > 1 && x.sc !== "all" && x.sc && x.sc.join) ? '<span class="tm-scope">§' + x.sc.join(", §") + "</span>" : "";
+        return rich(x.g) + sc;
+      }).join("<br>");
       var link = f.first ? ' <a href="#" data-jump="' + esc(f.first) + '">↗</a>' : "";
       return "<tr><td>" + tex(f.k) + "</td><td>" + s + "</td><td>" + esc((f.sec || []).filter(Boolean)[0] || "") + link + "</td></tr>";
     });

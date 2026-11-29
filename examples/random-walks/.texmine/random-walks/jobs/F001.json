@@ -20,8 +20,8 @@
    ],
    "contexts": [],
    "appears_with": [
-    "V",
-    "E"
+    "E",
+    "V"
    ]
   },
   {
@@ -52,7 +52,7 @@
     "G",
     "n",
     "d",
-    "\\mu"
+    "\\mathrm{TV}"
    ]
   },
   {
@@ -75,8 +75,8 @@
     "[s23 · §2 2. The stationary distribution] Since $\\sum_{v \\in V} d(v) = 2|E|$, this is indeed a probability vector."
    ],
    "appears_with": [
-    "v",
     "d",
+    "v",
     "V",
     "G",
     "u",
@@ -113,9 +113,9 @@
    "appears_with": [
     "V",
     "\\lambda",
+    "t",
     "\\mathrm{mix}",
     "\\varepsilon",
-    "t",
     "X"
    ],
    "flags": [
@@ -246,5 +246,5 @@
   }
  ],
  "prompt_version": "1",
- "hash": "408327321e79"
+ "hash": "2940bb7bbe2f"
 }

@@ -15,7 +15,7 @@
    "  4. The spectral gap",
    "  5. The bound"
   ],
-  "intro": "A random walk on a network is the simplest model of something diffusing through it: a rumour, a packet, a particle. This note asks one question: how many steps until the walk's position no longer depends on where it began? The answer turns out to be governed by a single number attached to the network, its spectral gap. Let $G = (V, E)$ be a finite connected graph, with $n = |V|$ vertices. For a vertex $v$ we write $d(v)$ for its degree, the number of edges incident to $v$. The graph G is undirected, so every edge can be traversed both ways. A simple random walk starts at some vertex $X_0$ and, at every step, moves to a neighbour chosen uniformly at random. Its transition matrix $P$ has entries $P_{uv} = \\begin{cases} \\dfrac{1}{d(u)} & \\text{if } \\{u, v\\} \\in E, \\\\ 0 & \\text{otherwise,} \\end{cases}$ so that $P_{uv}$ is the probability of stepping from $u$ to $v$. Iterating, we denote by $p^{(t)}_{uv}$ the probability that the walk started at $u$ is at $v$ after $t$ steps; in matrix terms $p^{(t)}_{uv} = (P^t)_{uv}$. The stationary distribution A probability vector $\\pi$ on $V$ is stationary if one step of the walk leaves it unchanged: For simple random walk the stationary distribution is proportional to degree, where $\\pi_v$ is the long-run fraction of time spent at $v$:"
+  "intro": "A random walk on a network is the simplest model of something diffusing through it: a rumour, a packet, a particle. This note asks one question: how many steps until the walk's position no longer depends on where it began? The answer turns out to be governed by a single number attached to the network, its spectral gap. Let $G = (V, E)$ be a finite connected graph, with $n = |V|$ vertices. For a vertex $v$ we write $d(v)$ for its degree, the number of edges incident to $v$. The graph G is undirected, so every edge can be traversed both ways. A simple random walk starts at some vertex $X_0$ and, at every step, moves to a neighbour chosen uniformly at random. Its transition matrix $P$ has entries so that $P_{uv}$ is the probability of stepping from $u$ to $v$. Iterating, we denote by $p^{(t)}_{uv}$ the probability that the walk started at $u$ is at $v$ after $t$ steps; in matrix terms $p^{(t)}_{uv} = (P^t)_{uv}$."
  },
  "sections": [
   {
@@ -98,246 +98,186 @@
   },
   {
    "id": 3,
-   "block": 1,
-   "section": 1,
-   "text": "1."
-  },
-  {
-   "id": 4,
-   "block": 1,
-   "section": 1,
-   "text": "Walks on graphs"
-  },
-  {
-   "id": 5,
    "block": 2,
    "section": 1,
    "text": "Let ⟦s1⟧ be a finite connected graph, with ⟦s2⟧ vertices."
   },
   {
-   "id": 6,
+   "id": 4,
    "block": 2,
    "section": 1,
    "text": "For a vertex ⟦s3⟧ we write ⟦s4⟧ for its degree, the number of edges incident to ⟦s5⟧."
   },
   {
-   "id": 7,
+   "id": 5,
    "block": 2,
    "section": 1,
    "text": "The graph G is undirected, so every edge can be traversed both ways."
   },
   {
-   "id": 8,
+   "id": 6,
    "block": 3,
    "section": 1,
    "text": "A simple random walk starts at some vertex ⟦s6⟧ and, at every step, moves to a neighbour chosen uniformly at random."
   },
   {
-   "id": 9,
+   "id": 7,
    "block": 3,
    "section": 1,
    "text": "Its transition matrix ⟦s7⟧ has entries"
   },
   {
-   "id": 10,
+   "id": 8,
    "block": 4,
    "section": 1,
    "text": "⟦s8⟧"
   },
   {
-   "id": 11,
+   "id": 9,
    "block": 5,
    "section": 1,
    "text": "so that ⟦s9⟧ is the probability of stepping from ⟦s10⟧ to ⟦s11⟧."
   },
   {
-   "id": 12,
+   "id": 10,
    "block": 5,
    "section": 1,
    "text": "Iterating, we denote by ⟦s12⟧ the probability that the walk started at ⟦s13⟧ is at ⟦s14⟧ after ⟦s15⟧ steps; in matrix terms ⟦s16⟧."
   },
   {
-   "id": 13,
-   "block": 6,
-   "section": 2,
-   "text": "2."
-  },
-  {
-   "id": 14,
-   "block": 6,
-   "section": 2,
-   "text": "The stationary distribution"
-  },
-  {
-   "id": 15,
+   "id": 11,
    "block": 7,
    "section": 2,
    "text": "A probability vector ⟦s17⟧ on ⟦s18⟧ is stationary if one step of the walk leaves it unchanged:"
   },
   {
-   "id": 16,
+   "id": 12,
    "block": 8,
    "section": 2,
    "text": "⟦s19⟧"
   },
   {
-   "id": 17,
+   "id": 13,
    "block": 9,
    "section": 2,
    "text": "For simple random walk the stationary distribution is proportional to degree, where ⟦s20⟧ is the long-run fraction of time spent at ⟦s21⟧:"
   },
   {
-   "id": 18,
+   "id": 14,
    "block": 10,
    "section": 2,
    "text": "⟦s22⟧"
   },
   {
-   "id": 19,
+   "id": 15,
    "block": 11,
    "section": 2,
    "text": "Since ⟦s23⟧, this is indeed a probability vector."
   },
   {
-   "id": 20,
+   "id": 16,
    "block": 11,
    "section": 2,
    "text": "We write ⟦s24⟧ for the smallest stationary mass."
   },
   {
-   "id": 21,
-   "block": 12,
-   "section": 3,
-   "text": "3."
-  },
-  {
-   "id": 22,
-   "block": 12,
-   "section": 3,
-   "text": "Distance to stationarity"
-  },
-  {
-   "id": 23,
+   "id": 17,
    "block": 13,
    "section": 3,
    "text": "To measure how far the walk is from equilibrium we use total variation distance,"
   },
   {
-   "id": 24,
+   "id": 18,
    "block": 14,
    "section": 3,
    "text": "⟦s25⟧"
   },
   {
-   "id": 25,
+   "id": 19,
    "block": 15,
    "section": 3,
    "text": "where ⟦s26⟧ and ⟦s27⟧ are probability distributions on ⟦s28⟧."
   },
   {
-   "id": 26,
+   "id": 20,
    "block": 15,
    "section": 3,
    "text": "The mixing time is the first time at which every starting point is within ⟦s29⟧ of ⟦s30⟧:"
   },
   {
-   "id": 27,
+   "id": 21,
    "block": 16,
    "section": 3,
    "text": "⟦s31⟧"
   },
   {
-   "id": 28,
-   "block": 17,
-   "section": 4,
-   "text": "4."
-  },
-  {
-   "id": 29,
-   "block": 17,
-   "section": 4,
-   "text": "The spectral gap"
-  },
-  {
-   "id": 30,
+   "id": 22,
    "block": 18,
    "section": 4,
    "text": "The matrix ⟦s32⟧ is reversible with respect to ⟦s33⟧, so its eigenvalues are real and can be ordered ⟦s34⟧."
   },
   {
-   "id": 31,
+   "id": 23,
    "block": 18,
    "section": 4,
    "text": "Here the index runs up to ⟦s35⟧ because there is one eigenvalue per vertex."
   },
   {
-   "id": 32,
+   "id": 24,
    "block": 18,
    "section": 4,
    "text": "The spectral gap is ⟦s36⟧."
   },
   {
-   "id": 33,
+   "id": 25,
    "block": 19,
    "section": 4,
    "text": "The Dirichlet energy of a function ⟦s37⟧ is"
   },
   {
-   "id": 34,
+   "id": 26,
    "block": 20,
    "section": 4,
    "text": "⟦s38⟧"
   },
   {
-   "id": 35,
+   "id": 27,
    "block": 21,
    "section": 4,
    "text": "and the gap has the variational characterisation ⟦s39⟧ over non-constant ⟦s40⟧."
   },
   {
-   "id": 36,
+   "id": 28,
    "block": 21,
    "section": 4,
    "text": "Small energy means ⟦s41⟧ varies little across edges: a bottleneck."
   },
   {
-   "id": 37,
-   "block": 22,
-   "section": 5,
-   "text": "5."
-  },
-  {
-   "id": 38,
-   "block": 22,
-   "section": 5,
-   "text": "The bound"
-  },
-  {
-   "id": 39,
+   "id": 29,
    "block": 23,
    "section": 5,
    "text": "Combining the spectral decomposition of ⟦s42⟧ with Cauchy–Schwarz gives the standard estimate"
   },
   {
-   "id": 40,
+   "id": 30,
    "block": 24,
    "section": 5,
    "text": "⟦s43⟧"
   },
   {
-   "id": 41,
+   "id": 31,
    "block": 25,
    "section": 5,
    "text": "Now let ⟦s44⟧ denote the number of steps taken so far."
   },
   {
-   "id": 42,
+   "id": 32,
    "block": 25,
    "section": 5,
    "text": "After ⟦s45⟧ steps, the law of ⟦s46⟧ is within ⟦s47⟧ of ⟦s48⟧ no matter where the walk started."
   },
   {
-   "id": 43,
+   "id": 33,
    "block": 25,
    "section": 5,
    "text": "A large gap ⟦s49⟧ means fast forgetting; a bottleneck forces ⟦s50⟧ to be small."
@@ -357,7 +297,7 @@
    "block": 2,
    "line": 12,
    "entity_encoded": false,
-   "sentence": 5,
+   "sentence": 3,
    "occurrences": [
     "o1",
     "o2",
@@ -395,7 +335,7 @@
    "block": 2,
    "line": 12,
    "entity_encoded": false,
-   "sentence": 5,
+   "sentence": 3,
    "occurrences": [
     "o5",
     "o6",
@@ -425,7 +365,7 @@
    "block": 2,
    "line": 12,
    "entity_encoded": false,
-   "sentence": 6,
+   "sentence": 4,
    "occurrences": [
     "o10"
    ],
@@ -447,7 +387,7 @@
    "block": 2,
    "line": 13,
    "entity_encoded": false,
-   "sentence": 6,
+   "sentence": 4,
    "occurrences": [
     "o11",
     "o12"
@@ -470,7 +410,7 @@
    "block": 2,
    "line": 13,
    "entity_encoded": false,
-   "sentence": 6,
+   "sentence": 4,
    "occurrences": [
     "o13"
    ],
@@ -492,7 +432,7 @@
    "block": 3,
    "line": 16,
    "entity_encoded": false,
-   "sentence": 8,
+   "sentence": 6,
    "occurrences": [
     "o14"
    ],
@@ -514,7 +454,7 @@
    "block": 3,
    "line": 17,
    "entity_encoded": false,
-   "sentence": 9,
+   "sentence": 7,
    "occurrences": [
     "o15"
    ],
@@ -536,7 +476,7 @@
    "block": 4,
    "line": 19,
    "entity_encoded": false,
-   "sentence": 10,
+   "sentence": 8,
    "occurrences": [
     "o16",
     "o17",
@@ -562,7 +502,7 @@
     "score": 0.55
    },
    "n_symbols": 5,
-   "lead_in": 9
+   "lead_in": 7
   },
   {
    "id": "s9",
@@ -577,7 +517,7 @@
    "block": 5,
    "line": 23,
    "entity_encoded": false,
-   "sentence": 11,
+   "sentence": 9,
    "occurrences": [
     "o26",
     "o27",
@@ -601,7 +541,7 @@
    "block": 5,
    "line": 23,
    "entity_encoded": false,
-   "sentence": 11,
+   "sentence": 9,
    "occurrences": [
     "o29"
    ],
@@ -623,7 +563,7 @@
    "block": 5,
    "line": 23,
    "entity_encoded": false,
-   "sentence": 11,
+   "sentence": 9,
    "occurrences": [
     "o30"
    ],
@@ -645,7 +585,7 @@
    "block": 5,
    "line": 24,
    "entity_encoded": false,
-   "sentence": 12,
+   "sentence": 10,
    "occurrences": [
     "o31",
     "o32",
@@ -670,7 +610,7 @@
    "block": 5,
    "line": 24,
    "entity_encoded": false,
-   "sentence": 12,
+   "sentence": 10,
    "occurrences": [
     "o35"
    ],
@@ -692,7 +632,7 @@
    "block": 5,
    "line": 24,
    "entity_encoded": false,
-   "sentence": 12,
+   "sentence": 10,
    "occurrences": [
     "o36"
    ],
@@ -714,7 +654,7 @@
    "block": 5,
    "line": 24,
    "entity_encoded": false,
-   "sentence": 12,
+   "sentence": 10,
    "occurrences": [
     "o37"
    ],
@@ -736,7 +676,7 @@
    "block": 5,
    "line": 25,
    "entity_encoded": false,
-   "sentence": 12,
+   "sentence": 10,
    "occurrences": [
     "o38",
     "o39",
@@ -776,7 +716,7 @@
    "block": 7,
    "line": 29,
    "entity_encoded": false,
-   "sentence": 15,
+   "sentence": 11,
    "occurrences": [
     "o47"
    ],
@@ -798,7 +738,7 @@
    "block": 7,
    "line": 29,
    "entity_encoded": false,
-   "sentence": 15,
+   "sentence": 11,
    "occurrences": [
     "o48"
    ],
@@ -820,7 +760,7 @@
    "block": 8,
    "line": 32,
    "entity_encoded": false,
-   "sentence": 16,
+   "sentence": 12,
    "occurrences": [
     "o49",
     "o50",
@@ -831,7 +771,7 @@
    "principal": null,
    "lhs": null,
    "n_symbols": 2,
-   "lead_in": 15
+   "lead_in": 11
   },
   {
    "id": "s20",
@@ -846,7 +786,7 @@
    "block": 9,
    "line": 37,
    "entity_encoded": false,
-   "sentence": 17,
+   "sentence": 13,
    "occurrences": [
     "o53",
     "o54"
@@ -869,7 +809,7 @@
    "block": 9,
    "line": 37,
    "entity_encoded": false,
-   "sentence": 17,
+   "sentence": 13,
    "occurrences": [
     "o55"
    ],
@@ -891,7 +831,7 @@
    "block": 10,
    "line": 39,
    "entity_encoded": false,
-   "sentence": 18,
+   "sentence": 14,
    "occurrences": [
     "o56",
     "o57",
@@ -913,7 +853,7 @@
     "score": 0.55
    },
    "n_symbols": 4,
-   "lead_in": 17
+   "lead_in": 13
   },
   {
    "id": "s23",
@@ -928,7 +868,7 @@
    "block": 11,
    "line": 43,
    "entity_encoded": false,
-   "sentence": 19,
+   "sentence": 15,
    "occurrences": [
     "o64",
     "o65",
@@ -965,7 +905,7 @@
    "block": 11,
    "line": 44,
    "entity_encoded": false,
-   "sentence": 20,
+   "sentence": 16,
    "occurrences": [
     "o74",
     "o75",
@@ -997,7 +937,7 @@
    "block": 14,
    "line": 50,
    "entity_encoded": false,
-   "sentence": 24,
+   "sentence": 18,
    "occurrences": [
     "o81",
     "o82",
@@ -1026,7 +966,7 @@
    "principal": null,
    "lhs": null,
    "n_symbols": 3,
-   "lead_in": 23
+   "lead_in": 17
   },
   {
    "id": "s26",
@@ -1041,7 +981,7 @@
    "block": 15,
    "line": 54,
    "entity_encoded": false,
-   "sentence": 25,
+   "sentence": 19,
    "occurrences": [
     "o99"
    ],
@@ -1063,7 +1003,7 @@
    "block": 15,
    "line": 54,
    "entity_encoded": false,
-   "sentence": 25,
+   "sentence": 19,
    "occurrences": [
     "o100"
    ],
@@ -1085,7 +1025,7 @@
    "block": 15,
    "line": 54,
    "entity_encoded": false,
-   "sentence": 25,
+   "sentence": 19,
    "occurrences": [
     "o101"
    ],
@@ -1107,7 +1047,7 @@
    "block": 15,
    "line": 55,
    "entity_encoded": false,
-   "sentence": 26,
+   "sentence": 20,
    "occurrences": [
     "o102"
    ],
@@ -1129,7 +1069,7 @@
    "block": 15,
    "line": 55,
    "entity_encoded": false,
-   "sentence": 26,
+   "sentence": 20,
    "occurrences": [
     "o103"
    ],
@@ -1151,7 +1091,7 @@
    "block": 16,
    "line": 57,
    "entity_encoded": false,
-   "sentence": 27,
+   "sentence": 21,
    "occurrences": [
     "o104",
     "o105",
@@ -1184,7 +1124,7 @@
     "score": 0.55
    },
    "n_symbols": 4,
-   "lead_in": 26
+   "lead_in": 20
   },
   {
    "id": "s32",
@@ -1199,7 +1139,7 @@
    "block": 18,
    "line": 63,
    "entity_encoded": false,
-   "sentence": 30,
+   "sentence": 22,
    "occurrences": [
     "o123"
    ],
@@ -1221,7 +1161,7 @@
    "block": 18,
    "line": 63,
    "entity_encoded": false,
-   "sentence": 30,
+   "sentence": 22,
    "occurrences": [
     "o124"
    ],
@@ -1243,7 +1183,7 @@
    "block": 18,
    "line": 64,
    "entity_encoded": false,
-   "sentence": 30,
+   "sentence": 22,
    "occurrences": [
     "o125",
     "o126",
@@ -1275,7 +1215,7 @@
    "block": 18,
    "line": 65,
    "entity_encoded": false,
-   "sentence": 31,
+   "sentence": 23,
    "occurrences": [
     "o136"
    ],
@@ -1297,7 +1237,7 @@
    "block": 18,
    "line": 65,
    "entity_encoded": false,
-   "sentence": 32,
+   "sentence": 24,
    "occurrences": [
     "o137",
     "o138",
@@ -1326,7 +1266,7 @@
    "block": 19,
    "line": 67,
    "entity_encoded": false,
-   "sentence": 33,
+   "sentence": 25,
    "occurrences": [
     "o141",
     "o142",
@@ -1355,7 +1295,7 @@
    "block": 20,
    "line": 69,
    "entity_encoded": false,
-   "sentence": 34,
+   "sentence": 26,
    "occurrences": [
     "o145",
     "o146",
@@ -1387,7 +1327,7 @@
     "score": 0.55
    },
    "n_symbols": 6,
-   "lead_in": 33
+   "lead_in": 25
   },
   {
    "id": "s39",
@@ -1402,7 +1342,7 @@
    "block": 21,
    "line": 73,
    "entity_encoded": false,
-   "sentence": 35,
+   "sentence": 27,
    "occurrences": [
     "o161",
     "o162",
@@ -1439,7 +1379,7 @@
    "block": 21,
    "line": 74,
    "entity_encoded": false,
-   "sentence": 35,
+   "sentence": 27,
    "occurrences": [
     "o170"
    ],
@@ -1461,7 +1401,7 @@
    "block": 21,
    "line": 74,
    "entity_encoded": false,
-   "sentence": 36,
+   "sentence": 28,
    "occurrences": [
     "o171"
    ],
@@ -1483,7 +1423,7 @@
    "block": 23,
    "line": 78,
    "entity_encoded": false,
-   "sentence": 39,
+   "sentence": 29,
    "occurrences": [
     "o172"
    ],
@@ -1505,7 +1445,7 @@
    "block": 24,
    "line": 80,
    "entity_encoded": false,
-   "sentence": 40,
+   "sentence": 30,
    "occurrences": [
     "o173",
     "o174",
@@ -1538,7 +1478,7 @@
    "principal": null,
    "lhs": null,
    "n_symbols": 5,
-   "lead_in": 39
+   "lead_in": 29
   },
   {
    "id": "s44",
@@ -1553,7 +1493,7 @@
    "block": 25,
    "line": 87,
    "entity_encoded": false,
-   "sentence": 41,
+   "sentence": 31,
    "occurrences": [
     "o191"
    ],
@@ -1575,7 +1515,7 @@
    "block": 25,
    "line": 87,
    "entity_encoded": false,
-   "sentence": 42,
+   "sentence": 32,
    "occurrences": [
     "o192",
     "o193",
@@ -1603,7 +1543,7 @@
    "block": 25,
    "line": 88,
    "entity_encoded": false,
-   "sentence": 42,
+   "sentence": 32,
    "occurrences": [
     "o197",
     "o198"
@@ -1626,7 +1566,7 @@
    "block": 25,
    "line": 88,
    "entity_encoded": false,
-   "sentence": 42,
+   "sentence": 32,
    "occurrences": [
     "o199"
    ],
@@ -1648,7 +1588,7 @@
    "block": 25,
    "line": 88,
    "entity_encoded": false,
-   "sentence": 42,
+   "sentence": 32,
    "occurrences": [
     "o200"
    ],
@@ -1670,7 +1610,7 @@
    "block": 25,
    "line": 89,
    "entity_encoded": false,
-   "sentence": 43,
+   "sentence": 33,
    "occurrences": [
     "o201"
    ],
@@ -1692,7 +1632,7 @@
    "block": 25,
    "line": 89,
    "entity_encoded": false,
-   "sentence": 43,
+   "sentence": 33,
    "occurrences": [
     "o202"
    ],
@@ -5996,14 +5936,14 @@
    "definitions": [
     {
      "span": "s1",
-     "sentence": 5,
+     "sentence": 3,
      "score": 0.75,
      "pattern": "math="
     }
    ],
    "cooccurs": [
-    "V",
-    "E"
+    "E",
+    "V"
    ],
    "collisions": [],
    "flags": [],
@@ -6053,8 +5993,8 @@
    "cooccurs": [
     "v",
     "\\pi",
-    "V",
     "E",
+    "V",
     "u",
     "P",
     "d",
@@ -6098,7 +6038,7 @@
    "definitions": [
     {
      "span": "s1",
-     "sentence": 5,
+     "sentence": 3,
      "score": 0.5,
      "pattern": "component-of:G"
     }
@@ -6109,8 +6049,8 @@
     "G",
     "n",
     "d",
-    "\\mu",
     "\\mathrm{TV}",
+    "\\mu",
     "\\nu"
    ],
    "collisions": [],
@@ -6146,14 +6086,14 @@
    "definitions": [
     {
      "span": "s1",
-     "sentence": 5,
+     "sentence": 3,
      "score": 0.5,
      "pattern": "component-of:G"
     }
    ],
    "cooccurs": [
-    "v",
     "d",
+    "v",
     "V",
     "G",
     "u",
@@ -6200,19 +6140,19 @@
    "definitions": [
     {
      "span": "s44",
-     "sentence": 41,
+     "sentence": 31,
      "score": 1.0,
      "pattern": "let-be"
     },
     {
      "span": "s2",
-     "sentence": 5,
+     "sentence": 3,
      "score": 0.55,
      "pattern": "math="
     },
     {
      "span": "s35",
-     "sentence": 31,
+     "sentence": 23,
      "score": 0.4,
      "pattern": "appositive-before"
     }
@@ -6220,9 +6160,9 @@
    "cooccurs": [
     "V",
     "\\lambda",
+    "t",
     "\\mathrm{mix}",
     "\\varepsilon",
-    "t",
     "X"
    ],
    "collisions": [],
@@ -6266,8 +6206,8 @@
     "E",
     "n",
     "\\pi",
-    "\\mu",
-    "\\mathrm{TV}"
+    "\\mathrm{TV}",
+    "\\mu"
    ],
    "collisions": [],
    "flags": [],
@@ -6316,19 +6256,19 @@
    "definitions": [
     {
      "span": "s3",
-     "sentence": 6,
+     "sentence": 4,
      "score": 0.4,
      "pattern": "appositive-before"
     },
     {
      "span": "s5",
-     "sentence": 6,
+     "sentence": 4,
      "score": 0.4,
      "pattern": "appositive-before"
     },
     {
      "span": "s21",
-     "sentence": 17,
+     "sentence": 13,
      "score": 0.4,
      "pattern": "appositive-before"
     }
@@ -6376,13 +6316,13 @@
    "definitions": [
     {
      "span": "s4",
-     "sentence": 6,
+     "sentence": 4,
      "score": 0.9,
      "pattern": "write-for"
     },
     {
      "span": "s23",
-     "sentence": 19,
+     "sentence": 15,
      "score": 0.55,
      "pattern": "math="
     }
@@ -6427,13 +6367,13 @@
    "definitions": [
     {
      "span": "s6",
-     "sentence": 8,
+     "sentence": 6,
      "score": 0.4,
      "pattern": "appositive-before"
     },
     {
      "span": "s46",
-     "sentence": 42,
+     "sentence": 32,
      "score": 0.4,
      "pattern": "appositive-before"
     }
@@ -6483,37 +6423,37 @@
    "definitions": [
     {
      "span": "s9",
-     "sentence": 11,
+     "sentence": 9,
      "score": 0.6,
      "pattern": "x-is-the"
     },
     {
      "span": "s8",
-     "sentence": 10,
+     "sentence": 8,
      "score": 0.55,
      "pattern": "math="
     },
     {
      "span": "s16",
-     "sentence": 12,
+     "sentence": 10,
      "score": 0.5,
      "pattern": "component-of:p"
     },
     {
      "span": "s7",
-     "sentence": 9,
+     "sentence": 7,
      "score": 0.4,
      "pattern": "appositive-before"
     },
     {
      "span": "s32",
-     "sentence": 30,
+     "sentence": 22,
      "score": 0.4,
      "pattern": "appositive-before"
     },
     {
      "span": "s42",
-     "sentence": 39,
+     "sentence": 29,
      "score": 0.4,
      "pattern": "appositive-before"
     }
@@ -6569,13 +6509,13 @@
    "definitions": [
     {
      "span": "s10",
-     "sentence": 11,
+     "sentence": 9,
      "score": 0.4,
      "pattern": "appositive-before"
     },
     {
      "span": "s13",
-     "sentence": 12,
+     "sentence": 10,
      "score": 0.4,
      "pattern": "appositive-before"
     }
@@ -6628,8 +6568,8 @@
     "V",
     "u",
     "P",
-    "\\mu",
-    "\\mathrm{TV}"
+    "\\mathrm{TV}",
+    "\\mu"
    ],
    "collisions": [],
    "flags": [],
@@ -6666,13 +6606,13 @@
    "definitions": [
     {
      "span": "s12",
-     "sentence": 12,
+     "sentence": 10,
      "score": 0.95,
      "pattern": "denote-by"
     },
     {
      "span": "s16",
-     "sentence": 12,
+     "sentence": 10,
      "score": 0.55,
      "pattern": "math="
     }
@@ -6683,9 +6623,9 @@
     "v",
     "P",
     "\\varepsilon",
-    "\\mathrm{mix}",
     "\\mathrm{TV}",
-    "\\pi"
+    "\\pi",
+    "\\mathrm{mix}"
    ],
    "collisions": [],
    "flags": [],
@@ -6724,7 +6664,7 @@
    "definitions": [
     {
      "span": "s31",
-     "sentence": 27,
+     "sentence": 21,
      "score": 0.55,
      "pattern": "math="
     }
@@ -6785,37 +6725,37 @@
    "definitions": [
     {
      "span": "s20",
-     "sentence": 17,
+     "sentence": 13,
      "score": 1.0,
      "pattern": "where-is"
     },
     {
      "span": "s24",
-     "sentence": 20,
+     "sentence": 16,
      "score": 0.75,
      "pattern": "math="
     },
     {
      "span": "s22",
-     "sentence": 18,
+     "sentence": 14,
      "score": 0.55,
      "pattern": "math="
     },
     {
      "span": "s17",
-     "sentence": 15,
+     "sentence": 11,
      "score": 0.4,
      "pattern": "appositive-before"
     },
     {
      "span": "s30",
-     "sentence": 26,
+     "sentence": 20,
      "score": 0.4,
      "pattern": "appositive-before"
     },
     {
      "span": "s48",
-     "sentence": 42,
+     "sentence": 32,
      "score": 0.4,
      "pattern": "appositive-before"
     }
@@ -6823,10 +6763,10 @@
    "cooccurs": [
     "v",
     "P",
+    "t",
+    "u",
     "\\varepsilon",
     "\\mathrm{mix}",
-    "u",
-    "t",
     "\\mathcal{E}",
     "f"
    ],
@@ -6869,10 +6809,10 @@
     "V",
     "d",
     "E",
-    "\\mu",
     "\\mathrm{TV}",
+    "\\mu",
     "\\nu",
-    "\\mathcal{E}"
+    "u"
    ],
    "collisions": [],
    "flags": [],
@@ -6911,9 +6851,9 @@
    "definitions": [],
    "cooccurs": [
     "\\pi",
+    "t",
     "\\varepsilon",
     "\\mathrm{mix}",
-    "t",
     "\\gamma",
     "v",
     "u",
@@ -6950,13 +6890,13 @@
    "definitions": [],
    "cooccurs": [
     "\\mathrm{TV}",
-    "V",
-    "v",
     "\\mu",
     "\\nu",
-    "\\varepsilon",
-    "\\mathrm{mix}",
-    "u"
+    "V",
+    "v",
+    "t",
+    "u",
+    "\\varepsilon"
    ],
    "collisions": [],
    "flags": [],
@@ -6988,16 +6928,16 @@
    "definitions": [
     {
      "span": "s26",
-     "sentence": 25,
+     "sentence": 19,
      "score": 0.9,
      "pattern": "where-are"
     }
    ],
    "cooccurs": [
-    "V",
-    "v",
     "\\mathrm{TV}",
-    "\\nu"
+    "\\nu",
+    "V",
+    "v"
    ],
    "collisions": [],
    "flags": [],
@@ -7036,12 +6976,12 @@
    "cooccurs": [
     "\\pi",
     "\\lambda",
-    "v",
     "\\mathrm{TV}",
-    "\\varepsilon",
-    "\\mathrm{mix}",
+    "v",
+    "t",
     "u",
-    "t"
+    "\\varepsilon",
+    "\\mathrm{mix}"
    ],
    "collisions": [],
    "flags": [],
@@ -7073,16 +7013,16 @@
    "definitions": [
     {
      "span": "s27",
-     "sentence": 25,
+     "sentence": 19,
      "score": 0.9,
      "pattern": "where-are"
     }
    ],
    "cooccurs": [
-    "V",
-    "v",
+    "\\mathrm{TV}",
     "\\mu",
-    "\\mathrm{TV}"
+    "V",
+    "v"
    ],
    "collisions": [],
    "flags": [],
@@ -7113,14 +7053,14 @@
    "decorates": null,
    "definitions": [],
    "cooccurs": [
-    "V",
-    "v",
     "\\mu",
     "\\nu",
-    "\\varepsilon",
-    "\\mathrm{mix}",
+    "V",
+    "v",
+    "t",
     "u",
-    "t"
+    "\\varepsilon",
+    "\\pi"
    ],
    "collisions": [],
    "flags": [
@@ -7158,14 +7098,14 @@
    "definitions": [
     {
      "span": "s29",
-     "sentence": 26,
+     "sentence": 20,
      "score": 0.4,
      "pattern": "appositive-before"
     }
    ],
    "cooccurs": [
-    "\\mathrm{mix}",
     "t",
+    "\\mathrm{mix}",
     "\\pi",
     "u",
     "\\mathrm{TV}",
@@ -7204,8 +7144,8 @@
    "decorates": null,
    "definitions": [],
    "cooccurs": [
-    "\\varepsilon",
     "t",
+    "\\varepsilon",
     "\\pi",
     "u",
     "\\mathrm{TV}",
@@ -7243,13 +7183,13 @@
    "decorates": null,
    "definitions": [],
    "cooccurs": [
-    "\\varepsilon",
-    "\\mathrm{mix}",
-    "u",
     "t",
+    "u",
+    "\\varepsilon",
     "\\mathrm{TV}",
-    "p",
-    "\\pi"
+    "\\pi",
+    "\\mathrm{mix}",
+    "p"
    ],
    "collisions": [],
    "flags": [],
@@ -7279,13 +7219,13 @@
    "decorates": null,
    "definitions": [],
    "cooccurs": [
-    "\\varepsilon",
-    "\\mathrm{mix}",
-    "u",
     "t",
+    "u",
+    "\\varepsilon",
     "\\mathrm{TV}",
-    "p",
-    "\\pi"
+    "\\pi",
+    "\\mathrm{mix}",
+    "p"
    ],
    "collisions": [],
    "flags": [],
@@ -7317,10 +7257,10 @@
    "decorates": null,
    "definitions": [],
    "cooccurs": [
-    "\\varepsilon",
-    "\\mathrm{mix}",
     "t",
+    "\\varepsilon",
     "\\pi",
+    "\\mathrm{mix}",
     "u",
     "\\mathrm{TV}",
     "p",
@@ -7361,10 +7301,10 @@
    "cooccurs": [
     "\\gamma",
     "n",
-    "\\varepsilon",
-    "\\mathrm{mix}",
     "t",
-    "\\pi"
+    "\\varepsilon",
+    "\\pi",
+    "\\mathrm{mix}"
    ],
    "collisions": [],
    "flags": [
@@ -7431,9 +7371,9 @@
    "cooccurs": [
     "n",
     "\\lambda",
+    "t",
     "\\mathrm{mix}",
-    "\\varepsilon",
-    "t"
+    "\\varepsilon"
    ],
    "collisions": [],
    "flags": [],
@@ -7500,25 +7440,25 @@
    "definitions": [
     {
      "span": "s36",
-     "sentence": 32,
+     "sentence": 24,
      "score": 0.75,
      "pattern": "math="
     },
     {
      "span": "s39",
-     "sentence": 35,
+     "sentence": 27,
      "score": 0.75,
      "pattern": "math="
     },
     {
      "span": "s49",
-     "sentence": 43,
+     "sentence": 33,
      "score": 0.4,
      "pattern": "appositive-before"
     },
     {
      "span": "s50",
-     "sentence": 43,
+     "sentence": 33,
      "score": 0.4,
      "pattern": "appositive-before"
     }
@@ -7526,12 +7466,12 @@
    "cooccurs": [
     "\\lambda",
     "\\pi",
-    "\\mathcal{E}",
     "\\operatorname{Var}",
+    "\\mathcal{E}",
     "f",
+    "t",
     "\\varepsilon",
-    "\\mathrm{mix}",
-    "t"
+    "\\mathrm{mix}"
    ],
    "collisions": [],
    "flags": [],
@@ -7566,18 +7506,18 @@
    "definitions": [
     {
      "span": "s37",
-     "sentence": 33,
+     "sentence": 25,
      "score": 0.8,
      "pattern": "math:"
     }
    ],
    "cooccurs": [
-    "\\mathcal{E}",
     "\\pi",
+    "\\mathcal{E}",
     "V",
     "u",
-    "v",
     "P",
+    "v",
     "\\operatorname{Var}",
     "\\gamma"
    ],
@@ -7609,8 +7549,8 @@
    "decorates": null,
    "definitions": [],
    "cooccurs": [
-    "V",
-    "f"
+    "f",
+    "V"
    ],
    "collisions": [],
    "flags": [],
@@ -7640,8 +7580,8 @@
    "decorates": null,
    "definitions": [],
    "cooccurs": [
-    "V",
-    "f"
+    "f",
+    "V"
    ],
    "collisions": [],
    "flags": [],
@@ -7673,17 +7613,17 @@
    "definitions": [
     {
      "span": "s38",
-     "sentence": 34,
+     "sentence": 26,
      "score": 0.55,
      "pattern": "math="
     }
    ],
    "cooccurs": [
-    "f",
     "\\pi",
+    "f",
     "u",
-    "v",
     "P",
+    "v",
     "\\operatorname{Var}",
     "\\gamma"
    ],
@@ -7719,10 +7659,10 @@
    "decorates": null,
    "definitions": [],
    "cooccurs": [
+    "\\pi",
     "\\mathcal{E}",
     "\\gamma",
-    "f",
-    "\\pi"
+    "f"
    ],
    "collisions": [],
    "flags": [
@@ -7754,12 +7694,12 @@
    "decorates": null,
    "definitions": [],
    "cooccurs": [
+    "t",
     "\\varepsilon",
     "\\lambda",
-    "\\mathrm{mix}",
-    "t",
+    "\\pi",
     "\\gamma",
-    "\\pi"
+    "\\mathrm{mix}"
    ],
    "collisions": [],
    "flags": [],
@@ -7789,12 +7729,12 @@
    "decorates": null,
    "definitions": [],
    "cooccurs": [
+    "t",
     "\\varepsilon",
     "\\lambda",
-    "\\mathrm{mix}",
-    "t",
+    "\\pi",
     "\\gamma",
-    "\\pi"
+    "\\mathrm{mix}"
    ],
    "collisions": [],
    "flags": [],

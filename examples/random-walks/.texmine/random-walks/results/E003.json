@@ -1,0 +1,14 @@
+{
+ "job": "E003",
+ "agent": "claude worker",
+ "items": [
+  {"span": "s25",
+   "gloss": "the total variation distance between $\\mu$ and $\\nu$ is half the sum, over all vertices, of the absolute difference of their probabilities.",
+   "intent": "defines the distance used in §3 to measure how far the walk's distribution is from equilibrium; it is the metric inside the mixing time.",
+   "subexpressions": {"x10": "normalising factor so the distance lies between 0 and 1", "x11": "probability $\\mu$ assigns to vertex $v$", "x12": "probability $\\nu$ assigns to vertex $v$"}},
+  {"span": "s31",
+   "gloss": "the mixing time $t_{\\mathrm{mix}}(\\varepsilon)$ is the least $t$ such that from every starting vertex the walk is within $\\varepsilon$ of $\\pi$ in total variation.",
+   "intent": "makes precise the question of how many steps until the walk forgets its start; the bound in §5 is stated for this quantity.",
+   "subexpressions": {"x13": "the mixing time at tolerance $\\varepsilon$", "x14": "the set of times $t$ at which the worst-case start is within $\\varepsilon$ of $\\pi$"}}
+ ]
+}

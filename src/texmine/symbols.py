@@ -53,6 +53,7 @@ class Occurrence:
     sup_parts: list[str] = field(default_factory=list)
     arg: str | None = None  # filled when the occurrence heads a function application
     decorates: str | None = None  # for accents: the underlying family
+    bare_arg: bool = False  # an unbraced macro argument (\frac ab): wrapping needs braces
 
 
 @dataclass
@@ -311,7 +312,9 @@ class _Miner:
                 self.visit(n.opt, in_script)
             for a in n.args:
                 if a.name != "raw":
-                    self.visit(a, in_script)
+                    occ = self.visit(a, in_script)
+                    if occ is not None and a.kind != "group":
+                        occ.bare_arg = True
             return None
         return None
 
@@ -348,7 +351,9 @@ class _Miner:
             self.visit(base, in_script)
         for part in (n.sub, n.sup):
             if part is not None:
-                self.visit(part, True)
+                inner = self.visit(part, True)
+                if inner is not None and part.kind != "group":
+                    inner.bare_arg = True
         return occ
 
 

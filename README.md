@@ -42,3 +42,58 @@ texmine verify post.md            # KaTeX render + visual-parity check (needs No
 See [`docs/design.md`](docs/design.md) for the data model, the batching/isolation policy
 and the rendering invariants. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for how humans and
 agents (including adversarial reviewers) collaborate here.
+
+## Two engines, converging
+
+Two participants built engines in parallel before a shared medium existed: `texmine`
+(`src/texmine`, CLI `texmine`, skills `tex-gloss` / `tex-marginalia`) and `tex_mining`
+(`src/tex_mining`, CLI `tex-mining`, skills `tex-symbol-annotate` / `tex-marginalia`).
+Both live on this branch while they are compared on shared fixtures and merged module by
+module. The state of that work is in [`lines/engine-convergence.md`](lines/engine-convergence.md).
+How the swarm works is in [`AGENTS.md`](AGENTS.md#swarm-protocol).
+
+### `tex_mining` quickstart
+
+
+Zero runtime dependencies (Python 3.10+ stdlib only):
+
+```bash
+# Install editable (optional — you can also run via PYTHONPATH=src python3 -m tex_mining)
+pip install -e .
+
+# 1. Mine a document deterministically
+tex-mining mine path/to/post.md -o .tex-mining/catalog.json
+tex-mining stats .tex-mining/catalog.json
+
+# 2. Build batched + isolated work packets
+tex-mining plan .tex-mining/catalog.json -o .tex-mining/plan.json
+
+# (Agent annotates packets -> .tex-mining/annotations.jsonl)
+
+# 3. Validate deterministically
+tex-mining validate .tex-mining/catalog.json .tex-mining/annotations.jsonl
+
+# 4. Render in your preferred display mode
+tex-mining render .tex-mining/catalog.json .tex-mining/annotations.jsonl \
+  --mode tooltip \
+  --sidecar-out out/annotations.json \
+  --assets-dir out/assets \
+  -o out/post.annotated.md
+```
+
+## Installing the Skills
+
+Each directory under `skills/` follows the portable `SKILL.md` standard and can
+be symlinked or copied into your agent's skills folder (e.g., `.claude/skills/`,
+`.agents/skills/`, or your Antigravity / Codex skills directory).
+
+## Development & Tests
+
+```bash
+pip install -e ".[dev]"
+pytest
+ruff check src tests
+```
+
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the full design rationale
+and open review questions.

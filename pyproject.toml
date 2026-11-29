@@ -3,31 +3,35 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "texmine"
+name = "tex-mining"
 version = "0.1.0"
-description = "Deterministic mining + agent-driven annotation of symbols and equations in TeX/KaTeX writing"
+description = "Deterministic TeX/KaTeX symbol mining + agent-driven intent annotation (two engines converging: texmine, tex_mining)"
 readme = "README.md"
-license = "MIT"
+license = { file = "LICENSE" }
 requires-python = ">=3.10"
+authors = [{ name = "Louis Maddox" }]
+keywords = ["tex", "latex", "katex", "agent-skills", "symbol-mining", "marginalia"]
+# Intentionally zero runtime dependencies so agent skills run cleanly in offline/restricted sandboxes.
 dependencies = []
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "ruff>=0.6"]
+dev = ["pytest>=8.0", "ruff>=0.6"]
 
 [project.scripts]
 texmine = "texmine.cli:main"
+tex-mining = "tex_mining.cli:main"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/texmine"]
+packages = ["src/texmine", "src/tex_mining"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
 
 [tool.ruff]
-line-length = 110
 target-version = "py310"
+line-length = 110
 
 [tool.ruff.lint]
-select = ["E", "F", "W", "I", "B", "UP"]
+select = ["E", "F", "I", "W", "UP", "B"]
 ignore = ["E501", "E701", "E702"]

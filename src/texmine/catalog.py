@@ -93,7 +93,7 @@ def build(doc: Document) -> dict:
         if lhs:
             i, score, rel = lhs
             lhs_end = top[i - 1].end
-            lhs_occ = [q for q in main if q.end <= lhs_end]
+            lhs_occ = [q for q in main if q.end <= lhs_end and not q.is_bound]
             if len(lhs_occ) > 1 and lhs_occ[0].arg is not None:
                 lhs_occ = lhs_occ[:1]  # E(f) = ...: the applied function is being defined
             if len(lhs_occ) == 1:
@@ -125,6 +125,8 @@ def build(doc: Document) -> dict:
         sections = sorted({span_by_id[s]["section"] for s in fspans})
         variants = Counter(q["variant"] for q in lst)
         top_level = [q for q in lst if not q["in_script"]]
+        bound_count = sum(1 for q in lst if q.get("is_bound"))
+        only_bound = bound_count == len(lst) and bound_count > 0
         families[key] = {
             "id": f"f{n}",
             "key": key,
@@ -133,6 +135,8 @@ def build(doc: Document) -> dict:
             "builtin_category": b[0] if b else None,
             "count": len(lst),
             "count_top": len(top_level),
+            "bound_count": bound_count,
+            "only_bound": only_bound,
             "variants": dict(variants.most_common()),
             "sup_roles": dict(Counter(q["sup_role"] for q in lst if q["sup_role"])),
             "spans": fspans,
@@ -211,7 +215,9 @@ def build(doc: Document) -> dict:
             flags.append("font-collision")
         if len(f["variants"]) > 4:
             flags.append("many-variants")
-        if f["category"] in ("identifier", "name") and not f["builtin"] and not f["definitions"]:
+        if f["only_bound"]:
+            flags.append("bound-only")
+        if f["category"] in ("identifier", "name") and not f["builtin"] and not f["definitions"] and not f["only_bound"]:
             flags.append("no-definition-found")
         if strong:
             first_def = min(span_by_id[d["span"]]["block"] for d in strong)
@@ -256,6 +262,7 @@ def build(doc: Document) -> dict:
             "display": sum(1 for s in spans_out if s["kind"] == "display"),
             "families": len(families),
             "families_needing_llm": sum(1 for f in families.values() if f["needs_llm"]),
+            "families_bound_only": sum(1 for f in families.values() if f["only_bound"]),
             "occurrences": len(occs),
             "subexprs": len(subs),
             "parse_errors": len(errors),
@@ -270,6 +277,8 @@ def _needs_llm(f: dict) -> bool:
         return False
     if f["builtin"] and not f["definitions"]:
         return False
+    if f.get("only_bound") and not any(d["score"] >= 0.7 for d in f["definitions"]):
+        return False  # pure dummy index (\sum_{i=1}^n) with no explicit author definition
     return True
 
 

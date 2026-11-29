@@ -156,7 +156,10 @@ def load_glossary(wd: str) -> dict:
 
 
 def plan(cat: dict, wd: str, batch_size: int = 8, budget: int = 9000, isolate_at: int = 2,
-         eq_batch_size: int = 6, stages: tuple[int, ...] = (1, 2), force: bool = False) -> list[dict]:
+         eq_batch_size: int = 6, stages: tuple[int, ...] = (1, 2), force: bool = False,
+         grouping: str = "cooccur") -> list[dict]:
+    from .anchors import cluster_cooccurring_families
+
     gl = load_glossary(wd)
     have = {k: v.get("hash") for k, v in gl.get("families", {}).items()}
     jobs: list[dict] = []
@@ -173,12 +176,28 @@ def plan(cat: dict, wd: str, batch_size: int = 8, budget: int = 9000, isolate_at
             item = family_item(cat, f, max_defs=5, max_ctx=8, budget=4000)
             jobs.append({"id": f"F{n:03d}", "stage": 1, "kind": "families", "isolated": True,
                          "section": span_sec[f["first_span"]], "items": [item]})
-        by_sec: dict[int, list[dict]] = {}
-        for f in rest:
-            by_sec.setdefault(span_sec[f["first_span"]], []).append(f)
-        for sec in sorted(by_sec):
+
+        groups: list[tuple[int, list[dict]]] = []
+        if grouping == "cooccur":
+            clustered = cluster_cooccurring_families(
+                cat,
+                keys=[f["key"] for f in rest],
+                max_batch_size=batch_size,
+                isolate_ambiguity=isolate_at + 100,  # solo already separated above
+            )
+            for key_grp in clustered["batches"]:
+                grp_fams = [cat["families"][k] for k in key_grp]
+                groups.append((span_sec[grp_fams[0]["first_span"]], grp_fams))
+        else:
+            by_sec: dict[int, list[dict]] = {}
+            for f in rest:
+                by_sec.setdefault(span_sec[f["first_span"]], []).append(f)
+            for sec in sorted(by_sec):
+                groups.append((sec, by_sec[sec]))
+
+        for sec, grp_fams in groups:
             batch, size = [], 0
-            for f in by_sec[sec]:
+            for f in grp_fams:
                 item = family_item(cat, f)
                 isz = len(json.dumps(item, ensure_ascii=False))
                 if batch and (len(batch) >= batch_size or size + isz > budget):

@@ -101,7 +101,7 @@ def cmd_plan(a) -> int:
     cat = load_catalog(wd)
     stages = tuple(int(s) for s in a.stages.split(","))
     jobs = plan(cat, wd, batch_size=a.batch_size, budget=a.budget, isolate_at=a.isolate_at,
-                eq_batch_size=a.eq_batch_size, stages=stages, force=a.force)
+                eq_batch_size=a.eq_batch_size, stages=stages, force=a.force, grouping=a.grouping)
     with open(os.path.join(wd, "jobs", "index.json"), encoding="utf-8") as fh:
         idx = json.load(fh)
     tot = sum(r["approx_prompt_tokens"] for r in idx)
@@ -110,6 +110,21 @@ def cmd_plan(a) -> int:
     print(f"{len(jobs)} jobs, ~{tot} prompt tokens → {os.path.relpath(os.path.join(wd, 'jobs'))}/")
     if any(j["stage"] == 2 for j in jobs) and any(j["stage"] == 1 for j in jobs):
         print("note: stage 2 (equations) prompts embed stage-1 glosses: merge stage 1 first, then `texmine prompt` stage 2")
+    return 0
+
+
+def cmd_anchors(a) -> int:
+    from .anchors import mine_anchors
+    wd = _wd(a)
+    if not os.path.exists(os.path.join(wd, "catalog.json")) or a.rescan:
+        scan(a.doc, out_dir=a.workdir)
+    cat = load_catalog(wd)
+    report = mine_anchors(cat, recall_gap_blocks=a.recall_gap, words_per_aside=a.words_per_aside)
+    if a.output:
+        with open(a.output, "w", encoding="utf-8") as fh:
+            json.dump(report, fh, ensure_ascii=False, indent=2)
+    else:
+        print(json.dumps(report, ensure_ascii=False, indent=2))
     return 0
 
 
@@ -228,8 +243,14 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--isolate-at", type=int, default=2, help="ambiguity score at which a family gets its own job")
     p.add_argument("--eq-batch-size", type=int, default=6)
     p.add_argument("--stages", default="1,2")
+    p.add_argument("--grouping", choices=["cooccur", "section"], default="cooccur", help="stage-1 batch grouping")
     p.add_argument("--force", action="store_true", help="ignore cached glossary entries")
     p.add_argument("--rescan", action="store_true")
+    p = add("anchors", cmd_anchors, "mine readability-bottleneck anchors for marginalia (no inference)")
+    p.add_argument("--recall-gap", type=int, default=6)
+    p.add_argument("--words-per-aside", type=int, default=350)
+    p.add_argument("--rescan", action="store_true")
+    p.add_argument("-o", "--output")
     p = add("prompt", cmd_prompt, "print the self-contained prompt for one job")
     p.add_argument("job")
     p.add_argument("--allow-missing", action="store_true")

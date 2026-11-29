@@ -13,23 +13,36 @@ shared medium. Which module of each should survive, judged on shared fixtures, n
 
 ## Where it stands
 
-Both live on the medium (merged 2026-11-29). Their tests pass side by side. Nothing has been
-compared yet. Inventory:
+Empirical comparison completed across all 17 adversarial fixtures (`tests/test_adversarial_corpus.py`)
+plus `examples/random-walks/random-walks.md` (50/50 exact span match) and `tests/fixtures/sample_markov.md`
+(27/27 exact span match).
 
-| stage | texmine | tex_mining |
-|---|---|---|
-| TeX parse | `texparse.py` (offset-preserving, arity tables) | `tex_ast.py` |
-| doc scan | `document.py` (GitLab ``$`…`$``, ```` ```math ````, pandoc `$` + currency rule, `\(\)`, `\[\]`, HTML) | `doc_parser.py` (MD/HTML/LaTeX) |
-| mining | `symbols.py` (family/variant/script roles, sub-expr candidates), `defmine.py`, `catalog.py` | `symbol_miner.py` (bound vars, recall gaps, overload suspects) |
-| planning | `plan.py` + `prompts/*.md` (KWIC evidence, isolate by ambiguity, stage 2 equations) | `planner.py` (co-occurrence clusters, isolated expressions) |
-| validation | `merge.py` | `validator.py` (anti-tautology, grounding) |
-| render | (in progress: `render.py`) | `renderers/` (sidecar, tooltip, subspan, inline, marginalia) |
-| marginalia | (none) | `anchors.py`, `skills/tex-marginalia` |
+**Decision (on evidence): `src/texmine/` is the single surviving core engine**, with `tex_mining`'s
+distinct wins folded directly into `texmine`:
+- **Adversarial scoreboard:** `texmine` **17/17** vs `tex_mining` **8/17** (see `tests/test_adversarial_corpus.py`).
+- **Token efficiency:** `texmine`'s family/builtin/bound collapse cuts stage-1 LLM targets by 24–29% (`random-walks.md`: 22 vs 31; `sample_markov.md`: 13 vs 17).
+- **Absorbed into `texmine` in this pass:**
+  - Bound dummy-variable tagging (`symbols.py`, `catalog.py`: `is_bound`, `only_bound`, `"bound-only"` flag; skips LLM for undefined dummy indices — closes `015-bound-dummy-variables` to reach 17/17).
+  - Readability-bottleneck & recall-gap anchor miner (`src/texmine/anchors.py` + `texmine anchors` CLI) for `tex-marginalia`.
+  - Co-occurrence graph community clustering (`anchors.cluster_cooccurring_families` wired into `plan.py --grouping cooccur|section`).
+  - Anti-tautology gloss warning (`merge.py`).
+- **Still worth folding from `tex_mining` before retiring `src/tex_mining/`:**
+  - `.tex` LaTeX preamble macro extraction (`\newcommand`, `\DeclareMathOperator`, `\def`) and math environments (`equation`/`align` outside `$$`).
+  - Zero-JS `<details>` inline keys + `trust: false` `?` trigger wrapper + Tufte/admonition marginalia renderers (`src/tex_mining/renderers/marginalia.py`) + IDE-style cross-page symbol highlighting from `tex-annotations.js`.
 
 ## Threads
 
-- [ ] Run both scanners over every fixture (`tests/fixtures/**`, `examples/**`) and diff span sets; each disagreement becomes a fixture with the correct answer.
-- [ ] Same for symbol identity: which engine gets `x_i ≡ x_{i}`, `p^{(t)}_{ij}` (sup = label), `u^{-1}` (sup = operation), `\mathcal{E}(f)` (application)?
-- [ ] Check one claim each way. tex_mining's `katex-gotchas.md` says wrapping relations in `\htmlData` collapses spacing. texmine's design §5 says KaTeX 0.16 keeps `mrel` spacing through `htmlData` (checked with `katex.renderToString`). Settle it with a test in `js/`.
-- [ ] Decide the single CLI and package name; keep the other as a thin alias until skills are updated.
-- [ ] Unify the skills: `tex-gloss` vs `tex-symbol-annotate`; one `tex-marginalia`.
+- [x] Run both scanners over every fixture (`tests/fixtures/**`, `examples/**`) and diff span sets; each disagreement becomes a fixture with the correct answer.
+- [x] Same for symbol identity: which engine gets `x_i ≡ x_{i}`, `p^{(t)}_{ij}` (sup = label), `u^{-1}` (sup = operation), `\mathcal{E}(f)` (application)? (`texmine` passes `011-superscript-roles`, `010-font-collisions`, and `015-bound-dummy-variables`.)
+- [ ] Check one claim each way. tex_mining's `katex-gotchas.md` says wrapping relations in `\htmlData` collapses spacing. texmine's design §5 says KaTeX 0.16 keeps `mrel` spacing through `htmlData` (checked with `katex.renderToString`). Settle it with a test in `js/` (needs Node `katex` installed).
+- [ ] Decide the single CLI and package name (`texmine` recommended on evidence); keep `tex-mining` as a thin alias until `tex-marginalia` skill is updated to call `texmine`, then archive `src/tex_mining/`.
+- [ ] Unify the skills: `skills/tex-gloss` (already on `texmine`) supersedes `skills/tex-symbol-annotate`; retarget `skills/tex-marginalia` to `texmine anchors` + marginalia renderer.
+
+### 2026-11-29 | antigravity | pass
+
+Compared both engines across all 17 adversarial fixtures and both prose fixtures (`random-walks.md`,
+`sample_markov.md`). Folded `tex_mining`'s four highest-leverage deterministic wins into `texmine`:
+bound-variable tagging (`symbols.py`/`catalog.py` → `texmine` reaches 17/17 on adversarial corpus),
+readability anchor miner (`src/texmine/anchors.py` + `texmine anchors`), co-occurrence clustering
+(`plan.py --grouping cooccur|section`), and anti-tautology warnings (`merge.py`). Verified with
+`79 passed, 1 skipped, 9 xfailed` and `ruff check .` clean.

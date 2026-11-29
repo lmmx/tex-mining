@@ -54,6 +54,7 @@ class Occurrence:
     arg: str | None = None  # filled when the occurrence heads a function application
     decorates: str | None = None  # for accents: the underlying family
     bare_arg: bool = False  # an unbraced macro argument (\frac ab): wrapping needs braces
+    is_bound: bool = False  # bound dummy variable (e.g. i in \sum_{i=1}^n, x in \forall x)
 
 
 @dataclass
@@ -362,10 +363,102 @@ class _Miner:
         return occ
 
 
+_BIG_BINDERS = frozenset({
+    "\\sum", "\\prod", "\\coprod", "\\bigcup", "\\bigcap", "\\bigoplus", "\\bigotimes",
+    "\\bigvee", "\\bigwedge", "\\bigsqcup", "\\biguplus", "\\lim", "\\limsup", "\\liminf",
+    "\\sup", "\\inf", "\\max", "\\min", "\\arg", "\\argmin", "\\argmax",
+})
+_INTEGRALS = frozenset({"\\int", "\\iint", "\\iiint", "\\oint"})
+_QUANTIFIERS = frozenset({"\\forall", "\\exists", "\\nexists"})
+
+
+def _has_integral(node: Node) -> bool:
+    if node.kind == "atom" and node.text in _INTEGRALS:
+        return True
+    if node.base is not None and _has_integral(node.base):
+        return True
+    return any(_has_integral(c) for c in node.children) or any(_has_integral(a) for a in node.args)
+
+
+def _first_ident_in(node: Node | None) -> str | None:
+    if node is None:
+        return None
+    idk = ident_key(node)
+    if idk is not None and idk[1] == "identifier":
+        return idk[0]
+    for c in node.children:
+        res = _first_ident_in(c)
+        if res:
+            return res
+    for a in node.args:
+        res = _first_ident_in(a)
+        if res:
+            return res
+    if node.base is not None:
+        return _first_ident_in(node.base)
+    return None
+
+
+def _extract_bound_families(tree: Node) -> set[str]:
+    """Identify variable families locally bound inside a single math span AST."""
+    bound: set[str] = set()
+    has_int = _has_integral(tree)
+
+    def _walk(node: Node) -> None:
+        if node.kind == "scripts" and node.base is not None and node.sub is not None:
+            btxt = node.base.text if node.base.kind == "atom" else node.base.name
+            if btxt in _BIG_BINDERS:
+                sub_items = [c for c in (node.sub.children if node.sub.kind == "group" else [node.sub]) if c.kind != "space"]
+                if sub_items:
+                    first = _first_ident_in(sub_items[0])
+                    if first:
+                        bound.add(first)
+
+        items = [c for c in node.children if c.kind != "space"]
+        for idx, ch in enumerate(items):
+            if ch.kind == "atom" and ch.text in _QUANTIFIERS and idx + 1 < len(items):
+                v = _first_ident_in(items[idx + 1])
+                if v:
+                    bound.add(v)
+            if has_int and idx + 1 < len(items) and canon(ch) in ("d", "\\mathrm{d}"):
+                v = _first_ident_in(items[idx + 1])
+                if v:
+                    bound.add(v)
+            if ch.kind == "atom" and ch.text == "\\{" and idx + 2 < len(items):
+                close = _Miner._match_set(items, idx)
+                if close is not None:
+                    inner = items[idx + 1 : close]
+                    if any(x.kind == "atom" and x.text in ("|", ":", "\\mid") for x in inner):
+                        v = _first_ident_in(inner[0])
+                        if v:
+                            bound.add(v)
+            _walk(ch)
+
+        if node.kind == "leftright" and node.name.startswith("\\{"):
+            if any(x.kind == "atom" and x.text in ("|", ":", "\\mid") for x in items):
+                v = _first_ident_in(items[0]) if items else None
+                if v:
+                    bound.add(v)
+
+        for a in node.args:
+            _walk(a)
+        for part in (node.base, node.sub, node.sup, node.opt):
+            if part is not None:
+                _walk(part)
+
+    _walk(tree)
+    return bound
+
+
 def mine(span_id: str, tex: str, tree: Node, occ_counter: list[int], sub_counter: list[int]
          ) -> tuple[list[Occurrence], list[Subexpr]]:
     m = _Miner(span_id, tex, occ_counter, sub_counter)
     m.visit(tree, False)
+    bound_fams = _extract_bound_families(tree)
+    if bound_fams:
+        for o in m.occs:
+            if o.category == "identifier" and o.family in bound_fams:
+                o.is_bound = True
     # attach contained families to sub-expressions (deterministic, used in prompts)
     for x in m.subs:
         fams = []

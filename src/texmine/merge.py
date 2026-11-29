@@ -76,6 +76,12 @@ class Report:
         return not self.errors
 
 
+_TAUTOLOGY_RE = re.compile(
+    r"^(?:the\s+)?(?:symbol|variable|parameter|quantity|term)\s+`?\$?\\?[A-Za-z0-9_{}^]+\$?`?\.?$",
+    re.IGNORECASE,
+)
+
+
 def _text_field(rep: Report, job: str, key: str, field: str, val, limit: int, required: bool = True) -> None:
     if val is None or val == "":
         if required:
@@ -84,6 +90,8 @@ def _text_field(rep: Report, job: str, key: str, field: str, val, limit: int, re
     if not isinstance(val, str):
         rep.err(job, key, field, f"must be a string, got {type(val).__name__}")
         return
+    if field.endswith("gloss") and _TAUTOLOGY_RE.match(val.strip()):
+        rep.warn(job, key, field, f"circular/tautological gloss: {val!r}")
     if len(val) > 2 * limit:
         rep.err(job, key, field, f"{len(val)} chars, hard limit {2 * limit}; shorten to ≤ {limit}")
     elif len(val) > limit:

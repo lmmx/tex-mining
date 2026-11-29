@@ -107,7 +107,6 @@ def _assert_expectations(res: dict[str, Any], expect: dict[str, Any]) -> None:
 
 
 XFAILS: dict[tuple[str, str], str] = {
-    ("texmine", "015-bound-dummy-variables"): "texmine does not yet tag bound dummy variables (candidate for engine-convergence)",
     ("tex_mining", "003-code-comments-attrs"): "tex_mining does not mask HTML comments or tag attributes",
     ("tex_mining", "005-gitlab-math-delims"): "tex_mining does not scan GitLab $`...`$ or ```math fences",
     ("tex_mining", "006-html-entities-in-math"): "tex_mining does not html-unescape entities inside HTML math spans",

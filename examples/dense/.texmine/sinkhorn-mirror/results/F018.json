@@ -1,0 +1,48 @@
+{
+  "job": "F018",
+  "items": [
+    {
+      "key": "\\phi",
+      "senses": [
+        {"gloss": "mirror map, here the negative entropy $\\sum_{i,j} P_{ij}\\log P_{ij}$ of a plan", "intent": "its Bregman divergence is KL between plans, which makes mirror descent with $\\phi$ the natural method for KL objectives and lets Sinkhorn be read as mirror descent (§5)", "scope": "all", "defined_at": "s102", "template": null}
+      ],
+      "variants": {},
+      "confidence": "high"
+    },
+    {
+      "key": "\\mathcal{C}",
+      "senses": [
+        {"gloss": "affine constraint set of plans with one prescribed marginal (not the cost matrix $C$)", "intent": "the two sets Sinkhorn alternately projects onto in KL: the $u$-update projects onto $\\mathcal{C}_1$, the $v$-update onto $\\mathcal{C}_2$; their intersection holds the couplings (§5)", "scope": "all", "defined_at": "s107", "template": null}
+      ],
+      "variants": {
+        "\\mathcal{C}_{1}": "plans with row sums $a$: $P\\mathbf{1}_k = a$",
+        "\\mathcal{C}_{2}": "plans with column sums $b$: $P^{\\top}\\mathbf{1}_m = b$"
+      },
+      "confidence": "high"
+    },
+    {
+      "key": "\\operatorname*{argmin}",
+      "senses": [
+        {"gloss": "minimiser over the constraint set", "intent": "expresses the $u$-update as a KL projection onto $\\mathcal{C}_1$", "scope": "all", "defined_at": null, "template": null}
+      ],
+      "variants": {},
+      "confidence": "high"
+    },
+    {
+      "key": "\\Delta",
+      "senses": [
+        {"gloss": "projective diameter of the Gibbs kernel $K$", "intent": "controls Birkhoff's contraction factor $\\kappa = \\tanh(\\Delta/4)$; since $\\Delta \\le 2\\lambda M$ it ties Sinkhorn's linear convergence rate to the cost scale (§5)", "scope": "all", "defined_at": "s121", "template": null}
+      ],
+      "variants": {},
+      "confidence": "high"
+    },
+    {
+      "key": "\\kappa",
+      "senses": [
+        {"gloss": "Birkhoff contraction factor $\\tanh(\\Delta/4) < 1$ of multiplication by $K$", "intent": "sets the speed of Sinkhorn: the iteration converges linearly at rate $\\kappa^2$ per sweep (§5)", "scope": "all", "defined_at": "s123", "template": null}
+      ],
+      "variants": {},
+      "confidence": "high"
+    }
+  ]
+}

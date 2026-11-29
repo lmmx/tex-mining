@@ -1,0 +1,29 @@
+{
+  "job": "F017",
+  "items": [
+    {
+      "key": "\\xi",
+      "senses": [
+        {"gloss": "tangent vector to $\\mathcal{M}$, first argument of the Fisher metric $g_\\theta$", "intent": "dummy argument used only to state the Fisher metric as the Hessian of $\\psi$; not used elsewhere", "scope": "all", "defined_at": null, "template": null}
+      ],
+      "variants": {},
+      "confidence": "high"
+    },
+    {
+      "key": "\\zeta",
+      "senses": [
+        {"gloss": "tangent vector to $\\mathcal{M}$, second argument of the Fisher metric $g_\\theta$", "intent": "dummy argument used only to state the Fisher metric as the Hessian of $\\psi$; not used elsewhere", "scope": "all", "defined_at": null, "template": null}
+      ],
+      "variants": {},
+      "confidence": "high"
+    },
+    {
+      "key": "D",
+      "senses": [
+        {"gloss": "Bregman divergence of the log-partition function $\\psi$", "intent": "the divergence matched to the Fisher geometry: it equals KL with arguments swapped and is half the squared $g$-length to second order, so Bregman projections become the KL projections of Sinkhorn (§4–5)", "scope": "all", "defined_at": "s88", "template": "Bregman divergence of ${sub}$"}
+      ],
+      "variants": {},
+      "confidence": "high"
+    }
+  ]
+}

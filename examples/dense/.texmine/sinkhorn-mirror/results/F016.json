@@ -1,0 +1,13 @@
+{
+  "job": "F016",
+  "items": [
+    {
+      "key": "\\mathrm{KL}",
+      "senses": [
+        {"gloss": "Kullback–Leibler divergence", "intent": "the divergence Sinkhorn minimises: each half-sweep is a KL projection onto a marginal constraint, so Sinkhorn is mirror descent on $\\mathrm{KL}(P\\,\\|\\,K)$; it equals the Bregman divergence of $\\psi$ (§4–6)", "scope": "all", "defined_at": null, "template": null}
+      ],
+      "variants": {},
+      "confidence": "medium"
+    }
+  ]
+}

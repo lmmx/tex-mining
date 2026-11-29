@@ -1,0 +1,4 @@
+{"job": "F013", "items": [
+{"key": "e", "senses": [{"gloss": "base of the natural exponential (entrywise exponential here)", "intent": "builds the Gibbs kernel $K = e^{-C/\\varepsilon}$ and the scalings $u = e^{f/\\varepsilon}$, $v = e^{g/\\varepsilon}$; superscripts are powers", "scope": "all", "defined_at": null, "template": null}], "variants": {}, "confidence": "medium"},
+{"key": "\\mathcal{L}", "senses": [{"gloss": "Lagrangian of the entropic problem in plan $P$ and dual potentials $f, g$ (not $L$)", "intent": "setting its derivative in $P_{ij}$ to zero gives $\\varepsilon \\log P_{ij} = f_i + g_j - C_{ij}$, which yields the Gibbs-kernel factorisation of the optimal plan (§2)", "scope": [2], "defined_at": "s36", "template": null}], "variants": {}, "confidence": "high"}
+]}

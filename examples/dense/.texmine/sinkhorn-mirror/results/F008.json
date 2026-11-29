@@ -1,0 +1,3 @@
+{"job":"F008","items":[
+{"key":"a","senses":[{"gloss":"weight vector of the source marginal $\\mu$, $a_i = \\mu(x_i)$","intent":"the required row sums of a plan ($P\\mathbf{1}_k = a$); enforced by the $u$-update in Sinkhorn, by projection onto $\\mathcal{C}_1$ (§5), and $\\min a_i b_j$ enters the iteration bound $R$ (§3)","scope":"all","defined_at":"s8","template":"weight of source point {sub}"}],"variants":{},"confidence":"high"}
+]}

@@ -1,0 +1,15 @@
+{
+ "line": "annotation-quality-eval",
+ "state": "held",
+ "by": "claude-code",
+ "instance": "080f9021",
+ "session": "9214b4",
+ "since": "2026-11-29T14:51Z",
+ "until": "2026-11-29T15:51Z",
+ "branch": "work/annotation-quality-eval",
+ "paths": [
+  "src/texmine/evaluate.py",
+  "examples/*/gold.json",
+  "tests/test_eval_quality.py"
+ ]
+}

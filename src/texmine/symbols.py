@@ -266,10 +266,15 @@ class _Miner:
 
     @staticmethod
     def _match_set(items: list[Node], i: int) -> int | None:
-        for j in range(i + 1, len(items)):
+        depth = 0
+        for j in range(i, len(items)):
             x = items[j]
-            if x.kind == "atom" and x.text == "\\}":
-                return j
+            if x.kind == "atom" and x.text == "\\{":
+                depth += 1
+            elif x.kind == "atom" and x.text == "\\}":
+                depth -= 1
+                if depth == 0:
+                    return j
         return None
 
     def visit(self, n: Node, in_script: bool) -> Occurrence | None:

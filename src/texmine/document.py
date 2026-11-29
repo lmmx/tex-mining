@@ -111,6 +111,18 @@ def _slug(s: str) -> str:
     return re.sub(r"[\s]+", "-", s).strip("-")
 
 
+_HTML_TAG_RE = re.compile(
+    r"</[A-Za-z][\w-]*\s*>"
+    r"|<[A-Za-z][\w-]*(?:\s+[A-Za-z_:][\w.:-]*(?:\s*=\s*(?:\"[^\"]*\"|'[^']*'|[^\s\"'=<>`]+))?)*\s*/?>"
+    r"|<(?:https?://|mailto:)[^\s<>]+>",
+    re.S,
+)
+_KATEX_ANN_RE = re.compile(
+    r'<annotation\b[^>]*encoding=["\']application/x-tex["\'][^>]*>(.*?)</annotation\s*>',
+    re.I | re.S,
+)
+
+
 class _Scanner:
     def __init__(self, src: str, fmt: str, delims: tuple[str, ...]):
         self.src = src
@@ -123,6 +135,7 @@ class _Scanner:
         src, n = self.src, len(self.src)
         i = start
         line_start = True
+        katex_display_depth = 0
         while i < n:
             c = src[i]
             # ---------------------------------------------------- fenced blocks (md)
@@ -162,23 +175,30 @@ class _Scanner:
                         end = _span_end(src, i)
                         ann = _ANNOT.search(src, i, end)
                         if ann:
-                            kind = "display" if km.group(1) else "inline"
+                            kind = "display" if (km.group(1) or katex_display_depth > 0) else "inline"
                             self.found.append((kind, "katex", i, end, ann.start(1), ann.end(1)))
                             self.masked.append((i, end))
                             i = end
                             continue
-                m = re.match(r"<([A-Za-z][\w-]*)\b[^>]*>", src[i:i + 2000])
-                if m and m.group(1).lower() in SKIP_TAGS:
-                    tag = m.group(1).lower()
-                    close = re.compile(r"</" + tag + r"\s*>", re.I).search(src, i + m.end())
+                m = _HTML_TAG_RE.match(src, i)
+                if not m:
+                    # Bare '<' in prose (e.g. "a<b and $x > 0$"), not a valid HTML tag
+                    i += 1
+                    continue
+                tag_text = m.group(0)
+                if self.fmt == "html":
+                    if re.search(r'\bclass=["\'][^"\']*\bkatex-display\b', tag_text, re.I):
+                        katex_display_depth += 1
+                    elif tag_text.lower().startswith("</div") and katex_display_depth > 0:
+                        katex_display_depth -= 1
+                open_m = re.match(r"<([A-Za-z][\w-]*)\b", tag_text)
+                if open_m and open_m.group(1).lower() in SKIP_TAGS and not tag_text.endswith("/>"):
+                    tag = open_m.group(1).lower()
+                    close = re.compile(r"</" + tag + r"\s*>", re.I).search(src, m.end())
                     j = close.end() if close else n
                     self.masked.append((i, j)); i = j
                     continue
-                j = src.find(">", i)
-                if j < 0:
-                    i += 1
-                    continue
-                self.masked.append((i, j + 1)); i = j + 1
+                self.masked.append((i, m.end())); i = m.end()
                 continue
             # ---------------------------------------------------- markdown code / gitlab math
             if c == "`" and self.fmt == "md":
@@ -223,15 +243,25 @@ class _Scanner:
                     continue
                 if src.startswith("$$", i) and "dollars" in self.delims:
                     j = self._find_close(i + 2, "$$")
-                    if j >= 0 and "\n\n" not in src[i:j].strip("\n"):
-                        self.found.append(("display", "dollars", i, j + 2, i + 2, j)); i = j + 2
-                        continue
+                    if j >= 0:
+                        body = src[i + 2 : j].strip("\r\n")
+                        if not re.search(r"\r?\n[ \t]*\r?\n", body):
+                            self.found.append(("display", "dollars", i, j + 2, i + 2, j))
+                            i = j + 2
+                            continue
+                        # Avoid pairing the closing $$ of a rejected multi-paragraph block with the next equation
+                        if not re.search(r"^ {0,3}#{1,6}[ \t]", body, re.M) and re.search(r"[=\\^_{}]", body):
+                            i = j + 2
+                            continue
                     i += 2
                     continue
                 if "dollar" in self.delims:
-                    j = self._pandoc_dollar(i)
+                    j, skip_to = self._pandoc_dollar(i)
                     if j >= 0:
                         self.found.append(("inline", "dollar", i, j + 1, i + 1, j)); i = j + 1
+                        continue
+                    if skip_to > i:
+                        i = skip_to
                         continue
             i += 1
 
@@ -252,36 +282,56 @@ class _Scanner:
                 continue
             return j
 
-    def _pandoc_dollar(self, i: int) -> int:
+    def _pandoc_dollar(self, i: int) -> tuple[int, int]:
+        """Return (close_index, skip_to) for inline `$...$`.
+
+        If a currency range like ``$5-$10`` is detected, ``close_index == -1`` and
+        ``skip_to`` advances past the second currency literal so ``$10`` cannot
+        pair with a later math delimiter.
+        """
         src, n = self.src, len(self.src)
         if i + 1 >= n or src[i + 1].isspace() or src[i + 1] == "$":
-            return -1
-        j = i + 1
-        if _CURRENCY.match(src, i + 1):
-            # "$5 and $10" is a price; "$1 = \lambda_1$" is math. Decide by the would-be body.
+            return -1, i + 1
+        cm = _CURRENCY.match(src, i + 1)
+        if cm:
+            # "$5 and $10" or "$5-$10" is a price; "$1 = \lambda_1$" is math.
             k = src.find("$", i + 1)
             body = src[i + 1:k] if k > 0 else ""
             if not re.search(r"[\\^_{}=<>]", body):
-                return -1
+                return -1, cm.end()
+        j = i + 1
+        brace_depth = 0
         while j < n:
             ch = src[j]
             if ch == "\\":
                 j += 2
                 continue
-            if ch == "`":
-                return -1  # never span across a code span boundary
+            if ch == "{":
+                brace_depth += 1
+                j += 1
+                continue
+            if ch == "}":
+                if brace_depth > 0:
+                    brace_depth -= 1
+                j += 1
+                continue
+            if ch == "`" and brace_depth == 0:
+                return -1, i + 1  # never span across a code span boundary
             if ch == "\n" and re.match(r"\n[ \t]*\n", src[j:j + 64]):
-                return -1
-            if ch == "$":
+                return -1, i + 1
+            if ch == "$" and brace_depth == 0:
+                if j + 1 < n and src[j + 1].isdigit():
+                    # Hit a second currency literal like "$5-$10"; skip past its digits
+                    end_cur = j + 1
+                    while end_cur < n and (src[end_cur].isdigit() or src[end_cur] in ".,"):
+                        end_cur += 1
+                    return -1, end_cur
                 if src[j - 1].isspace():
                     j += 1
                     continue
-                if j + 1 < n and src[j + 1].isdigit():
-                    j += 1
-                    continue
-                return j
+                return j, j + 1
             j += 1
-        return -1
+        return -1, i + 1
 
 
 _KATEX_OPEN = re.compile(r'<span class="katex(-display)?"[^>]*>')
@@ -302,20 +352,16 @@ def _span_end(src: str, i: int) -> int:
     return len(src)
 
 
-_CURRENCY = re.compile(r"\d[\d.,]*(?:\s|[kKmMbB]\b|$)")
+_CURRENCY = re.compile(r"\d[\d.,]*(?:[kKmMbB]\b|(?=\s|[-–—),.;:!?]|$))")
 
 
 def _front_matter(src: str) -> tuple[int, str]:
-    if not src.startswith("---\n"):
+    m = re.match(r"\A(---|\+\+\+)[ \t]*\r?\n(.*?)\r?\n\1[ \t]*(?:\r?\n|\Z)", src, re.S)
+    if not m:
         return 0, ""
-    j = src.find("\n---", 4)
-    if j < 0:
-        return 0, ""
-    end = src.find("\n", j + 4)
-    end = len(src) if end < 0 else end + 1
-    fm = src[4:j]
-    m = re.search(r"^title:\s*(.+)$", fm, re.M)
-    return end, (m.group(1).strip().strip("\"'") if m else "")
+    fm = m.group(2)
+    tm = re.search(r"^title\s*[:=]\s*(.+)$", fm, re.M)
+    return m.end(), (tm.group(1).strip().strip("\"'") if tm else "")
 
 
 def _blocks(src: str, start: int, masked: list[tuple[int, int]]) -> list[tuple[int, int]]:

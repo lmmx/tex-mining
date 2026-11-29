@@ -305,8 +305,20 @@ class _Parser:
         return Node("atom", t.start, t.end, text=name, name=name)
 
     def parse_env_body(self, env: str, start: int) -> Node:
-        # array-like envs take a column spec as their first group
-        if env in ("array", "subarray", "darray"):
+        # Environments accepting an optional [t|b|c|l|r] alignment spec
+        if env in (
+            "array", "subarray", "darray", "aligned", "gathered", "alignedat",
+            "pmatrix*", "bmatrix*", "Bmatrix*", "vmatrix*", "Vmatrix*", "matrix*", "smallmatrix*",
+        ):
+            p = self.peek(skip_ws=True)
+            if p.kind == "char" and p.text == "[":
+                self.skip_ws()
+                self.read_bracket_opt()
+        # Environments requiring a mandatory {colspec} or {ncols} group
+        if env in (
+            "array", "subarray", "darray", "alignat", "alignat*", "alignedat",
+            "xalignat", "xalignat*", "xxalignat",
+        ):
             self.skip_ws()
             self.read_raw_group()
         body = self.parse_seq(stop=("\\end",))

@@ -1,0 +1,16 @@
+{
+  "description": "Bound dummy variables (summation index, integration var, quantifier var, set-builder var) are distinguished from free symbols.",
+  "display_count": 1,
+  "parse_errors": 0,
+  "must_include_symbols": [
+    "f",
+    "S",
+    "g"
+  ],
+  "bound_only_symbols": [
+    "i",
+    "t",
+    "u",
+    "w"
+  ]
+}

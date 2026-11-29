@@ -9,6 +9,8 @@ for cand in "$here/../../../src" "$here/../vendor"; do
   fi
 done
 if command -v texmine >/dev/null 2>&1; then exec texmine "$@"; fi
-if command -v uvx >/dev/null 2>&1; then exec uvx --from git+https://github.com/lmmx/tex-mining texmine "$@"; fi
+if command -v uvx >/dev/null 2>&1; then
+  echo "texmine: not installed and no checkout found; running the latest GitHub source via uvx (pip install tex-mining, or activate your venv, to pin a version)" >&2
+  exec uvx --from git+https://github.com/lmmx/tex-mining texmine "$@"; fi
 echo "texmine not found: pip install git+https://github.com/lmmx/tex-mining (or clone it next to this skill)" >&2
 exit 127

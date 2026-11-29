@@ -22,12 +22,8 @@ with interactive symbol tooltips.
 
 ## Running the CLI
 
-Prefer `texmine` if installed, or run from the repo checkout with zero external
-dependencies:
-
-```bash
-PYTHONPATH=src python3 -m texmine <command> ...
-```
+Install with `pip install tex-mining` and run `texmine` (activate the virtualenv if you used
+one), as in `tex-gloss`. In a checkout, `PYTHONPATH=src python3 -m texmine <command>` also works.
 
 ## Workflow
 
@@ -35,8 +31,10 @@ PYTHONPATH=src python3 -m texmine <command> ...
 
 ```bash
 texmine scan <document>
-texmine anchors <document> -o .texmine/anchors.json
+texmine anchors <document>        # optional: prints the ranked candidates (-o FILE saves them, relative to the CWD)
 ```
+
+`plan --stages 3` mines the same anchors itself, so this step is only for looking at them.
 
 `texmine anchors` deterministically ranks blocks using six friction signals:
 1. **Long symbol-recall gaps** (`long-recall-gap`): a non-builtin symbol
@@ -48,7 +46,9 @@ texmine anchors <document> -o .texmine/anchors.json
 4. **Notation density spikes** (`notation-density-spike`): high symbol-to-word
    ratio in a prose block.
 5. **Ambiguity boundaries** (`ambiguity-boundary`): symbols flagged
-   `multi-section-definitions` or `font-collision`.
+   `multi-section-definitions` or `font-collision`. These flags are heuristic: an overload the
+   author announces in words ("let $\pi$ also denote …") can go unflagged and so never become a
+   candidate. If you know of one, mention it in the triage result rather than invent an anchor.
 6. **Inferential pivots** (`inferential-pivot`): Theorem/Lemma/Definition/Hence
    transitions paired with math.
 
@@ -60,6 +60,9 @@ texmine prompt <document> T001                # self-contained prompt: send it a
 # write the JSON reply to .texmine/<stem>/results/T001.json, then:
 texmine merge <document>
 ```
+
+`merge` prints only the glossary summary. To check that a T or D result was accepted, look at
+`.texmine/<stem>/merge-report.json`, or render and look.
 
 The triage worker sees all ranked candidates at once, because deciding what is redundant
 (with the author's prose, or with another aside) needs the whole set. It picks at most the
@@ -91,7 +94,7 @@ Automated alternative: `texmine run <document> --exec '<llm cli>' --stage 3`, th
 ```bash
 texmine render <document> --display tooltip,asides                 # per-aside placement
 texmine render <document> --display asides --aside-style markdown-admonition
-texmine verify <document>                                          # round-trip + KaTeX
+texmine verify <document>                  # round-trip + KaTeX (needs `texmine setup-js` once)
 ```
 
 | `--aside-style` | Output | Best for |
@@ -99,7 +102,11 @@ texmine verify <document>                                          # round-trip 
 | `auto` (default) | margin notes float level with their paragraph on wide screens; `inline` / `details` below it. `$…$` pre-rendered when Node is available. The quoted `anchor_text` is underlined and linked on hover | HTML blogs with KaTeX |
 | `tufte-html` | Right-margin `.tm-side` + mobile toggle | Wide-margin essays |
 | `aside-block` | Collapsible `<details class="tm-aside">` or `<aside>` | Single-column pages |
-| `markdown-admonition` | Portable `> [!NOTE]` / `> [!TIP]` / `> [!WARNING]` | GitHub Markdown, Obsidian, MkDocs |
+| `markdown-admonition` | `> [!NOTE]` (formal-unpack, recall, historical) / `> [!TIP]` (intuition) / `> [!IMPORTANT]` (bridge) / `> [!WARNING]` (caveat) | GitHub Markdown, Obsidian, MkDocs |
+
+The admonitions themselves are portable, but `render` still wraps symbols in `\htmlData` and
+appends its script and styles, which GitHub's math renderer does not accept. For plain GitHub
+Markdown, use the hand-written path below (`texmine marginalia`), which inserts only the asides.
 
 Every insertion is fenced with HTML comments, so `texmine strip <file>` recovers the
 original byte for byte.

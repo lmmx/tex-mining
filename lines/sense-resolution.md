@@ -36,6 +36,7 @@ Observed on 2026-11-29 (dense-notation-example) and confirmed in the rendered da
       sense's defining span), which the catalog's definition spans already support
 - [ ] or per-occurrence disambiguation in an isolated stage-1b job, used only for overlapping senses
 - [ ] adversarial fixture: one symbol re-declared mid-section
+- [ ] stage-2 and aside prompts show every sense of a symbol joined by `|` (or the wrong one: D001 in the cold-start trial gave §4's `p(\tilde x \mid x)` the "target density" sense). Resolve `symbol_glosses` per span section the way the renderer does (`docs/trials/2026-11-29-cold-start-friction-log.md` F12)
 - [ ] merge accepts a sense scope naming sections where the family never occurs (dense example: `x` sense 1 scoped `[0, 1]`; `x` is absent from §0). Warn in the merge report, or clip to the occurrence sections, so that scope comparisons (gold `scopes`, overlap detection) see the real scopes
 
 ### 2026-11-29 | claude-code@c1798bc8 | note

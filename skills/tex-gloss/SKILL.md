@@ -11,14 +11,19 @@ standard notation, batching, validation and rendering. **You do only the reading
 annotate by eyeballing the document yourself, and never re-derive what the catalogue
 already says.
 
-Run the CLI as `scripts/texmine` (relative to this skill), or `texmine` if installed.
-All state goes into `.texmine/<doc-stem>/` next to the document.
+Install the CLI with `pip install tex-mining` (or from a wheel or checkout) and run `texmine`;
+check with `texmine --version`. If you installed it into a virtualenv, activate it or put its
+`bin/` on `PATH`. `scripts/texmine` (relative to this skill) is a fallback for skills used inside
+a checkout: it prefers a checkout's `src/`, then `texmine` on `PATH`, and only then fetches the
+latest GitHub source through `uvx` (it says so on stderr). The examples below write `texmine`.
+All state goes into `.texmine/<doc-stem>/` next to the document; outputs go next to the
+document too, unless you pass `-o`.
 
 ## 1. Scan and lint (no inference)
 
 ```bash
-scripts/texmine scan  post.md
-scripts/texmine lint  post.md
+texmine scan  post.md
+texmine lint  post.md
 ```
 
 `scan` reports spans, symbol families, and how many need annotation. If it reports
@@ -27,10 +32,14 @@ safe, but the TeX may be wrong. `lint` lists notation issues: the same letter in
 fonts, confusables like `E_o`/`E_0`, used-before-defined, overloaded symbols. Pass these on
 to the author as clarity feedback. They are often the most useful output.
 
+Lint and the plan's flags are heuristics. They can miss a deliberate overload (a second
+"let $\pi$ also denote …" in a later section) and can warn about related symbols that are not
+collisions (`p` and `\tilde p`). Read the document's own words before you act on either.
+
 ## 2. Plan
 
 ```bash
-scripts/texmine plan post.md
+texmine plan post.md
 ```
 
 This writes `jobs/F*.json` (stage 1: symbol families) and `jobs/E*.json` (stage 2:
@@ -39,7 +48,7 @@ equations and sub-expressions). Each line says whether a job is **isolated** or 
 
 ## 3. Annotate stage 1, respecting isolation
 
-For each `F` job, get its prompt with `scripts/texmine prompt post.md F001`. The prompt is
+For each `F` job, get its prompt with `texmine prompt post.md F001`. The prompt is
 self-contained: send it as is and write the model's JSON reply to
 `.texmine/<stem>/results/F001.json`.
 
@@ -48,14 +57,16 @@ self-contained: send it as is and write the model's JSON reply to
   (overloaded, colliding fonts), and context from other symbols contaminates them.
 - **Batch jobs** may share one worker, and may run in parallel with each other.
 - If you are the only worker available, do the batches yourself, but still give each
-  isolated job its own fresh call if your harness allows it.
-- Automated alternative: `scripts/texmine run post.md --exec '<llm cli that reads a prompt on
+  isolated job its own fresh call if your harness allows it. If it does not, prefer
+  `texmine run --exec` (below), which starts a fresh process per job. If you answer isolated jobs
+  in your own context anyway, say so in each result's `agent` field and in your report.
+- Automated alternative: `texmine run post.md --exec '<llm cli that reads a prompt on
   stdin>' --stage 1 --parallel 4` (e.g. `claude -p`, `gemini -p`, `llm -m <model>`).
 
 Then merge:
 
 ```bash
-scripts/texmine merge post.md
+texmine merge post.md
 ```
 
 Errors are actionable (`ERROR F003 [\pi] senses[0].gloss: 140 chars, hard limit 180…`).
@@ -71,9 +82,14 @@ These are batched per section; run them the same way, write `results/E*.json`, a
 ## 5. Render and verify
 
 ```bash
-scripts/texmine render post.md --display tooltip,legend      # → post.annotated.md
-scripts/texmine verify post.md --pixels                      # needs Node: (cd js && npm install)
+texmine render post.md --display tooltip,legend      # → post.annotated.md
+texmine setup-js                                     # once: needs Node and npm
+texmine verify post.md --pixels
 ```
+
+Both `verify` and `verify --pixels` render with KaTeX, so they need Node and a KaTeX install.
+`texmine setup-js` installs the pinned KaTeX once, into `~/.cache/texmine/js` (in a checkout,
+`cd js && npm install` does the same).
 
 `--display` is any combination of `tooltip` (hover/focus/tap, with a symbol › sub-expression ›
 equation breadcrumb), `margin` (equation glosses as sidenotes), `legend` ("where $x$ is …"
@@ -90,29 +106,42 @@ not `trust: true`). If you can't change the site's KaTeX options, see
 `verify` checks that stripping the annotations gives back the source byte for byte, that
 the span structure is unchanged, that every annotated span renders, and (with
 `--pixels`) that each one is pixel-identical to the original. Report its result to the user.
+A pixel failure means the deterministic rewrite changed how a span looks: it is a texmine bug,
+not a fault in your annotations, so don't edit results to hide it. Report the span id and its TeX.
 
 ## 6. Evaluate faithfulness
 
 ```bash
-scripts/texmine eval post.md          # grounding in the text, plus gold checks if post's folder has gold.json
+texmine eval post.md          # grounding in the text, plus gold checks if post's folder has gold.json
 ```
 
 Read the "least grounded" list. These glosses use the most words that occur nowhere in the
 document, which is often a sign of textbook meaning imported over the author's own. Fix or
-justify each one before publishing. A `gold.json` (format in `src/texmine/evaluate.py`) turns
-your judgement about a document into a regression test.
+justify each one before publishing. Standard notation that the text never names (a Laplacian
+$\Delta$, an identity $I$) has to import a word, so that is a justification. Record it in your
+report and set `confidence` to `"medium"` or `"low"`; `eval` has no field for it. A `gold.json`
+next to the document turns your judgement about it into a regression test: see
+`references/schema.md` for its format.
 
 ## Quality bar for your annotations (when you are the worker)
 
 - `gloss`: what it *is*, a noun phrase in the document's terms, ≤ 90 chars.
 - `intent`: why it's there and where it matters, ≤ 220 chars. This is the
-  "global relevance" that makes the tooltip worth having. Name sections.
-- Prefer the document's own definition (the ranked `definitions` evidence) over what you
-  know from elsewhere. If the text never defines it, say `confidence: "low"`.
+  "global relevance" that makes the tooltip worth having. Name sections by their heading
+  ("the Langevin section"): the prompt's § indices are internal (§1 is usually the title), so
+  they don't match the document's own numbering. Use the indices only in `scope`.
+- Prefer the document's own definition over what you know from elsewhere. The ranked
+  `definitions` evidence is a hint, not a verdict: the top entry can be a later use, so check
+  the `contexts` too before you set `defined_at`. If the text never defines it, say `confidence: "low"`.
 - Use `template` when scripts carry meaning
   (`"probability of moving from {sub.0} to {sub.1} in {sup.0} steps"`): one template
   covers every occurrence.
-- Split senses only when the document really reuses notation, and scope them by section.
+- Split senses only when the document really reuses notation, and scope them by section. A
+  second definition can appear only in an item's `contexts` (not its `definitions`), so read
+  them all. Senses can only be told apart by section: two senses in one section can't both
+  render correctly, so say so in your report.
+- In stage 2, a symbol with several senses is listed with all of them, joined by `|`. Use
+  the sense whose scope covers the equation's section.
 
 See `references/schema.md` for the result formats and `references/integration.md` for
 site setups (client-side auto-render, build-time KaTeX, MathJax).

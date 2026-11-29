@@ -188,3 +188,17 @@ def test_aside_anchor_must_be_unique(wd):
     rep = Report()
     assert validate_aside(cat, job, {"body": "ok", "anchor_text": "zebra crossing"}, rep, _check_tex) is None
     assert any(e["field"] == "anchor_text" for e in rep.errors)
+
+
+def test_aside_admonition_style_roundtrips(wd):
+    path, w, cat = wd
+    from texmine.plan import load_glossary
+    gl = load_glossary(w)
+    b = cat["spans"][0]["block"]
+    gl["asides"] = {"anc_x": {"anchor": "anc_x", "block": b, "kind": "caveat", "placement": "margin",
+                              "title": "Mind the letter", "body": "Here $p$ is a probability.", "anchor_text": ""}}
+    with open(os.path.join(w, "glossary.json"), "w") as fh:
+        json.dump(gl, fh)
+    r = render(path, w, out=path + ".adm.md", display=("asides",), aside_style="markdown-admonition")
+    assert "> [!WARNING] Mind the letter" in r["text"]
+    assert strip_annotations(r["text"]).rstrip("\n") == DOC.rstrip("\n")

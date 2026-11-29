@@ -183,6 +183,8 @@ _STRIP = re.compile(r"(?:(?<!\\)\{(?=\\(?:htmlData|data)\{tm-[^{}]*tm-b=1\}))?\\
 def strip_annotations(text: str) -> str:
     """Inverse of :func:`render` for the TeX layer (used by tests and ``texmine strip``)."""
     text = re.sub(r"\n?<!-- " + MARK + r":begin -->.*?<!-- " + MARK + r":end -->\n?", "", text, flags=re.S)
+    from .marginalia import strip_marginalia
+    text = strip_marginalia(text)
     text = re.sub(re.escape(ASIDE_OPEN) + r".*?" + re.escape(ASIDE_CLOSE) + r"\n\n", "", text, flags=re.S)
     text = re.sub(r"\n\n" + re.escape(ASIDE_OPEN) + r".*?" + re.escape(ASIDE_CLOSE), "", text, flags=re.S)
     text = re.sub(r'<span class="tm-(?:anchor|mention)" data-tm-[af]="[^"]*">(.*?)</span>', r"\1", text, flags=re.S)
@@ -318,7 +320,17 @@ def _rich_html(text: str, frag_html: dict[str, str]) -> str:
     return "".join(out)
 
 
-def _aside_edits(doc, cat: dict, asides: dict) -> list[tuple[int, int, str]]:
+def _aside_edits(doc, cat: dict, asides: dict, style: str = "auto") -> list[tuple[int, int, str]]:
+    if style != "auto":
+        # portable styles from marginalia.py (e.g. Markdown admonitions that need no HTML pass-through)
+        from .marginalia import _format_aside
+        out = []
+        for i, a in enumerate(sorted(asides.values(), key=lambda a: a["block"]), 1):
+            if a["block"] < len(doc.blocks):
+                spec = {"id": a["anchor"], "type": a["kind"], "title": a.get("title") or "", "body": a["body"],
+                        "placement": "inline" if a.get("placement") == "inline" else "collapsible"}
+                out.append((doc.blocks[a["block"]][1], doc.blocks[a["block"]][1], _format_aside(spec, style=style, idx=i)))
+        return out
     frags = sorted({p for a in asides.values() for t in (a.get("title", ""), a["body"])
                     for i, p in enumerate(re.split(r"(?<!\\)\$", t)) if i % 2})
     frag_html: dict[str, str] = {}
@@ -403,7 +415,8 @@ def _data_block(
 def render(path: str, wd: str, out: str | None = None, display: tuple[str, ...] = ("tooltip",),
            backend: str = "katex", assets: str = "inline", assets_url: str | None = None,
            wrap_scripts: bool = False, operators: bool = False, mentions: bool = False,
-           prerender: bool = True, data_file: str | None = None, data_url: str | None = None) -> dict:
+           prerender: bool = True, data_file: str | None = None, data_url: str | None = None,
+           aside_style: str = "auto") -> dict:
     cat = load_catalog(wd)
     gl = load_glossary(wd)
     doc = load(path)
@@ -459,7 +472,7 @@ def render(path: str, wd: str, out: str | None = None, display: tuple[str, ...] 
                 out_html = f'<span class="katex-display">{out_html}</span>'
             edits.append((sp["start"], sp["end"], out_html))
     if "asides" in display and gl.get("asides"):
-        edits.extend(_aside_edits(doc, cat, gl["asides"]))
+        edits.extend(_aside_edits(doc, cat, gl["asides"], aside_style))
     if mentions:
         for m in cat.get("mentions", []):
             if m["family"] in fams:

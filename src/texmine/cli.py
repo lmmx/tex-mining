@@ -205,7 +205,7 @@ def cmd_render(a) -> int:
     r = render(a.doc, wd, out=out, display=tuple(a.display.split(",")), backend=a.backend,
                assets=a.assets, assets_url=a.assets_url, wrap_scripts=a.wrap_scripts,
                operators=a.operators, mentions=a.mentions,
-               data_file=a.data_file, data_url=a.data_url)
+               data_file=a.data_file, data_url=a.data_url, aside_style=a.aside_style)
     print(f"{r['edits']} spans rewritten, {r['wrapped']} symbol occurrences wrapped → {out}")
     if a.backend == "katex":
         print("KaTeX must allow \\htmlData: trust: (c) => c.command === '\\\\htmlData', strict: 'ignore'")
@@ -289,10 +289,12 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--strict", action="store_true", help="don't write glossary.json if any error")
     p = add("render", cmd_render, "write the annotated document")
     p.add_argument("-o", "--output")
-    p.add_argument("--display", default="tooltip", help="comma list: tooltip,margin,legend,nomenclature")
+    p.add_argument("--display", default="tooltip", help="comma list: tooltip,margin,legend,nomenclature,asides")
     p.add_argument("--backend", choices=["katex", "mathjax"], default="katex")
     p.add_argument("--assets", choices=["inline", "link", "none"], default="inline")
     p.add_argument("--assets-url")
+    p.add_argument("--aside-style", choices=["auto", "aside-block", "tufte-html", "markdown-admonition"], default="auto",
+                   help="how merged asides render when --display includes asides (auto: per-aside placement)")
     p.add_argument("--data-file", help="write payload JSON to an external sidecar file instead of inline <script>")
     p.add_argument("--data-url", help="URL for data-texmine-src when --data-file is used")
     p.add_argument("--wrap-scripts", action="store_true", help="also wrap symbols inside sub/superscripts")

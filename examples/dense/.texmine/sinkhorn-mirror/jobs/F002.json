@@ -1,0 +1,52 @@
+{
+ "id": "F002",
+ "stage": 1,
+ "kind": "families",
+ "isolated": true,
+ "section": 2,
+ "items": [
+  {
+   "key": "\\lambda",
+   "category": "identifier",
+   "occurrences": 13,
+   "variants": [
+    "\\lambda"
+   ],
+   "sections": [
+    "§2 2. Adding entropy",
+    "§3 3. Sinkhorn's iteration",
+    "§5 5. Sinkhorn as mirror descent",
+    "§7 7. What to take away"
+   ],
+   "definitions": [
+    "[s126 · §5 5. Sinkhorn as mirror descent · let-be] A sharper, spectral view: let $\\lambda$ denote the second-largest singular value of the normalised kernel $\\operatorname{diag}(a)^{-1/2} P^{\\star} \\operatorname{diag}(b)^{-1/2}$.",
+    "[s30 · §2 2. Adding entropy · math=] It is convenient to work with the inverse temperature instead: let $\\lambda = 1 / \\varepsilon$ denote the inverse temperature, so that large $\\lambda$ means weak regularisation and the entropic cost approaches $W_c$ as $\\lambda \\to \\infty$.",
+    "[s130 · §5 5. Sinkhorn as mirror descent · appositive-before] Near the fixed point, $d_H$ shrinks by roughly $\\lambda^2$ per sweep, so the gap $1 - \\lambda^2$ plays the role that the spectral gap plays for a Markov chain.",
+    "[s149 · §7 7. What to take away · appositive-before] The two meanings of $\\lambda$ meet here: a large inverse temperature makes the kernel nearly singular, which pushes the singular value $\\lambda$ towards one."
+   ],
+   "contexts": [
+    "[s40 · §2 2. Adding entropy] Define the Gibbs kernel $K = e^{-C / \\varepsilon}$, applied entrywise, so that $K_{ij} = e^{-\\lambda C_{ij}}$, and the scalings $u = e^{f / \\varepsilon}$ and $v = e^{g / \\varepsilon}$.",
+    "[s62 · §3 3. Sinkhorn's iteration] One standard analysis bounds it by $L \\le 2 + \\frac{4 R}{\\tau}, \\qquad R = \\lambda M - \\log \\min_{i,j} \\, a_i b_j ,$",
+    "[s124 · §5 5. Sinkhorn as mirror descent] Since $\\Delta \\le 2 \\lambda M$, the iteration converges linearly at rate $\\kappa^2$ per sweep.",
+    "[s148 · §7 7. What to take away] It converges because each half-sweep is a Bregman projection in the geometry where KL is the natural distance, and the rate degrades as $\\lambda M$ grows, which is the precise price of asking for a sharp plan.",
+    "[s65 · §3 3. Sinkhorn's iteration] Note the trade-off: small $\\varepsilon$ gives a plan close to the unregularised one but makes $\\lambda M$, and hence $L$, large."
+   ],
+   "appears_with": [
+    "M",
+    "i",
+    "j",
+    "\\varepsilon",
+    "e",
+    "C"
+   ],
+   "superscript_roles": {
+    "power": 2
+   },
+   "flags": [
+    "multi-section-definitions"
+   ]
+  }
+ ],
+ "prompt_version": "1",
+ "hash": "9ac0ebe7416a"
+}

@@ -1,0 +1,70 @@
+{
+ "id": "F013",
+ "stage": 1,
+ "kind": "families",
+ "isolated": false,
+ "section": 2,
+ "items": [
+  {
+   "key": "e",
+   "category": "identifier",
+   "occurrences": 4,
+   "variants": [
+    "e"
+   ],
+   "sections": [
+    "§2 2. Adding entropy"
+   ],
+   "definitions": [],
+   "contexts": [
+    "[s39 · §2 2. Adding entropy] Define the Gibbs kernel $K = e^{-C / \\varepsilon}$, applied entrywise, so that $K_{ij} = e^{-\\lambda C_{ij}}$, and the scalings $u = e^{f / \\varepsilon}$ and $v = e^{g / \\varepsilon}$."
+   ],
+   "appears_with": [
+    "\\varepsilon",
+    "C",
+    "K",
+    "\\lambda",
+    "i",
+    "j"
+   ],
+   "superscript_roles": {
+    "power?": 4
+   },
+   "flags": [
+    "no-definition-found",
+    "ambiguous-superscript"
+   ]
+  },
+  {
+   "key": "\\mathcal{L}",
+   "category": "identifier",
+   "occurrences": 1,
+   "variants": [
+    "\\mathcal{L}"
+   ],
+   "sections": [
+    "§2 2. Adding entropy"
+   ],
+   "definitions": [
+    "[s36 · §2 2. Adding entropy · math=] With dual potentials $f \\in \\mathbb{R}^m$ and $g \\in \\mathbb{R}^k$, the Lagrangian is $\\mathcal{L}(P, f, g) = \\langle C, P \\rangle - \\varepsilon H(P) + \\langle f, a - P \\mathbf{1}_k \\rangle + \\langle g, b - P^{\\top} \\mathbf{1}_m \\rangle .$"
+   ],
+   "contexts": [],
+   "appears_with": [
+    "H",
+    "C",
+    "\\mathbf{1}",
+    "k",
+    "f",
+    "a"
+   ],
+   "same_letter_other_fonts": [
+    "L"
+   ],
+   "flags": [
+    "font-collision"
+   ]
+  }
+ ],
+ "prompt_version": "1",
+ "hash": "f8e821a40ffe"
+}

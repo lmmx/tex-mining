@@ -1,0 +1,42 @@
+{
+ "id": "F016",
+ "stage": 1,
+ "kind": "families",
+ "isolated": false,
+ "section": 4,
+ "items": [
+  {
+   "key": "\\mathrm{KL}",
+   "category": "name",
+   "occurrences": 4,
+   "variants": [
+    "\\mathrm{KL}"
+   ],
+   "sections": [
+    "§4 4. A detour through information geometry",
+    "§5 5. Sinkhorn as mirror descent",
+    "§6 6. Two geometries on the same simplex"
+   ],
+   "definitions": [],
+   "contexts": [
+    "[s89 · §4 4. A detour through information geometry] and for an exponential family it equals a Kullback–Leibler divergence with the arguments swapped: $D_{\\psi}(\\theta', \\theta) = \\mathrm{KL}(p_{\\theta} \\,\\|\\, p_{\\theta'})$.",
+    "[s110 · §5 5. Sinkhorn as mirror descent] The $u$-update of §3 is exactly the KL projection $P^{(\\ell + 1)} = \\operatorname*{arg\\,min}_{P \\in \\mathcal{C}_1} \\mathrm{KL}\\bigl( P \\,\\|\\, P^{(\\ell)} \\bigr),$",
+    "[s141 · §6 6. Two geometries on the same simplex] Let $\\tau$ denote the time step of a discretisation of either flow; one implicit step of size $\\tau$ of the Fisher–Rao flow for $F = \\mathrm{KL}(\\cdot \\,\\|\\, K)$ is a Sinkhorn half-sweep, while one step of the Wasserstein flow is itself an entropic transport problem with $\\varepsilon$ proportional to $\\tau$.",
+    "[s113 · §5 5. Sinkhorn as mirror descent] Alternating Bregman projections onto two sets is mirror descent on $F(P) = \\mathrm{KL}(P \\,\\|\\, K)$ restricted to their intersection, with step size $\\eta = 1$."
+   ],
+   "appears_with": [
+    "P",
+    "F",
+    "K",
+    "p",
+    "\\psi",
+    "\\theta"
+   ],
+   "flags": [
+    "no-definition-found"
+   ]
+  }
+ ],
+ "prompt_version": "1",
+ "hash": "7c093f7ea520"
+}

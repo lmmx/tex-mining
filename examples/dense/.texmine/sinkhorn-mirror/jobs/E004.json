@@ -1,0 +1,118 @@
+{
+ "id": "E004",
+ "stage": 2,
+ "kind": "equations",
+ "isolated": false,
+ "section": 3,
+ "items": [
+  {
+   "span": "s46",
+   "tex": "u \\odot (K v) = a",
+   "kind": "inline",
+   "section": "§3 3. Sinkhorn's iteration",
+   "symbols": [
+    "u",
+    "K",
+    "v",
+    "a"
+   ],
+   "subexpressions": [],
+   "context": "The marginal constraints say $u \\odot (K v) = a$ and $v \\odot (K^{\\top} u) = b$, where $\\odot$ is the entrywise product. Solve them alternately."
+  },
+  {
+   "span": "s47",
+   "tex": "v \\odot (K^{\\top} u) = b",
+   "kind": "inline",
+   "section": "§3 3. Sinkhorn's iteration",
+   "symbols": [
+    "v",
+    "K",
+    "u",
+    "b"
+   ],
+   "subexpressions": [],
+   "context": "The marginal constraints say $u \\odot (K v) = a$ and $v \\odot (K^{\\top} u) = b$, where $\\odot$ is the entrywise product. Solve them alternately."
+  },
+  {
+   "span": "s52",
+   "tex": "u^{(\\ell + 1)} = a \\oslash \\bigl( K v^{(\\ell)} \\bigr), \\qquad v^{(\\ell + 1)} = b \\oslash \\bigl( K^{\\top} u^{(\\ell + 1)} \\bigr),",
+   "kind": "display",
+   "section": "§3 3. Sinkhorn's iteration",
+   "symbols": [
+    "u",
+    "a",
+    "K",
+    "v",
+    "b"
+   ],
+   "subexpressions": [],
+   "context": "Starting from $v^{(0)} = \\mathbf{1}_k$, the iterates $u^{(\\ell)}$ and $v^{(\\ell)}$ are $u^{(\\ell + 1)} = a \\oslash \\bigl( K v^{(\\ell)} \\bigr), \\qquad v^{(\\ell + 1)} = b \\oslash \\bigl( K^{\\top} u^{(\\ell + 1)} \\bigr),$ where $\\oslash$ is entrywise division and $\\ell$ counts half-sweeps."
+  },
+  {
+   "span": "s55",
+   "tex": "P^{(\\ell)} = \\operatorname{diag}(u^{(\\ell)}) K \\operatorname{diag}(v^{(\\ell)})",
+   "kind": "inline",
+   "section": "§3 3. Sinkhorn's iteration",
+   "symbols": [
+    "P",
+    "\\operatorname{diag}",
+    "u",
+    "K",
+    "v"
+   ],
+   "subexpressions": [
+    {
+     "id": "x20",
+     "kind": "apply",
+     "tex": "\\operatorname{diag}(u^{(\\ell)})"
+    },
+    {
+     "id": "x21",
+     "kind": "apply",
+     "tex": "\\operatorname{diag}(v^{(\\ell)})"
+    }
+   ],
+   "context": "Write $P^{(\\ell)} = \\operatorname{diag}(u^{(\\ell)}) K \\operatorname{diag}(v^{(\\ell)})$ for the current plan; after a $v$-update its columns are exact and only the rows are off. We measure that with the marginal error"
+  },
+  {
+   "span": "s57",
+   "tex": "\\delta_{\\ell} = \\bigl\\| P^{(\\ell)} \\mathbf{1}_k - a \\bigr\\|_1 .",
+   "kind": "display",
+   "section": "§3 3. Sinkhorn's iteration",
+   "symbols": [
+    "\\delta",
+    "P",
+    "\\mathbf{1}",
+    "a"
+   ],
+   "subexpressions": [],
+   "context": "We measure that with the marginal error $\\delta_{\\ell} = \\bigl\\| P^{(\\ell)} \\mathbf{1}_k - a \\bigr\\|_1 .$ Fix a tolerance $\\tau > 0$; we stop at the first $\\ell$ with $\\delta_{\\ell} \\le \\tau$, and let $L$ denote the number of half-sweeps this takes."
+  },
+  {
+   "span": "s62",
+   "tex": "L \\le 2 + \\frac{4 R}{\\tau}, \\qquad R = \\lambda M - \\log \\min_{i,j} \\, a_i b_j ,",
+   "kind": "display",
+   "section": "§3 3. Sinkhorn's iteration",
+   "symbols": [
+    "L",
+    "R",
+    "\\tau",
+    "\\lambda",
+    "M",
+    "a",
+    "b"
+   ],
+   "subexpressions": [
+    {
+     "id": "x22",
+     "kind": "fraction",
+     "tex": "\\frac{4 R}{\\tau}"
+    }
+   ],
+   "context": "One standard analysis bounds it by $L \\le 2 + \\frac{4 R}{\\tau}, \\qquad R = \\lambda M - \\log \\min_{i,j} \\, a_i b_j ,$ where $R$ bounds the spread of the dual potentials."
+  }
+ ],
+ "depends_on": "stage 1 merged",
+ "prompt_version": "1",
+ "hash": "d696991d4965"
+}

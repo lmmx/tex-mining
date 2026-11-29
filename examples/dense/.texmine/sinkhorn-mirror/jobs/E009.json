@@ -1,0 +1,88 @@
+{
+ "id": "E009",
+ "stage": 2,
+ "kind": "equations",
+ "isolated": false,
+ "section": 6,
+ "items": [
+  {
+   "span": "s134",
+   "tex": "\\partial_t \\rho_t = \\nabla \\cdot \\Bigl( \\rho_t \\nabla \\frac{\\delta F}{\\delta \\rho}(\\rho_t) \\Bigr),",
+   "kind": "display",
+   "section": "§6 6. Two geometries on the same simplex",
+   "symbols": [
+    "\\rho",
+    "\\delta",
+    "F"
+   ],
+   "subexpressions": [
+    {
+     "id": "x47",
+     "kind": "fraction",
+     "tex": "\\frac{\\delta F}{\\delta \\rho}"
+    }
+   ],
+   "context": "Its Wasserstein gradient flow moves mass through space, $\\partial_t \\rho_t = \\nabla \\cdot \\Bigl( \\rho_t \\nabla \\frac{\\delta F}{\\delta \\rho}(\\rho_t) \\Bigr),$ while its Fisher–Rao gradient flow creates and destroys mass in place,"
+  },
+  {
+   "span": "s135",
+   "tex": "\\partial_t \\rho_t = - \\rho_t \\Bigl( \\frac{\\delta F}{\\delta \\rho}(\\rho_t) - \\int \\frac{\\delta F}{\\delta \\rho}(\\rho_t) \\, d\\rho_t \\Bigr),",
+   "kind": "display",
+   "section": "§6 6. Two geometries on the same simplex",
+   "symbols": [
+    "\\rho",
+    "\\delta",
+    "F",
+    "d"
+   ],
+   "subexpressions": [
+    {
+     "id": "x48",
+     "kind": "fraction",
+     "tex": "\\frac{\\delta F}{\\delta \\rho}"
+    },
+    {
+     "id": "x49",
+     "kind": "fraction",
+     "tex": "\\frac{\\delta F}{\\delta \\rho}"
+    }
+   ],
+   "context": "while its Fisher–Rao gradient flow creates and destroys mass in place, $\\partial_t \\rho_t = - \\rho_t \\Bigl( \\frac{\\delta F}{\\delta \\rho}(\\rho_t) - \\int \\frac{\\delta F}{\\delta \\rho}(\\rho_t) \\, d\\rho_t \\Bigr),$ where $\\frac{\\delta F}{\\delta \\rho}$ is the first variation of $F$ and $t \\ge 0$ is flow time."
+  },
+  {
+   "span": "s136",
+   "tex": "\\frac{\\delta F}{\\delta \\rho}",
+   "kind": "inline",
+   "section": "§6 6. Two geometries on the same simplex",
+   "symbols": [
+    "\\delta",
+    "F",
+    "\\rho"
+   ],
+   "subexpressions": [],
+   "context": "where $\\frac{\\delta F}{\\delta \\rho}$ is the first variation of $F$ and $t \\ge 0$ is flow time. Let $\\tau$ denote the time step of a discretisation of either flow; one implicit step of size $\\tau$ of the Fisher–Rao flow for $F = \\mathrm{KL}(\\cdot \\,\\|\\, K)$ is a Sinkhorn half-sweep, while one step of the Wasserstein flow is itself an entropic transport problem with $\\varepsilon$ proportional to $\\tau$."
+  },
+  {
+   "span": "s141",
+   "tex": "F = \\mathrm{KL}(\\cdot \\,\\|\\, K)",
+   "kind": "inline",
+   "section": "§6 6. Two geometries on the same simplex",
+   "symbols": [
+    "F",
+    "\\mathrm{KL}",
+    "K"
+   ],
+   "subexpressions": [
+    {
+     "id": "x51",
+     "kind": "apply",
+     "tex": "\\mathrm{KL}(\\cdot \\,\\|\\, K)"
+    }
+   ],
+   "context": "Let $\\tau$ denote the time step of a discretisation of either flow; one implicit step of size $\\tau$ of the Fisher–Rao flow for $F = \\mathrm{KL}(\\cdot \\,\\|\\, K)$ is a Sinkhorn half-sweep, while one step of the Wasserstein flow is itself an entropic transport problem with $\\varepsilon$ proportional to $\\tau$."
+  }
+ ],
+ "depends_on": "stage 1 merged",
+ "prompt_version": "1",
+ "hash": "9e1c73b6ed2a"
+}

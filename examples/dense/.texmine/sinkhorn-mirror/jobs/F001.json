@@ -1,0 +1,70 @@
+{
+ "id": "F001",
+ "stage": 1,
+ "kind": "families",
+ "isolated": true,
+ "section": 1,
+ "items": [
+  {
+   "key": "P",
+   "category": "identifier",
+   "occurrences": 44,
+   "variants": [
+    "P",
+    "P_{ij}",
+    "P^{(\\ell)}",
+    "P^{\\star}",
+    "P^{(\\ell+1)}",
+    "P_{ij}^{\\star}"
+   ],
+   "sections": [
+    "§1 1. Couplings and costs",
+    "§2 2. Adding entropy",
+    "§3 3. Sinkhorn's iteration",
+    "§4 4. A detour through information geometry",
+    "§5 5. Sinkhorn as mirror descent",
+    "§7 7. What to take away"
+   ],
+   "definitions": [
+    "[s43 · §2 2. Adding entropy · math=] Then the optimal plan factors as $P^{\\star} = \\operatorname{diag}(u) \\, K \\, \\operatorname{diag}(v), \\qquad P^{\\star}_{ij} = u_i K_{ij} v_j .$",
+    "[s55 · §3 3. Sinkhorn's iteration · math=] Write $P^{(\\ell)} = \\operatorname{diag}(u^{(\\ell)}) K \\operatorname{diag}(v^{(\\ell)})$ for the current plan; after a $v$-update its columns are exact and only the rows are off.",
+    "[s110 · §5 5. Sinkhorn as mirror descent · math=] The $u$-update of §3 is exactly the KL projection $P^{(\\ell + 1)} = \\operatorname*{arg\\,min}_{P \\in \\mathcal{C}_1} \\mathrm{KL}\\bigl( P \\,\\|\\, P^{(\\ell)} \\bigr),$",
+    "[s21 · §1 1. Couplings and costs · x-is-the] Here $P_{ij}$ is the mass sent from $x_i$ to $y_j$.",
+    "[s37 · §2 2. Adding entropy · appositive-before] Setting its derivative in $P_{ij}$ to zero gives $\\varepsilon \\log P_{ij} = f_i + g_j - C_{ij}$."
+   ],
+   "contexts": [
+    "[s18 · §1 1. Couplings and costs] The set of all of them is the transport polytope $\\Pi(\\mu, \\nu) = \\{ P \\in \\mathbb{R}_{\\ge 0}^{m \\times k} : P \\mathbf{1}_k = a, \\; P^{\\top} \\mathbf{1}_m = b \\},$",
+    "[s27 · §2 2. Adding entropy] Let $H(P) = -\\sum_{i,j} P_{ij} (\\log P_{ij} - 1)$ be the entropy of a plan, and fix a regularisation strength $\\varepsilon > 0$.",
+    "[s57 · §3 3. Sinkhorn's iteration] We measure that with the marginal error $\\delta_{\\ell} = \\bigl\\| P^{(\\ell)} \\mathbf{1}_k - a \\bigr\\|_1 .$",
+    "[s92 · §4 4. A detour through information geometry] The plans $P^{\\star}$ of §2 form exactly such a family.",
+    "[s102 · §5 5. Sinkhorn as mirror descent] Given a mirror map $\\phi$, which here is the negative entropy $\\phi(P) = \\sum_{i,j} P_{ij} \\log P_{ij}$, and a step size, one step reads",
+    "[s147 · §7 7. What to take away] Sinkhorn needs only $u$, $v$ and $K$; the plan $P^{(\\ell)}$ is never stored.",
+    "[s24 · §1 1. Couplings and costs] The Kantorovich problem asks for the cheapest plan: $W_c(\\mu, \\nu) = \\min_{P \\in \\Pi(\\mu, \\nu)} \\langle C, P \\rangle, \\qquad \\langle C, P \\rangle = \\sum_{i,j} C_{ij} P_{ij} .$",
+    "[s29 · §2 2. Adding entropy] The entropic problem is $W_{\\varepsilon}(\\mu, \\nu) = \\min_{P \\in \\Pi(\\mu, \\nu)} \\langle C, P \\rangle - \\varepsilon H(P) .$"
+   ],
+   "appears_with": [
+    "j",
+    "i",
+    "\\mathbf{1}",
+    "a",
+    "\\ell",
+    "k"
+   ],
+   "superscript_roles": {
+    "transpose": 3,
+    "marker": 4,
+    "index": 8
+   },
+   "same_letter_other_fonts": [
+    "\\mathcal{P}"
+   ],
+   "flags": [
+    "multi-section-definitions",
+    "font-collision",
+    "many-variants"
+   ]
+  }
+ ],
+ "prompt_version": "1",
+ "hash": "f6864c228f8d"
+}

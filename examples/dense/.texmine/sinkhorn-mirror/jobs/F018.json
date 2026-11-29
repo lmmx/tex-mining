@@ -1,0 +1,142 @@
+{
+ "id": "F018",
+ "stage": 1,
+ "kind": "families",
+ "isolated": false,
+ "section": 5,
+ "items": [
+  {
+   "key": "\\phi",
+   "category": "identifier",
+   "occurrences": 6,
+   "variants": [
+    "\\phi"
+   ],
+   "sections": [
+    "§5 5. Sinkhorn as mirror descent"
+   ],
+   "definitions": [
+    "[s102 · §5 5. Sinkhorn as mirror descent · math=] Given a mirror map $\\phi$, which here is the negative entropy $\\phi(P) = \\sum_{i,j} P_{ij} \\log P_{ij}$, and a step size, one step reads",
+    "[s105 · §5 5. Sinkhorn as mirror descent · x-is-the] The Bregman divergence of $\\phi$ is the KL divergence between plans, so mirror descent with $\\phi$ is the natural method for objectives built out of KL."
+   ],
+   "contexts": [
+    "[s103 · §5 5. Sinkhorn as mirror descent] Given a mirror map $\\phi$, which here is the negative entropy $\\phi(P) = \\sum_{i,j} P_{ij} \\log P_{ij}$, and a step size, one step reads $\\nabla \\phi \\bigl( P^{(\\ell + 1)} \\bigr) = \\nabla \\phi \\bigl( P^{(\\ell)} \\bigr) - \\eta \\, \\nabla F \\bigl( P^{(\\ell)} \\bigr),$"
+   ],
+   "appears_with": [
+    "P",
+    "j",
+    "i",
+    "F",
+    "\\eta",
+    "\\ell"
+   ]
+  },
+  {
+   "key": "\\mathcal{C}",
+   "category": "identifier",
+   "occurrences": 4,
+   "variants": [
+    "\\mathcal{C}_{1}",
+    "\\mathcal{C}_{2}"
+   ],
+   "sections": [
+    "§5 5. Sinkhorn as mirror descent"
+   ],
+   "definitions": [
+    "[s107 · §5 5. Sinkhorn as mirror descent · math=] Let $\\mathcal{C}_1 = \\{ P : P \\mathbf{1}_k = a \\}$ and $\\mathcal{C}_2 = \\{ P : P^{\\top} \\mathbf{1}_m = b \\}$ be the two affine constraint sets.",
+    "[s112 · §5 5. Sinkhorn as mirror descent · appositive-before] and the $v$-update is the same projection onto $\\mathcal{C}_2$."
+   ],
+   "contexts": [
+    "[s110 · §5 5. Sinkhorn as mirror descent] The $u$-update of §3 is exactly the KL projection $P^{(\\ell + 1)} = \\operatorname*{arg\\,min}_{P \\in \\mathcal{C}_1} \\mathrm{KL}\\bigl( P \\,\\|\\, P^{(\\ell)} \\bigr),$"
+   ],
+   "appears_with": [
+    "P",
+    "\\mathbf{1}",
+    "k",
+    "a",
+    "m",
+    "b"
+   ],
+   "same_letter_other_fonts": [
+    "C"
+   ],
+   "flags": [
+    "font-collision"
+   ]
+  },
+  {
+   "key": "\\operatorname*{argmin}",
+   "category": "name",
+   "occurrences": 1,
+   "variants": [
+    "\\operatorname*{argmin}_{P\\in\\mathcal{C}_{1}}"
+   ],
+   "sections": [
+    "§5 5. Sinkhorn as mirror descent"
+   ],
+   "definitions": [],
+   "contexts": [
+    "[s110 · §5 5. Sinkhorn as mirror descent] The $u$-update of §3 is exactly the KL projection $P^{(\\ell + 1)} = \\operatorname*{arg\\,min}_{P \\in \\mathcal{C}_1} \\mathrm{KL}\\bigl( P \\,\\|\\, P^{(\\ell)} \\bigr),$"
+   ],
+   "appears_with": [
+    "\\ell",
+    "\\mathcal{C}",
+    "\\mathrm{KL}",
+    "P"
+   ],
+   "flags": [
+    "no-definition-found"
+   ]
+  },
+  {
+   "key": "\\Delta",
+   "category": "identifier",
+   "occurrences": 3,
+   "variants": [
+    "\\Delta"
+   ],
+   "sections": [
+    "§5 5. Sinkhorn as mirror descent"
+   ],
+   "definitions": [
+    "[s121 · §5 5. Sinkhorn as mirror descent · math=] Multiplication by $K$ contracts it: with $\\Delta = \\max_{i, i', j, j'} \\log \\bigl( K_{ij} K_{i'j'} / (K_{ij'} K_{i'j}) \\bigr)$ the projective diameter of $K$, Birkhoff's theorem gives the factor $\\kappa = \\tanh(\\Delta / 4) < 1$."
+   ],
+   "contexts": [
+    "[s124 · §5 5. Sinkhorn as mirror descent] Since $\\Delta \\le 2 \\lambda M$, the iteration converges linearly at rate $\\kappa^2$ per sweep."
+   ],
+   "appears_with": [
+    "K",
+    "i",
+    "j",
+    "\\kappa",
+    "\\lambda",
+    "M"
+   ]
+  },
+  {
+   "key": "\\kappa",
+   "category": "identifier",
+   "occurrences": 2,
+   "variants": [
+    "\\kappa"
+   ],
+   "sections": [
+    "§5 5. Sinkhorn as mirror descent"
+   ],
+   "definitions": [
+    "[s123 · §5 5. Sinkhorn as mirror descent · math=] Multiplication by $K$ contracts it: with $\\Delta = \\max_{i, i', j, j'} \\log \\bigl( K_{ij} K_{i'j'} / (K_{ij'} K_{i'j}) \\bigr)$ the projective diameter of $K$, Birkhoff's theorem gives the factor $\\kappa = \\tanh(\\Delta / 4) < 1$."
+   ],
+   "contexts": [
+    "[s125 · §5 5. Sinkhorn as mirror descent] Since $\\Delta \\le 2 \\lambda M$, the iteration converges linearly at rate $\\kappa^2$ per sweep."
+   ],
+   "appears_with": [
+    "\\Delta"
+   ],
+   "superscript_roles": {
+    "power": 1
+   }
+  }
+ ],
+ "prompt_version": "1",
+ "hash": "199e83a23348"
+}

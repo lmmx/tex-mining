@@ -1,0 +1,120 @@
+{
+ "id": "E003",
+ "stage": 2,
+ "kind": "equations",
+ "isolated": false,
+ "section": 2,
+ "items": [
+  {
+   "span": "s27",
+   "tex": "H(P) = -\\sum_{i,j} P_{ij} (\\log P_{ij} - 1)",
+   "kind": "inline",
+   "section": "§2 2. Adding entropy",
+   "symbols": [
+    "H",
+    "P"
+   ],
+   "subexpressions": [
+    {
+     "id": "x13",
+     "kind": "apply",
+     "tex": "P_{ij} (\\log P_{ij} - 1)"
+    }
+   ],
+   "context": "Let $H(P) = -\\sum_{i,j} P_{ij} (\\log P_{ij} - 1)$ be the entropy of a plan, and fix a regularisation strength $\\varepsilon > 0$. The entropic problem is"
+  },
+  {
+   "span": "s29",
+   "tex": "W_{\\varepsilon}(\\mu, \\nu) = \\min_{P \\in \\Pi(\\mu, \\nu)} \\langle C, P \\rangle - \\varepsilon H(P) .",
+   "kind": "display",
+   "section": "§2 2. Adding entropy",
+   "symbols": [
+    "W",
+    "\\mu",
+    "\\nu",
+    "C",
+    "P",
+    "\\varepsilon",
+    "H"
+   ],
+   "subexpressions": [
+    {
+     "id": "x14",
+     "kind": "apply",
+     "tex": "W_{\\varepsilon}(\\mu, \\nu)"
+    }
+   ],
+   "context": "The entropic problem is $W_{\\varepsilon}(\\mu, \\nu) = \\min_{P \\in \\Pi(\\mu, \\nu)} \\langle C, P \\rangle - \\varepsilon H(P) .$ It is convenient to work with the inverse temperature instead: let $\\lambda = 1 / \\varepsilon$ denote the inverse temperature, so that large $\\lambda$ means weak regularisation and the entropic cost approaches $W_c$ as $\\lambda \\to \\infty$."
+  },
+  {
+   "span": "s36",
+   "tex": "\\mathcal{L}(P, f, g) = \\langle C, P \\rangle - \\varepsilon H(P) + \\langle f, a - P \\mathbf{1}_k \\rangle + \\langle g, b - P^{\\top} \\mathbf{1}_m \\rangle .",
+   "kind": "display",
+   "section": "§2 2. Adding entropy",
+   "symbols": [
+    "\\mathcal{L}",
+    "P",
+    "f",
+    "g",
+    "C",
+    "\\varepsilon",
+    "H",
+    "a",
+    "\\mathbf{1}",
+    "b"
+   ],
+   "subexpressions": [
+    {
+     "id": "x16",
+     "kind": "apply",
+     "tex": "\\mathcal{L}(P, f, g)"
+    }
+   ],
+   "context": "With dual potentials $f \\in \\mathbb{R}^m$ and $g \\in \\mathbb{R}^k$, the Lagrangian is $\\mathcal{L}(P, f, g) = \\langle C, P \\rangle - \\varepsilon H(P) + \\langle f, a - P \\mathbf{1}_k \\rangle + \\langle g, b - P^{\\top} \\mathbf{1}_m \\rangle .$ Setting its derivative in $P_{ij}$ to zero gives $\\varepsilon \\log P_{ij} = f_i + g_j - C_{ij}$."
+  },
+  {
+   "span": "s38",
+   "tex": "\\varepsilon \\log P_{ij} = f_i + g_j - C_{ij}",
+   "kind": "inline",
+   "section": "§2 2. Adding entropy",
+   "symbols": [
+    "\\varepsilon",
+    "P",
+    "f",
+    "g",
+    "C"
+   ],
+   "subexpressions": [],
+   "context": "Setting its derivative in $P_{ij}$ to zero gives $\\varepsilon \\log P_{ij} = f_i + g_j - C_{ij}$. Define the Gibbs kernel $K = e^{-C / \\varepsilon}$, applied entrywise, so that $K_{ij} = e^{-\\lambda C_{ij}}$, and the scalings $u = e^{f / \\varepsilon}$ and $v = e^{g / \\varepsilon}$."
+  },
+  {
+   "span": "s43",
+   "tex": "P^{\\star} = \\operatorname{diag}(u) \\, K \\, \\operatorname{diag}(v), \\qquad P^{\\star}_{ij} = u_i K_{ij} v_j .",
+   "kind": "display",
+   "section": "§2 2. Adding entropy",
+   "symbols": [
+    "P",
+    "\\operatorname{diag}",
+    "u",
+    "K",
+    "v"
+   ],
+   "subexpressions": [
+    {
+     "id": "x18",
+     "kind": "apply",
+     "tex": "\\operatorname{diag}(u)"
+    },
+    {
+     "id": "x19",
+     "kind": "apply",
+     "tex": "\\operatorname{diag}(v)"
+    }
+   ],
+   "context": "Then the optimal plan factors as $P^{\\star} = \\operatorname{diag}(u) \\, K \\, \\operatorname{diag}(v), \\qquad P^{\\star}_{ij} = u_i K_{ij} v_j .$ So the whole problem reduces to finding two positive vectors, $m + k$ numbers instead of $mk$."
+  }
+ ],
+ "depends_on": "stage 1 merged",
+ "prompt_version": "1",
+ "hash": "63d174e91349"
+}

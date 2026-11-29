@@ -1,0 +1,164 @@
+{
+ "id": "E005",
+ "stage": 2,
+ "kind": "equations",
+ "isolated": false,
+ "section": 4,
+ "items": [
+  {
+   "span": "s67",
+   "tex": "p_{\\theta}(z) = \\exp\\bigl( \\langle \\theta, T(z) \\rangle - \\psi(\\theta) \\bigr)",
+   "kind": "inline",
+   "section": "§4 4. A detour through information geometry",
+   "symbols": [
+    "p",
+    "z",
+    "\\theta",
+    "T",
+    "\\psi"
+   ],
+   "subexpressions": [
+    {
+     "id": "x23",
+     "kind": "apply",
+     "tex": "p_{\\theta}(z)"
+    },
+    {
+     "id": "x25",
+     "kind": "apply",
+     "tex": "\\psi(\\theta)"
+    }
+   ],
+   "context": "Let $p_{\\theta}(z) = \\exp\\bigl( \\langle \\theta, T(z) \\rangle - \\psi(\\theta) \\bigr)$ for outcomes $z$, where $T$ is the sufficient statistic, $\\theta \\in \\Theta$ is the natural parameter, and $\\psi$ is the log-partition function. The family $\\mathcal{M} = \\{ p_{\\theta} : \\theta \\in \\Theta \\}$ is a statistical manifold."
+  },
+  {
+   "span": "s72",
+   "tex": "\\mathcal{M} = \\{ p_{\\theta} : \\theta \\in \\Theta \\}",
+   "kind": "inline",
+   "section": "§4 4. A detour through information geometry",
+   "symbols": [
+    "\\mathcal{M}",
+    "p",
+    "\\theta",
+    "\\Theta"
+   ],
+   "subexpressions": [
+    {
+     "id": "x26",
+     "kind": "set",
+     "tex": "\\{ p_{\\theta} : \\theta \\in \\Theta \\}"
+    }
+   ],
+   "context": "The family $\\mathcal{M} = \\{ p_{\\theta} : \\theta \\in \\Theta \\}$ is a statistical manifold. Two coordinate systems live on $\\mathcal{M}$."
+  },
+  {
+   "span": "s76",
+   "tex": "\\eta = \\nabla \\psi(\\theta) = \\mathbb{E}_{p_{\\theta}}[T]",
+   "kind": "inline",
+   "section": "§4 4. A detour through information geometry",
+   "symbols": [
+    "\\eta",
+    "\\psi",
+    "\\theta",
+    "\\mathbb{E}",
+    "T"
+   ],
+   "subexpressions": [
+    {
+     "id": "x27",
+     "kind": "apply",
+     "tex": "\\psi(\\theta)"
+    }
+   ],
+   "context": "For the other, we write $\\eta$ for the expectation parameters, $\\eta = \\nabla \\psi(\\theta) = \\mathbb{E}_{p_{\\theta}}[T]$. The map $\\theta \\mapsto \\eta$ is a bijection because $\\psi$ is strictly convex, and its inverse is $\\nabla \\psi^{*}$, where $\\psi^{*}$ is the convex conjugate of $\\psi$."
+  },
+  {
+   "span": "s84",
+   "tex": "g_{\\theta}(\\xi, \\zeta) = \\xi^{\\top} \\nabla^{2} \\psi(\\theta) \\, \\zeta ,",
+   "kind": "display",
+   "section": "§4 4. A detour through information geometry",
+   "symbols": [
+    "g",
+    "\\xi",
+    "\\zeta",
+    "\\psi",
+    "\\theta"
+   ],
+   "subexpressions": [
+    {
+     "id": "x28",
+     "kind": "apply",
+     "tex": "g_{\\theta}(\\xi, \\zeta)"
+    },
+    {
+     "id": "x29",
+     "kind": "apply",
+     "tex": "\\psi(\\theta)"
+    }
+   ],
+   "context": "Here we let $g$ denote the Fisher metric on $\\mathcal{M}$, the Riemannian metric whose matrix in natural coordinates is the Hessian of the log-partition function: $g_{\\theta}(\\xi, \\zeta) = \\xi^{\\top} \\nabla^{2} \\psi(\\theta) \\, \\zeta ,$ for tangent vectors $\\xi$ and $\\zeta$."
+  },
+  {
+   "span": "s88",
+   "tex": "D_{\\psi}(\\theta', \\theta) = \\psi(\\theta') - \\psi(\\theta) - \\langle \\nabla \\psi(\\theta), \\theta' - \\theta \\rangle ,",
+   "kind": "display",
+   "section": "§4 4. A detour through information geometry",
+   "symbols": [
+    "D",
+    "\\theta",
+    "\\psi"
+   ],
+   "subexpressions": [
+    {
+     "id": "x30",
+     "kind": "apply",
+     "tex": "D_{\\psi}(\\theta', \\theta)"
+    },
+    {
+     "id": "x31",
+     "kind": "apply",
+     "tex": "\\psi(\\theta')"
+    },
+    {
+     "id": "x32",
+     "kind": "apply",
+     "tex": "\\psi(\\theta)"
+    },
+    {
+     "id": "x33",
+     "kind": "apply",
+     "tex": "\\psi(\\theta)"
+    }
+   ],
+   "context": "The divergence that matches this geometry is the Bregman divergence of $\\psi$, $D_{\\psi}(\\theta', \\theta) = \\psi(\\theta') - \\psi(\\theta) - \\langle \\nabla \\psi(\\theta), \\theta' - \\theta \\rangle ,$ and for an exponential family it equals a Kullback–Leibler divergence with the arguments swapped: $D_{\\psi}(\\theta', \\theta) = \\mathrm{KL}(p_{\\theta} \\,\\|\\, p_{\\theta'})$."
+  },
+  {
+   "span": "s89",
+   "tex": "D_{\\psi}(\\theta', \\theta) = \\mathrm{KL}(p_{\\theta} \\,\\|\\, p_{\\theta'})",
+   "kind": "inline",
+   "section": "§4 4. A detour through information geometry",
+   "symbols": [
+    "D",
+    "\\theta",
+    "\\mathrm{KL}",
+    "p"
+   ],
+   "subexpressions": [
+    {
+     "id": "x34",
+     "kind": "apply",
+     "tex": "D_{\\psi}(\\theta', \\theta)"
+    },
+    {
+     "id": "x35",
+     "kind": "apply",
+     "tex": "\\mathrm{KL}(p_{\\theta} \\,\\|\\, p_{\\theta'})"
+    }
+   ],
+   "context": "and for an exponential family it equals a Kullback–Leibler divergence with the arguments swapped: $D_{\\psi}(\\theta', \\theta) = \\mathrm{KL}(p_{\\theta} \\,\\|\\, p_{\\theta'})$. To second order, $D_{\\psi}$ is half the squared length measured by $g$."
+  }
+ ],
+ "depends_on": "stage 1 merged",
+ "prompt_version": "1",
+ "hash": "8804b196052d"
+}

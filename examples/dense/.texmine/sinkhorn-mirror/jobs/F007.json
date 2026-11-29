@@ -1,0 +1,239 @@
+{
+ "id": "F007",
+ "stage": 1,
+ "kind": "families",
+ "isolated": false,
+ "section": 1,
+ "items": [
+  {
+   "key": "y",
+   "category": "identifier",
+   "occurrences": 6,
+   "variants": [
+    "y_{j}",
+    "y_{1}",
+    "y_{k}"
+   ],
+   "sections": [
+    "§1 1. Couplings and costs"
+   ],
+   "definitions": [],
+   "contexts": [
+    "[s2 · §1 1. Couplings and costs] Let $\\mathcal{X} = \\{x_1, \\dots, x_m\\}$ and $\\mathcal{Y} = \\{y_1, \\dots, y_k\\}$ be finite sets of points, the sources and the targets.",
+    "[s9 · §1 1. Couplings and costs] Fix two marginals $\\mu \\in \\mathcal{P}(\\mathcal{X})$ and $\\nu \\in \\mathcal{P}(\\mathcal{Y})$, and abbreviate their weights as $a_i = \\mu(x_i)$ and $b_j = \\nu(y_j)$.",
+    "[s12 · §1 1. Couplings and costs] A ground cost $c : \\mathcal{X} \\times \\mathcal{Y} \\to [0, \\infty)$ prices moving one unit of mass from $x_i$ to $y_j$.",
+    "[s14 · §1 1. Couplings and costs] Collecting these prices gives the cost matrix $C \\in \\mathbb{R}^{m \\times k}$ with entries $C_{ij} = c(x_i, y_j)$."
+   ],
+   "appears_with": [
+    "j",
+    "k",
+    "\\mathcal{Y}",
+    "\\nu",
+    "b",
+    "C"
+   ],
+   "flags": [
+    "no-definition-found"
+   ]
+  },
+  {
+   "key": "j",
+   "category": "identifier",
+   "occurrences": 37,
+   "variants": [
+    "j",
+    "j'"
+   ],
+   "sections": [
+    "§1 1. Couplings and costs",
+    "§2 2. Adding entropy",
+    "§3 3. Sinkhorn's iteration",
+    "§4 4. A detour through information geometry",
+    "§5 5. Sinkhorn as mirror descent"
+   ],
+   "definitions": [
+    "[s93 · §4 4. A detour through information geometry · component-of:z] Take $z = (i, j)$, let the sufficient statistic be the pair of indicator vectors of $i$ and of $j$, and use $K$ as the base measure; then the natural parameter is $(f, g) / \\varepsilon$, the expectation parameters are the two marginals of the plan, and $\\psi$ is the logarithm of the total mass of $\\operatorname{diag}(u) K \\operatorname{diag}(v)$."
+   ],
+   "contexts": [
+    "[s9 · §1 1. Couplings and costs] Fix two marginals $\\mu \\in \\mathcal{P}(\\mathcal{X})$ and $\\nu \\in \\mathcal{P}(\\mathcal{Y})$, and abbreviate their weights as $a_i = \\mu(x_i)$ and $b_j = \\nu(y_j)$.",
+    "[s27 · §2 2. Adding entropy] Let $H(P) = -\\sum_{i,j} P_{ij} (\\log P_{ij} - 1)$ be the entropy of a plan, and fix a regularisation strength $\\varepsilon > 0$.",
+    "[s62 · §3 3. Sinkhorn's iteration] One standard analysis bounds it by $L \\le 2 + \\frac{4 R}{\\tau}, \\qquad R = \\lambda M - \\log \\min_{i,j} \\, a_i b_j ,$",
+    "[s102 · §5 5. Sinkhorn as mirror descent] Given a mirror map $\\phi$, which here is the negative entropy $\\phi(P) = \\sum_{i,j} P_{ij} \\log P_{ij}$, and a step size, one step reads"
+   ],
+   "appears_with": [
+    "i",
+    "P",
+    "C",
+    "y",
+    "K",
+    "\\nu"
+   ]
+  },
+  {
+   "key": "k",
+   "category": "identifier",
+   "occurrences": 14,
+   "variants": [
+    "k"
+   ],
+   "sections": [
+    "§1 1. Couplings and costs",
+    "§2 2. Adding entropy",
+    "§3 3. Sinkhorn's iteration",
+    "§5 5. Sinkhorn as mirror descent"
+   ],
+   "definitions": [
+    "[s20 · §1 1. Couplings and costs · appositive-before] where $\\mathbf{1}_k$ is the all-ones vector of length $k$."
+   ],
+   "contexts": [
+    "[s2 · §1 1. Couplings and costs] Let $\\mathcal{X} = \\{x_1, \\dots, x_m\\}$ and $\\mathcal{Y} = \\{y_1, \\dots, y_k\\}$ be finite sets of points, the sources and the targets.",
+    "[s35 · §2 2. Adding entropy] With dual potentials $f \\in \\mathbb{R}^m$ and $g \\in \\mathbb{R}^k$, the Lagrangian is",
+    "[s49 · §3 3. Sinkhorn's iteration] Starting from $v^{(0)} = \\mathbf{1}_k$, the iterates $u^{(\\ell)}$ and $v^{(\\ell)}$ are",
+    "[s107 · §5 5. Sinkhorn as mirror descent] Let $\\mathcal{C}_1 = \\{ P : P \\mathbf{1}_k = a \\}$ and $\\mathcal{C}_2 = \\{ P : P^{\\top} \\mathbf{1}_m = b \\}$ be the two affine constraint sets."
+   ],
+   "appears_with": [
+    "m",
+    "\\mathbf{1}",
+    "a",
+    "P",
+    "C",
+    "b"
+   ]
+  },
+  {
+   "key": "b",
+   "category": "identifier",
+   "occurrences": 9,
+   "variants": [
+    "b",
+    "b_{j}"
+   ],
+   "sections": [
+    "§1 1. Couplings and costs",
+    "§2 2. Adding entropy",
+    "§3 3. Sinkhorn's iteration",
+    "§5 5. Sinkhorn as mirror descent"
+   ],
+   "definitions": [
+    "[s9 · §1 1. Couplings and costs · math=] Fix two marginals $\\mu \\in \\mathcal{P}(\\mathcal{X})$ and $\\nu \\in \\mathcal{P}(\\mathcal{Y})$, and abbreviate their weights as $a_i = \\mu(x_i)$ and $b_j = \\nu(y_j)$."
+   ],
+   "contexts": [
+    "[s17 · §1 1. Couplings and costs] A transport plan is a nonnegative matrix whose rows sum to $a$ and whose columns sum to $b$.",
+    "[s36 · §2 2. Adding entropy] With dual potentials $f \\in \\mathbb{R}^m$ and $g \\in \\mathbb{R}^k$, the Lagrangian is $\\mathcal{L}(P, f, g) = \\langle C, P \\rangle - \\varepsilon H(P) + \\langle f, a - P \\mathbf{1}_k \\rangle + \\langle g, b - P^{\\top} \\mathbf{1}_m \\rangle .$",
+    "[s47 · §3 3. Sinkhorn's iteration] The marginal constraints say $u \\odot (K v) = a$ and $v \\odot (K^{\\top} u) = b$, where $\\odot$ is the entrywise product.",
+    "[s108 · §5 5. Sinkhorn as mirror descent] Let $\\mathcal{C}_1 = \\{ P : P \\mathbf{1}_k = a \\}$ and $\\mathcal{C}_2 = \\{ P : P^{\\top} \\mathbf{1}_m = b \\}$ be the two affine constraint sets."
+   ],
+   "appears_with": [
+    "a",
+    "P",
+    "\\mathbf{1}",
+    "m",
+    "\\nu",
+    "j"
+   ]
+  },
+  {
+   "key": "C",
+   "category": "identifier",
+   "occurrences": 12,
+   "variants": [
+    "C",
+    "C_{ij}"
+   ],
+   "sections": [
+    "§1 1. Couplings and costs",
+    "§2 2. Adding entropy"
+   ],
+   "definitions": [
+    "[s13 · §1 1. Couplings and costs · math\\in] Collecting these prices gives the cost matrix $C \\in \\mathbb{R}^{m \\times k}$ with entries $C_{ij} = c(x_i, y_j)$."
+   ],
+   "contexts": [
+    "[s15 · §1 1. Couplings and costs] Let $M = \\max_{i,j} C_{ij}$ denote the largest single price.",
+    "[s29 · §2 2. Adding entropy] The entropic problem is $W_{\\varepsilon}(\\mu, \\nu) = \\min_{P \\in \\Pi(\\mu, \\nu)} \\langle C, P \\rangle - \\varepsilon H(P) .$",
+    "[s24 · §1 1. Couplings and costs] The Kantorovich problem asks for the cheapest plan: $W_c(\\mu, \\nu) = \\min_{P \\in \\Pi(\\mu, \\nu)} \\langle C, P \\rangle, \\qquad \\langle C, P \\rangle = \\sum_{i,j} C_{ij} P_{ij} .$",
+    "[s36 · §2 2. Adding entropy] With dual potentials $f \\in \\mathbb{R}^m$ and $g \\in \\mathbb{R}^k$, the Lagrangian is $\\mathcal{L}(P, f, g) = \\langle C, P \\rangle - \\varepsilon H(P) + \\langle f, a - P \\mathbf{1}_k \\rangle + \\langle g, b - P^{\\top} \\mathbf{1}_m \\rangle .$"
+   ],
+   "appears_with": [
+    "i",
+    "j",
+    "P",
+    "\\varepsilon",
+    "k",
+    "m"
+   ],
+   "same_letter_other_fonts": [
+    "\\mathcal{C}"
+   ],
+   "flags": [
+    "font-collision"
+   ]
+  },
+  {
+   "key": "i",
+   "category": "identifier",
+   "occurrences": 43,
+   "variants": [
+    "i",
+    "i'"
+   ],
+   "sections": [
+    "§1 1. Couplings and costs",
+    "§2 2. Adding entropy",
+    "§3 3. Sinkhorn's iteration",
+    "§4 4. A detour through information geometry",
+    "§5 5. Sinkhorn as mirror descent"
+   ],
+   "definitions": [
+    "[s93 · §4 4. A detour through information geometry · component-of:z] Take $z = (i, j)$, let the sufficient statistic be the pair of indicator vectors of $i$ and of $j$, and use $K$ as the base measure; then the natural parameter is $(f, g) / \\varepsilon$, the expectation parameters are the two marginals of the plan, and $\\psi$ is the logarithm of the total mass of $\\operatorname{diag}(u) K \\operatorname{diag}(v)$."
+   ],
+   "contexts": [
+    "[s8 · §1 1. Couplings and costs] Fix two marginals $\\mu \\in \\mathcal{P}(\\mathcal{X})$ and $\\nu \\in \\mathcal{P}(\\mathcal{Y})$, and abbreviate their weights as $a_i = \\mu(x_i)$ and $b_j = \\nu(y_j)$.",
+    "[s27 · §2 2. Adding entropy] Let $H(P) = -\\sum_{i,j} P_{ij} (\\log P_{ij} - 1)$ be the entropy of a plan, and fix a regularisation strength $\\varepsilon > 0$.",
+    "[s62 · §3 3. Sinkhorn's iteration] One standard analysis bounds it by $L \\le 2 + \\frac{4 R}{\\tau}, \\qquad R = \\lambda M - \\log \\min_{i,j} \\, a_i b_j ,$",
+    "[s102 · §5 5. Sinkhorn as mirror descent] Given a mirror map $\\phi$, which here is the negative entropy $\\phi(P) = \\sum_{i,j} P_{ij} \\log P_{ij}$, and a step size, one step reads"
+   ],
+   "appears_with": [
+    "j",
+    "P",
+    "x",
+    "C",
+    "K",
+    "\\mu"
+   ]
+  },
+  {
+   "key": "\\mathbf{1}",
+   "category": "identifier",
+   "occurrences": 9,
+   "variants": [
+    "\\mathbf{1}_{k}",
+    "\\mathbf{1}_{m}"
+   ],
+   "sections": [
+    "§1 1. Couplings and costs",
+    "§2 2. Adding entropy",
+    "§3 3. Sinkhorn's iteration",
+    "§5 5. Sinkhorn as mirror descent"
+   ],
+   "definitions": [
+    "[s19 · §1 1. Couplings and costs · where-is] where $\\mathbf{1}_k$ is the all-ones vector of length $k$."
+   ],
+   "contexts": [
+    "[s18 · §1 1. Couplings and costs] The set of all of them is the transport polytope $\\Pi(\\mu, \\nu) = \\{ P \\in \\mathbb{R}_{\\ge 0}^{m \\times k} : P \\mathbf{1}_k = a, \\; P^{\\top} \\mathbf{1}_m = b \\},$",
+    "[s36 · §2 2. Adding entropy] With dual potentials $f \\in \\mathbb{R}^m$ and $g \\in \\mathbb{R}^k$, the Lagrangian is $\\mathcal{L}(P, f, g) = \\langle C, P \\rangle - \\varepsilon H(P) + \\langle f, a - P \\mathbf{1}_k \\rangle + \\langle g, b - P^{\\top} \\mathbf{1}_m \\rangle .$",
+    "[s49 · §3 3. Sinkhorn's iteration] Starting from $v^{(0)} = \\mathbf{1}_k$, the iterates $u^{(\\ell)}$ and $v^{(\\ell)}$ are",
+    "[s107 · §5 5. Sinkhorn as mirror descent] Let $\\mathcal{C}_1 = \\{ P : P \\mathbf{1}_k = a \\}$ and $\\mathcal{C}_2 = \\{ P : P^{\\top} \\mathbf{1}_m = b \\}$ be the two affine constraint sets."
+   ],
+   "appears_with": [
+    "k",
+    "P",
+    "a",
+    "m",
+    "b",
+    "\\mathcal{C}"
+   ]
+  }
+ ],
+ "prompt_version": "1",
+ "hash": "22e266bca35d"
+}

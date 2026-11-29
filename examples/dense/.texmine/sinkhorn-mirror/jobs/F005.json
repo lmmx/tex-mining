@@ -1,0 +1,43 @@
+{
+ "id": "F005",
+ "stage": 1,
+ "kind": "families",
+ "isolated": true,
+ "section": 4,
+ "items": [
+  {
+   "key": "\\eta",
+   "category": "identifier",
+   "occurrences": 6,
+   "variants": [
+    "\\eta"
+   ],
+   "sections": [
+    "§4 4. A detour through information geometry",
+    "§5 5. Sinkhorn as mirror descent"
+   ],
+   "definitions": [
+    "[s104 · §5 5. Sinkhorn as mirror descent · let-be] where now we let $\\eta$ denote the step size, not the expectation parameters of §4.",
+    "[s75 · §4 4. A detour through information geometry · write-for] For the other, we write $\\eta$ for the expectation parameters, $\\eta = \\nabla \\psi(\\theta) = \\mathbb{E}_{p_{\\theta}}[T]$.",
+    "[s114 · §5 5. Sinkhorn as mirror descent · math=] Alternating Bregman projections onto two sets is mirror descent on $F(P) = \\mathrm{KL}(P \\,\\|\\, K)$ restricted to their intersection, with step size $\\eta = 1$."
+   ],
+   "contexts": [
+    "[s77 · §4 4. A detour through information geometry] The map $\\theta \\mapsto \\eta$ is a bijection because $\\psi$ is strictly convex, and its inverse is $\\nabla \\psi^{*}$, where $\\psi^{*}$ is the convex conjugate of $\\psi$.",
+    "[s103 · §5 5. Sinkhorn as mirror descent] Given a mirror map $\\phi$, which here is the negative entropy $\\phi(P) = \\sum_{i,j} P_{ij} \\log P_{ij}$, and a step size, one step reads $\\nabla \\phi \\bigl( P^{(\\ell + 1)} \\bigr) = \\nabla \\phi \\bigl( P^{(\\ell)} \\bigr) - \\eta \\, \\nabla F \\bigl( P^{(\\ell)} \\bigr),$"
+   ],
+   "appears_with": [
+    "\\theta",
+    "p",
+    "T",
+    "\\psi",
+    "\\phi",
+    "F"
+   ],
+   "flags": [
+    "multi-section-definitions"
+   ]
+  }
+ ],
+ "prompt_version": "1",
+ "hash": "5532a7d619fb"
+}

@@ -1,0 +1,96 @@
+{
+ "id": "E002",
+ "stage": 2,
+ "kind": "equations",
+ "isolated": false,
+ "section": 1,
+ "items": [
+  {
+   "span": "s10",
+   "tex": "c : \\mathcal{X} \\times \\mathcal{Y} \\to [0, \\infty)",
+   "kind": "inline",
+   "section": "§1 1. Couplings and costs",
+   "symbols": [
+    "c",
+    "\\mathcal{X}",
+    "\\mathcal{Y}",
+    "\\infty"
+   ],
+   "subexpressions": [],
+   "context": "A ground cost $c : \\mathcal{X} \\times \\mathcal{Y} \\to [0, \\infty)$ prices moving one unit of mass from $x_i$ to $y_j$. Collecting these prices gives the cost matrix $C \\in \\mathbb{R}^{m \\times k}$ with entries $C_{ij} = c(x_i, y_j)$."
+  },
+  {
+   "span": "s14",
+   "tex": "C_{ij} = c(x_i, y_j)",
+   "kind": "inline",
+   "section": "§1 1. Couplings and costs",
+   "symbols": [
+    "C",
+    "c",
+    "x",
+    "y"
+   ],
+   "subexpressions": [
+    {
+     "id": "x8",
+     "kind": "apply",
+     "tex": "c(x_i, y_j)"
+    }
+   ],
+   "context": "Collecting these prices gives the cost matrix $C \\in \\mathbb{R}^{m \\times k}$ with entries $C_{ij} = c(x_i, y_j)$. Let $M = \\max_{i,j} C_{ij}$ denote the largest single price."
+  },
+  {
+   "span": "s18",
+   "tex": "\\Pi(\\mu, \\nu) = \\{ P \\in \\mathbb{R}_{\\ge 0}^{m \\times k} : P \\mathbf{1}_k = a, \\; P^{\\top} \\mathbf{1}_m = b \\},",
+   "kind": "display",
+   "section": "§1 1. Couplings and costs",
+   "symbols": [
+    "\\Pi",
+    "\\mu",
+    "\\nu",
+    "P",
+    "\\mathbb{R}",
+    "\\mathbf{1}",
+    "a",
+    "b"
+   ],
+   "subexpressions": [
+    {
+     "id": "x9",
+     "kind": "apply",
+     "tex": "\\Pi(\\mu, \\nu)"
+    },
+    {
+     "id": "x10",
+     "kind": "set",
+     "tex": "\\{ P \\in \\mathbb{R}_{\\ge 0}^{m \\times k} : P \\mathbf{1}_k = a, \\; P^{\\top} \\mathbf{1}_m = b \\}"
+    }
+   ],
+   "context": "The set of all of them is the transport polytope $\\Pi(\\mu, \\nu) = \\{ P \\in \\mathbb{R}_{\\ge 0}^{m \\times k} : P \\mathbf{1}_k = a, \\; P^{\\top} \\mathbf{1}_m = b \\},$ where $\\mathbf{1}_k$ is the all-ones vector of length $k$."
+  },
+  {
+   "span": "s24",
+   "tex": "W_c(\\mu, \\nu) = \\min_{P \\in \\Pi(\\mu, \\nu)} \\langle C, P \\rangle, \\qquad \\langle C, P \\rangle = \\sum_{i,j} C_{ij} P_{ij} .",
+   "kind": "display",
+   "section": "§1 1. Couplings and costs",
+   "symbols": [
+    "W",
+    "\\mu",
+    "\\nu",
+    "C",
+    "P"
+   ],
+   "subexpressions": [
+    {
+     "id": "x11",
+     "kind": "apply",
+     "tex": "W_c(\\mu, \\nu)"
+    }
+   ],
+   "context": "The Kantorovich problem asks for the cheapest plan: $W_c(\\mu, \\nu) = \\min_{P \\in \\Pi(\\mu, \\nu)} \\langle C, P \\rangle, \\qquad \\langle C, P \\rangle = \\sum_{i,j} C_{ij} P_{ij} .$ This is a linear program with $mk$ unknowns."
+  }
+ ],
+ "depends_on": "stage 1 merged",
+ "prompt_version": "1",
+ "hash": "c133fa2698a6"
+}

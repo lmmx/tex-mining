@@ -1,0 +1,68 @@
+{
+ "id": "F011",
+ "stage": 1,
+ "kind": "families",
+ "isolated": false,
+ "section": 1,
+ "items": [
+  {
+   "key": "\\Pi",
+   "category": "identifier",
+   "occurrences": 3,
+   "variants": [
+    "\\Pi"
+   ],
+   "sections": [
+    "§1 1. Couplings and costs",
+    "§2 2. Adding entropy"
+   ],
+   "definitions": [
+    "[s18 · §1 1. Couplings and costs · math=] The set of all of them is the transport polytope $\\Pi(\\mu, \\nu) = \\{ P \\in \\mathbb{R}_{\\ge 0}^{m \\times k} : P \\mathbf{1}_k = a, \\; P^{\\top} \\mathbf{1}_m = b \\},$"
+   ],
+   "contexts": [
+    "[s24 · §1 1. Couplings and costs] The Kantorovich problem asks for the cheapest plan: $W_c(\\mu, \\nu) = \\min_{P \\in \\Pi(\\mu, \\nu)} \\langle C, P \\rangle, \\qquad \\langle C, P \\rangle = \\sum_{i,j} C_{ij} P_{ij} .$",
+    "[s29 · §2 2. Adding entropy] The entropic problem is $W_{\\varepsilon}(\\mu, \\nu) = \\min_{P \\in \\Pi(\\mu, \\nu)} \\langle C, P \\rangle - \\varepsilon H(P) .$"
+   ],
+   "appears_with": [
+    "\\mu",
+    "P",
+    "\\nu",
+    "C",
+    "W",
+    "\\mathbf{1}"
+   ]
+  },
+  {
+   "key": "W",
+   "category": "identifier",
+   "occurrences": 3,
+   "variants": [
+    "W_{c}",
+    "W_{\\varepsilon}"
+   ],
+   "sections": [
+    "§1 1. Couplings and costs",
+    "§2 2. Adding entropy"
+   ],
+   "definitions": [
+    "[s29 · §2 2. Adding entropy · math=] The entropic problem is $W_{\\varepsilon}(\\mu, \\nu) = \\min_{P \\in \\Pi(\\mu, \\nu)} \\langle C, P \\rangle - \\varepsilon H(P) .$",
+    "[s24 · §1 1. Couplings and costs · math=] The Kantorovich problem asks for the cheapest plan: $W_c(\\mu, \\nu) = \\min_{P \\in \\Pi(\\mu, \\nu)} \\langle C, P \\rangle, \\qquad \\langle C, P \\rangle = \\sum_{i,j} C_{ij} P_{ij} .$",
+    "[s32 · §2 2. Adding entropy · appositive-before] It is convenient to work with the inverse temperature instead: let $\\lambda = 1 / \\varepsilon$ denote the inverse temperature, so that large $\\lambda$ means weak regularisation and the entropic cost approaches $W_c$ as $\\lambda \\to \\infty$."
+   ],
+   "contexts": [],
+   "appears_with": [
+    "\\Pi",
+    "C",
+    "\\mu",
+    "c",
+    "P",
+    "\\nu"
+   ],
+   "flags": [
+    "used-before-defined"
+   ]
+  }
+ ],
+ "prompt_version": "1",
+ "hash": "87a87e315c07"
+}

@@ -1,0 +1,251 @@
+{
+ "id": "F006",
+ "stage": 1,
+ "kind": "families",
+ "isolated": false,
+ "section": 1,
+ "items": [
+  {
+   "key": "\\mathcal{X}",
+   "category": "identifier",
+   "occurrences": 7,
+   "variants": [
+    "\\mathcal{X}"
+   ],
+   "sections": [
+    "§1 1. Couplings and costs",
+    "§5 5. Sinkhorn as mirror descent",
+    "§6 6. Two geometries on the same simplex"
+   ],
+   "definitions": [
+    "[s1 · §1 1. Couplings and costs · math=] Let $\\mathcal{X} = \\{x_1, \\dots, x_m\\}$ and $\\mathcal{Y} = \\{y_1, \\dots, y_k\\}$ be finite sets of points, the sources and the targets.",
+    "[s4 · §1 1. Couplings and costs · appositive-before] We write $\\mathcal{P}(\\mathcal{X})$ for the set of probability vectors on $\\mathcal{X}$, that is, the simplex of dimension $m - 1$.",
+    "[s119 · §5 5. Sinkhorn as mirror descent · appositive-before] Let $d_H$ be the Hilbert projective metric on positive vectors, $d_H(x, x') = \\log \\max_i (x_i / x'_i) - \\log \\min_i (x_i / x'_i)$, here applied to vectors $x$ and $x'$ rather than to points of $\\mathcal{X}$."
+   ],
+   "contexts": [
+    "[s6 · §1 1. Couplings and costs] Fix two marginals $\\mu \\in \\mathcal{P}(\\mathcal{X})$ and $\\nu \\in \\mathcal{P}(\\mathcal{Y})$, and abbreviate their weights as $a_i = \\mu(x_i)$ and $b_j = \\nu(y_j)$.",
+    "[s131 · §6 6. Two geometries on the same simplex] The dual flat picture is not the only geometry on $\\mathcal{P}(\\mathcal{X})$.",
+    "[s10 · §1 1. Couplings and costs] A ground cost $c : \\mathcal{X} \\times \\mathcal{Y} \\to [0, \\infty)$ prices moving one unit of mass from $x_i$ to $y_j$."
+   ],
+   "appears_with": [
+    "\\mathcal{P}",
+    "m",
+    "x",
+    "\\mu",
+    "\\mathcal{Y}",
+    "c"
+   ]
+  },
+  {
+   "key": "\\mathcal{P}",
+   "category": "identifier",
+   "occurrences": 4,
+   "variants": [
+    "\\mathcal{P}"
+   ],
+   "sections": [
+    "§1 1. Couplings and costs",
+    "§6 6. Two geometries on the same simplex"
+   ],
+   "definitions": [
+    "[s3 · §1 1. Couplings and costs · write-for] We write $\\mathcal{P}(\\mathcal{X})$ for the set of probability vectors on $\\mathcal{X}$, that is, the simplex of dimension $m - 1$.",
+    "[s131 · §6 6. Two geometries on the same simplex · appositive-before] The dual flat picture is not the only geometry on $\\mathcal{P}(\\mathcal{X})$."
+   ],
+   "contexts": [
+    "[s6 · §1 1. Couplings and costs] Fix two marginals $\\mu \\in \\mathcal{P}(\\mathcal{X})$ and $\\nu \\in \\mathcal{P}(\\mathcal{Y})$, and abbreviate their weights as $a_i = \\mu(x_i)$ and $b_j = \\nu(y_j)$."
+   ],
+   "appears_with": [
+    "\\mathcal{X}",
+    "\\mu",
+    "\\nu",
+    "\\mathcal{Y}"
+   ],
+   "same_letter_other_fonts": [
+    "P"
+   ],
+   "flags": [
+    "font-collision"
+   ]
+  },
+  {
+   "key": "m",
+   "category": "identifier",
+   "occurrences": 11,
+   "variants": [
+    "m"
+   ],
+   "sections": [
+    "§1 1. Couplings and costs",
+    "§2 2. Adding entropy",
+    "§5 5. Sinkhorn as mirror descent"
+   ],
+   "definitions": [
+    "[s5 · §1 1. Couplings and costs · appositive-before] We write $\\mathcal{P}(\\mathcal{X})$ for the set of probability vectors on $\\mathcal{X}$, that is, the simplex of dimension $m - 1$."
+   ],
+   "contexts": [
+    "[s1 · §1 1. Couplings and costs] Let $\\mathcal{X} = \\{x_1, \\dots, x_m\\}$ and $\\mathcal{Y} = \\{y_1, \\dots, y_k\\}$ be finite sets of points, the sources and the targets.",
+    "[s34 · §2 2. Adding entropy] With dual potentials $f \\in \\mathbb{R}^m$ and $g \\in \\mathbb{R}^k$, the Lagrangian is",
+    "[s108 · §5 5. Sinkhorn as mirror descent] Let $\\mathcal{C}_1 = \\{ P : P \\mathbf{1}_k = a \\}$ and $\\mathcal{C}_2 = \\{ P : P^{\\top} \\mathbf{1}_m = b \\}$ be the two affine constraint sets.",
+    "[s13 · §1 1. Couplings and costs] Collecting these prices gives the cost matrix $C \\in \\mathbb{R}^{m \\times k}$ with entries $C_{ij} = c(x_i, y_j)$."
+   ],
+   "appears_with": [
+    "k",
+    "\\mathbf{1}",
+    "b",
+    "P",
+    "C",
+    "a"
+   ]
+  },
+  {
+   "key": "x",
+   "category": "identifier",
+   "occurrences": 14,
+   "variants": [
+    "x_{i}",
+    "x",
+    "x'",
+    "x'_{i}",
+    "x_{1}",
+    "x_{m}"
+   ],
+   "sections": [
+    "§1 1. Couplings and costs",
+    "§5 5. Sinkhorn as mirror descent"
+   ],
+   "definitions": [
+    "[s11 · §1 1. Couplings and costs · appositive-before] A ground cost $c : \\mathcal{X} \\times \\mathcal{Y} \\to [0, \\infty)$ prices moving one unit of mass from $x_i$ to $y_j$.",
+    "[s22 · §1 1. Couplings and costs · appositive-before] Here $P_{ij}$ is the mass sent from $x_i$ to $y_j$."
+   ],
+   "contexts": [
+    "[s1 · §1 1. Couplings and costs] Let $\\mathcal{X} = \\{x_1, \\dots, x_m\\}$ and $\\mathcal{Y} = \\{y_1, \\dots, y_k\\}$ be finite sets of points, the sources and the targets.",
+    "[s116 · §5 5. Sinkhorn as mirror descent] Let $d_H$ be the Hilbert projective metric on positive vectors, $d_H(x, x') = \\log \\max_i (x_i / x'_i) - \\log \\min_i (x_i / x'_i)$, here applied to vectors $x$ and $x'$ rather than to points of $\\mathcal{X}$.",
+    "[s8 · §1 1. Couplings and costs] Fix two marginals $\\mu \\in \\mathcal{P}(\\mathcal{X})$ and $\\nu \\in \\mathcal{P}(\\mathcal{Y})$, and abbreviate their weights as $a_i = \\mu(x_i)$ and $b_j = \\nu(y_j)$.",
+    "[s14 · §1 1. Couplings and costs] Collecting these prices gives the cost matrix $C \\in \\mathbb{R}^{m \\times k}$ with entries $C_{ij} = c(x_i, y_j)$."
+   ],
+   "appears_with": [
+    "i",
+    "\\mathcal{X}",
+    "m",
+    "\\mu",
+    "a",
+    "C"
+   ],
+   "flags": [
+    "many-variants"
+   ]
+  },
+  {
+   "key": "\\mu",
+   "category": "identifier",
+   "occurrences": 7,
+   "variants": [
+    "\\mu"
+   ],
+   "sections": [
+    "§1 1. Couplings and costs",
+    "§2 2. Adding entropy"
+   ],
+   "definitions": [
+    "[s6 · §1 1. Couplings and costs · math\\in] Fix two marginals $\\mu \\in \\mathcal{P}(\\mathcal{X})$ and $\\nu \\in \\mathcal{P}(\\mathcal{Y})$, and abbreviate their weights as $a_i = \\mu(x_i)$ and $b_j = \\nu(y_j)$."
+   ],
+   "contexts": [
+    "[s18 · §1 1. Couplings and costs] The set of all of them is the transport polytope $\\Pi(\\mu, \\nu) = \\{ P \\in \\mathbb{R}_{\\ge 0}^{m \\times k} : P \\mathbf{1}_k = a, \\; P^{\\top} \\mathbf{1}_m = b \\},$",
+    "[s29 · §2 2. Adding entropy] The entropic problem is $W_{\\varepsilon}(\\mu, \\nu) = \\min_{P \\in \\Pi(\\mu, \\nu)} \\langle C, P \\rangle - \\varepsilon H(P) .$",
+    "[s24 · §1 1. Couplings and costs] The Kantorovich problem asks for the cheapest plan: $W_c(\\mu, \\nu) = \\min_{P \\in \\Pi(\\mu, \\nu)} \\langle C, P \\rangle, \\qquad \\langle C, P \\rangle = \\sum_{i,j} C_{ij} P_{ij} .$"
+   ],
+   "appears_with": [
+    "\\Pi",
+    "P",
+    "\\nu",
+    "a",
+    "i",
+    "C"
+   ]
+  },
+  {
+   "key": "\\mathcal{Y}",
+   "category": "identifier",
+   "occurrences": 3,
+   "variants": [
+    "\\mathcal{Y}"
+   ],
+   "sections": [
+    "§1 1. Couplings and costs"
+   ],
+   "definitions": [
+    "[s2 · §1 1. Couplings and costs · math=] Let $\\mathcal{X} = \\{x_1, \\dots, x_m\\}$ and $\\mathcal{Y} = \\{y_1, \\dots, y_k\\}$ be finite sets of points, the sources and the targets."
+   ],
+   "contexts": [
+    "[s7 · §1 1. Couplings and costs] Fix two marginals $\\mu \\in \\mathcal{P}(\\mathcal{X})$ and $\\nu \\in \\mathcal{P}(\\mathcal{Y})$, and abbreviate their weights as $a_i = \\mu(x_i)$ and $b_j = \\nu(y_j)$.",
+    "[s10 · §1 1. Couplings and costs] A ground cost $c : \\mathcal{X} \\times \\mathcal{Y} \\to [0, \\infty)$ prices moving one unit of mass from $x_i$ to $y_j$."
+   ],
+   "appears_with": [
+    "k",
+    "y",
+    "\\nu",
+    "\\mathcal{P}",
+    "\\mathcal{X}",
+    "c"
+   ]
+  },
+  {
+   "key": "c",
+   "category": "identifier",
+   "occurrences": 4,
+   "variants": [
+    "c"
+   ],
+   "sections": [
+    "§1 1. Couplings and costs",
+    "§2 2. Adding entropy"
+   ],
+   "definitions": [
+    "[s10 · §1 1. Couplings and costs · math:] A ground cost $c : \\mathcal{X} \\times \\mathcal{Y} \\to [0, \\infty)$ prices moving one unit of mass from $x_i$ to $y_j$."
+   ],
+   "contexts": [
+    "[s14 · §1 1. Couplings and costs] Collecting these prices gives the cost matrix $C \\in \\mathbb{R}^{m \\times k}$ with entries $C_{ij} = c(x_i, y_j)$.",
+    "[s32 · §2 2. Adding entropy] It is convenient to work with the inverse temperature instead: let $\\lambda = 1 / \\varepsilon$ denote the inverse temperature, so that large $\\lambda$ means weak regularisation and the entropic cost approaches $W_c$ as $\\lambda \\to \\infty$.",
+    "[s24 · §1 1. Couplings and costs] The Kantorovich problem asks for the cheapest plan: $W_c(\\mu, \\nu) = \\min_{P \\in \\Pi(\\mu, \\nu)} \\langle C, P \\rangle, \\qquad \\langle C, P \\rangle = \\sum_{i,j} C_{ij} P_{ij} .$"
+   ],
+   "appears_with": [
+    "C",
+    "i",
+    "j",
+    "W",
+    "\\mathcal{X}",
+    "\\mathcal{Y}"
+   ]
+  },
+  {
+   "key": "\\nu",
+   "category": "identifier",
+   "occurrences": 7,
+   "variants": [
+    "\\nu"
+   ],
+   "sections": [
+    "§1 1. Couplings and costs",
+    "§2 2. Adding entropy"
+   ],
+   "definitions": [
+    "[s7 · §1 1. Couplings and costs · math\\in] Fix two marginals $\\mu \\in \\mathcal{P}(\\mathcal{X})$ and $\\nu \\in \\mathcal{P}(\\mathcal{Y})$, and abbreviate their weights as $a_i = \\mu(x_i)$ and $b_j = \\nu(y_j)$."
+   ],
+   "contexts": [
+    "[s18 · §1 1. Couplings and costs] The set of all of them is the transport polytope $\\Pi(\\mu, \\nu) = \\{ P \\in \\mathbb{R}_{\\ge 0}^{m \\times k} : P \\mathbf{1}_k = a, \\; P^{\\top} \\mathbf{1}_m = b \\},$",
+    "[s29 · §2 2. Adding entropy] The entropic problem is $W_{\\varepsilon}(\\mu, \\nu) = \\min_{P \\in \\Pi(\\mu, \\nu)} \\langle C, P \\rangle - \\varepsilon H(P) .$",
+    "[s24 · §1 1. Couplings and costs] The Kantorovich problem asks for the cheapest plan: $W_c(\\mu, \\nu) = \\min_{P \\in \\Pi(\\mu, \\nu)} \\langle C, P \\rangle, \\qquad \\langle C, P \\rangle = \\sum_{i,j} C_{ij} P_{ij} .$"
+   ],
+   "appears_with": [
+    "\\Pi",
+    "\\mu",
+    "P",
+    "b",
+    "j",
+    "C"
+   ]
+  }
+ ],
+ "prompt_version": "1",
+ "hash": "af4cf9a02674"
+}

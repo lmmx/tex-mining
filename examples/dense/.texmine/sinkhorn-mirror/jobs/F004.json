@@ -1,0 +1,57 @@
+{
+ "id": "F004",
+ "stage": 1,
+ "kind": "families",
+ "isolated": true,
+ "section": 2,
+ "items": [
+  {
+   "key": "v",
+   "category": "identifier",
+   "occurrences": 14,
+   "variants": [
+    "v",
+    "v^{(\\ell)}",
+    "v_{j}",
+    "v^{(0)}",
+    "v^{(\\ell+1)}"
+   ],
+   "sections": [
+    "§2 2. Adding entropy",
+    "§3 3. Sinkhorn's iteration",
+    "§4 4. A detour through information geometry",
+    "§5 5. Sinkhorn as mirror descent",
+    "§7 7. What to take away"
+   ],
+   "definitions": [
+    "[s42 · §2 2. Adding entropy · math=] Define the Gibbs kernel $K = e^{-C / \\varepsilon}$, applied entrywise, so that $K_{ij} = e^{-\\lambda C_{ij}}$, and the scalings $u = e^{f / \\varepsilon}$ and $v = e^{g / \\varepsilon}$.",
+    "[s49 · §3 3. Sinkhorn's iteration · math=] Starting from $v^{(0)} = \\mathbf{1}_k$, the iterates $u^{(\\ell)}$ and $v^{(\\ell)}$ are",
+    "[s56 · §3 3. Sinkhorn's iteration · appositive-before] Write $P^{(\\ell)} = \\operatorname{diag}(u^{(\\ell)}) K \\operatorname{diag}(v^{(\\ell)})$ for the current plan; after a $v$-update its columns are exact and only the rows are off.",
+    "[s111 · §5 5. Sinkhorn as mirror descent · appositive-before] and the $v$-update is the same projection onto $\\mathcal{C}_2$."
+   ],
+   "contexts": [
+    "[s43 · §2 2. Adding entropy] Then the optimal plan factors as $P^{\\star} = \\operatorname{diag}(u) \\, K \\, \\operatorname{diag}(v), \\qquad P^{\\star}_{ij} = u_i K_{ij} v_j .$",
+    "[s46 · §3 3. Sinkhorn's iteration] The marginal constraints say $u \\odot (K v) = a$ and $v \\odot (K^{\\top} u) = b$, where $\\odot$ is the entrywise product.",
+    "[s99 · §4 4. A detour through information geometry] Take $z = (i, j)$, let the sufficient statistic be the pair of indicator vectors of $i$ and of $j$, and use $K$ as the base measure; then the natural parameter is $(f, g) / \\varepsilon$, the expectation parameters are the two marginals of the plan, and $\\psi$ is the logarithm of the total mass of $\\operatorname{diag}(u) K \\operatorname{diag}(v)$.",
+    "[s145 · §7 7. What to take away] Sinkhorn needs only $u$, $v$ and $K$; the plan $P^{(\\ell)}$ is never stored.",
+    "[s52 · §3 3. Sinkhorn's iteration] Starting from $v^{(0)} = \\mathbf{1}_k$, the iterates $u^{(\\ell)}$ and $v^{(\\ell)}$ are $u^{(\\ell + 1)} = a \\oslash \\bigl( K v^{(\\ell)} \\bigr), \\qquad v^{(\\ell + 1)} = b \\oslash \\bigl( K^{\\top} u^{(\\ell + 1)} \\bigr),$"
+   ],
+   "appears_with": [
+    "u",
+    "K",
+    "\\operatorname{diag}",
+    "\\ell",
+    "P",
+    "a"
+   ],
+   "superscript_roles": {
+    "index": 5
+   },
+   "flags": [
+    "many-variants"
+   ]
+  }
+ ],
+ "prompt_version": "1",
+ "hash": "6787351114fa"
+}

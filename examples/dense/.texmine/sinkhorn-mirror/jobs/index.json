@@ -1,0 +1,245 @@
+[
+ {
+  "id": "E001",
+  "stage": 2,
+  "kind": "equations",
+  "isolated": false,
+  "items": 6,
+  "hash": "fb25981d320a",
+  "approx_prompt_tokens": 1699
+ },
+ {
+  "id": "E002",
+  "stage": 2,
+  "kind": "equations",
+  "isolated": false,
+  "items": 4,
+  "hash": "c133fa2698a6",
+  "approx_prompt_tokens": 1412
+ },
+ {
+  "id": "E003",
+  "stage": 2,
+  "kind": "equations",
+  "isolated": false,
+  "items": 5,
+  "hash": "63d174e91349",
+  "approx_prompt_tokens": 1650
+ },
+ {
+  "id": "E004",
+  "stage": 2,
+  "kind": "equations",
+  "isolated": false,
+  "items": 6,
+  "hash": "d696991d4965",
+  "approx_prompt_tokens": 1602
+ },
+ {
+  "id": "E005",
+  "stage": 2,
+  "kind": "equations",
+  "isolated": false,
+  "items": 6,
+  "hash": "8804b196052d",
+  "approx_prompt_tokens": 1956
+ },
+ {
+  "id": "E006",
+  "stage": 2,
+  "kind": "equations",
+  "isolated": false,
+  "items": 3,
+  "hash": "4d7b7ec0225b",
+  "approx_prompt_tokens": 1307
+ },
+ {
+  "id": "E007",
+  "stage": 2,
+  "kind": "equations",
+  "isolated": false,
+  "items": 6,
+  "hash": "9505a96010e5",
+  "approx_prompt_tokens": 1734
+ },
+ {
+  "id": "E008",
+  "stage": 2,
+  "kind": "equations",
+  "isolated": false,
+  "items": 3,
+  "hash": "0053b679ccb1",
+  "approx_prompt_tokens": 1264
+ },
+ {
+  "id": "E009",
+  "stage": 2,
+  "kind": "equations",
+  "isolated": false,
+  "items": 4,
+  "hash": "9e1c73b6ed2a",
+  "approx_prompt_tokens": 1509
+ },
+ {
+  "id": "F001",
+  "stage": 1,
+  "kind": "families",
+  "isolated": true,
+  "items": 1,
+  "hash": "f6864c228f8d",
+  "approx_prompt_tokens": 2089
+ },
+ {
+  "id": "F002",
+  "stage": 1,
+  "kind": "families",
+  "isolated": true,
+  "items": 1,
+  "hash": "9ac0ebe7416a",
+  "approx_prompt_tokens": 1934
+ },
+ {
+  "id": "F003",
+  "stage": 1,
+  "kind": "families",
+  "isolated": true,
+  "items": 1,
+  "hash": "3e92afc3dea7",
+  "approx_prompt_tokens": 2110
+ },
+ {
+  "id": "F004",
+  "stage": 1,
+  "kind": "families",
+  "isolated": true,
+  "items": 1,
+  "hash": "6787351114fa",
+  "approx_prompt_tokens": 1949
+ },
+ {
+  "id": "F005",
+  "stage": 1,
+  "kind": "families",
+  "isolated": true,
+  "items": 1,
+  "hash": "5532a7d619fb",
+  "approx_prompt_tokens": 1710
+ },
+ {
+  "id": "F006",
+  "stage": 1,
+  "kind": "families",
+  "isolated": false,
+  "items": 8,
+  "hash": "af4cf9a02674",
+  "approx_prompt_tokens": 3727
+ },
+ {
+  "id": "F007",
+  "stage": 1,
+  "kind": "families",
+  "isolated": false,
+  "items": 7,
+  "hash": "22e266bca35d",
+  "approx_prompt_tokens": 3706
+ },
+ {
+  "id": "F008",
+  "stage": 1,
+  "kind": "families",
+  "isolated": false,
+  "items": 1,
+  "hash": "dccbb9e95194",
+  "approx_prompt_tokens": 1680
+ },
+ {
+  "id": "F009",
+  "stage": 1,
+  "kind": "families",
+  "isolated": false,
+  "items": 7,
+  "hash": "3722b8419ee5",
+  "approx_prompt_tokens": 3530
+ },
+ {
+  "id": "F010",
+  "stage": 1,
+  "kind": "families",
+  "isolated": false,
+  "items": 1,
+  "hash": "518c43e8be3f",
+  "approx_prompt_tokens": 1606
+ },
+ {
+  "id": "F011",
+  "stage": 1,
+  "kind": "families",
+  "isolated": false,
+  "items": 2,
+  "hash": "87a87e315c07",
+  "approx_prompt_tokens": 1835
+ },
+ {
+  "id": "F012",
+  "stage": 1,
+  "kind": "families",
+  "isolated": false,
+  "items": 6,
+  "hash": "1ff7fd7a4b01",
+  "approx_prompt_tokens": 3631
+ },
+ {
+  "id": "F013",
+  "stage": 1,
+  "kind": "families",
+  "isolated": false,
+  "items": 2,
+  "hash": "f8e821a40ffe",
+  "approx_prompt_tokens": 1651
+ },
+ {
+  "id": "F014",
+  "stage": 1,
+  "kind": "families",
+  "isolated": false,
+  "items": 2,
+  "hash": "f08481e690aa",
+  "approx_prompt_tokens": 2214
+ },
+ {
+  "id": "F015",
+  "stage": 1,
+  "kind": "families",
+  "isolated": false,
+  "items": 7,
+  "hash": "15f2cac0d928",
+  "approx_prompt_tokens": 3472
+ },
+ {
+  "id": "F016",
+  "stage": 1,
+  "kind": "families",
+  "isolated": false,
+  "items": 1,
+  "hash": "7c093f7ea520",
+  "approx_prompt_tokens": 1701
+ },
+ {
+  "id": "F017",
+  "stage": 1,
+  "kind": "families",
+  "isolated": false,
+  "items": 3,
+  "hash": "e0ad39a984e8",
+  "approx_prompt_tokens": 1946
+ },
+ {
+  "id": "F018",
+  "stage": 1,
+  "kind": "families",
+  "isolated": false,
+  "items": 5,
+  "hash": "199e83a23348",
+  "approx_prompt_tokens": 2349
+ }
+]

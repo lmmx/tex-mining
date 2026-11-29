@@ -1,0 +1,193 @@
+{
+ "id": "F012",
+ "stage": 1,
+ "kind": "families",
+ "isolated": false,
+ "section": 2,
+ "items": [
+  {
+   "key": "H",
+   "category": "identifier",
+   "occurrences": 6,
+   "variants": [
+    "H"
+   ],
+   "sections": [
+    "§2 2. Adding entropy",
+    "§5 5. Sinkhorn as mirror descent"
+   ],
+   "definitions": [
+    "[s27 · §2 2. Adding entropy · let-be] Let $H(P) = -\\sum_{i,j} P_{ij} (\\log P_{ij} - 1)$ be the entropy of a plan, and fix a regularisation strength $\\varepsilon > 0$."
+   ],
+   "contexts": [
+    "[s29 · §2 2. Adding entropy] The entropic problem is $W_{\\varepsilon}(\\mu, \\nu) = \\min_{P \\in \\Pi(\\mu, \\nu)} \\langle C, P \\rangle - \\varepsilon H(P) .$",
+    "[s115 · §5 5. Sinkhorn as mirror descent] Let $d_H$ be the Hilbert projective metric on positive vectors, $d_H(x, x') = \\log \\max_i (x_i / x'_i) - \\log \\min_i (x_i / x'_i)$, here applied to vectors $x$ and $x'$ rather than to points of $\\mathcal{X}$.",
+    "[s36 · §2 2. Adding entropy] With dual potentials $f \\in \\mathbb{R}^m$ and $g \\in \\mathbb{R}^k$, the Lagrangian is $\\mathcal{L}(P, f, g) = \\langle C, P \\rangle - \\varepsilon H(P) + \\langle f, a - P \\mathbf{1}_k \\rangle + \\langle g, b - P^{\\top} \\mathbf{1}_m \\rangle .$",
+    "[s128 · §5 5. Sinkhorn as mirror descent] Near the fixed point, $d_H$ shrinks by roughly $\\lambda^2$ per sweep, so the gap $1 - \\lambda^2$ plays the role that the spectral gap plays for a Markov chain."
+   ],
+   "appears_with": [
+    "P",
+    "d",
+    "i",
+    "C",
+    "\\varepsilon",
+    "j"
+   ]
+  },
+  {
+   "key": "d",
+   "category": "identifier",
+   "occurrences": 4,
+   "variants": [
+    "d_{H}",
+    "d"
+   ],
+   "sections": [
+    "§5 5. Sinkhorn as mirror descent",
+    "§6 6. Two geometries on the same simplex"
+   ],
+   "definitions": [
+    "[s115 · §5 5. Sinkhorn as mirror descent · let-be] Let $d_H$ be the Hilbert projective metric on positive vectors, $d_H(x, x') = \\log \\max_i (x_i / x'_i) - \\log \\min_i (x_i / x'_i)$, here applied to vectors $x$ and $x'$ rather than to points of $\\mathcal{X}$."
+   ],
+   "contexts": [
+    "[s128 · §5 5. Sinkhorn as mirror descent] Near the fixed point, $d_H$ shrinks by roughly $\\lambda^2$ per sweep, so the gap $1 - \\lambda^2$ plays the role that the spectral gap plays for a Markov chain.",
+    "[s135 · §6 6. Two geometries on the same simplex] while its Fisher–Rao gradient flow creates and destroys mass in place, $\\partial_t \\rho_t = - \\rho_t \\Bigl( \\frac{\\delta F}{\\delta \\rho}(\\rho_t) - \\int \\frac{\\delta F}{\\delta \\rho}(\\rho_t) \\, d\\rho_t \\Bigr),$"
+   ],
+   "appears_with": [
+    "H",
+    "i",
+    "x",
+    "F",
+    "\\delta",
+    "\\rho"
+   ]
+  },
+  {
+   "key": "\\varepsilon",
+   "category": "identifier",
+   "occurrences": 12,
+   "variants": [
+    "\\varepsilon"
+   ],
+   "sections": [
+    "§2 2. Adding entropy",
+    "§3 3. Sinkhorn's iteration",
+    "§4 4. A detour through information geometry",
+    "§6 6. Two geometries on the same simplex"
+   ],
+   "definitions": [
+    "[s28 · §2 2. Adding entropy · appositive-before] Let $H(P) = -\\sum_{i,j} P_{ij} (\\log P_{ij} - 1)$ be the entropy of a plan, and fix a regularisation strength $\\varepsilon > 0$.",
+    "[s142 · §6 6. Two geometries on the same simplex · appositive-before] Let $\\tau$ denote the time step of a discretisation of either flow; one implicit step of size $\\tau$ of the Fisher–Rao flow for $F = \\mathrm{KL}(\\cdot \\,\\|\\, K)$ is a Sinkhorn half-sweep, while one step of the Wasserstein flow is itself an entropic transport problem with $\\varepsilon$ proportional to $\\tau$."
+   ],
+   "contexts": [
+    "[s29 · §2 2. Adding entropy] The entropic problem is $W_{\\varepsilon}(\\mu, \\nu) = \\min_{P \\in \\Pi(\\mu, \\nu)} \\langle C, P \\rangle - \\varepsilon H(P) .$",
+    "[s64 · §3 3. Sinkhorn's iteration] Note the trade-off: small $\\varepsilon$ gives a plan close to the unregularised one but makes $\\lambda M$, and hence $L$, large.",
+    "[s97 · §4 4. A detour through information geometry] Take $z = (i, j)$, let the sufficient statistic be the pair of indicator vectors of $i$ and of $j$, and use $K$ as the base measure; then the natural parameter is $(f, g) / \\varepsilon$, the expectation parameters are the two marginals of the plan, and $\\psi$ is the logarithm of the total mass of $\\operatorname{diag}(u) K \\operatorname{diag}(v)$.",
+    "[s30 · §2 2. Adding entropy] It is convenient to work with the inverse temperature instead: let $\\lambda = 1 / \\varepsilon$ denote the inverse temperature, so that large $\\lambda$ means weak regularisation and the entropic cost approaches $W_c$ as $\\lambda \\to \\infty$."
+   ],
+   "appears_with": [
+    "C",
+    "f",
+    "g",
+    "P",
+    "e",
+    "H"
+   ]
+  },
+  {
+   "key": "t",
+   "category": "identifier",
+   "occurrences": 12,
+   "variants": [
+    "t"
+   ],
+   "sections": [
+    "§6 6. Two geometries on the same simplex"
+   ],
+   "definitions": [],
+   "contexts": [
+    "[s132 · §6 6. Two geometries on the same simplex] Consider a curve of densities $\\rho_t$ and an energy $F$.",
+    "[s134 · §6 6. Two geometries on the same simplex] Its Wasserstein gradient flow moves mass through space, $\\partial_t \\rho_t = \\nabla \\cdot \\Bigl( \\rho_t \\nabla \\frac{\\delta F}{\\delta \\rho}(\\rho_t) \\Bigr),$",
+    "[s135 · §6 6. Two geometries on the same simplex] while its Fisher–Rao gradient flow creates and destroys mass in place, $\\partial_t \\rho_t = - \\rho_t \\Bigl( \\frac{\\delta F}{\\delta \\rho}(\\rho_t) - \\int \\frac{\\delta F}{\\delta \\rho}(\\rho_t) \\, d\\rho_t \\Bigr),$",
+    "[s138 · §6 6. Two geometries on the same simplex] where $\\frac{\\delta F}{\\delta \\rho}$ is the first variation of $F$ and $t \\ge 0$ is flow time."
+   ],
+   "appears_with": [
+    "\\rho",
+    "\\delta",
+    "F",
+    "d"
+   ],
+   "flags": [
+    "no-definition-found"
+   ]
+  },
+  {
+   "key": "f",
+   "category": "identifier",
+   "occurrences": 6,
+   "variants": [
+    "f",
+    "f_{i}"
+   ],
+   "sections": [
+    "§2 2. Adding entropy",
+    "§4 4. A detour through information geometry"
+   ],
+   "definitions": [
+    "[s34 · §2 2. Adding entropy · math\\in] With dual potentials $f \\in \\mathbb{R}^m$ and $g \\in \\mathbb{R}^k$, the Lagrangian is"
+   ],
+   "contexts": [
+    "[s36 · §2 2. Adding entropy] With dual potentials $f \\in \\mathbb{R}^m$ and $g \\in \\mathbb{R}^k$, the Lagrangian is $\\mathcal{L}(P, f, g) = \\langle C, P \\rangle - \\varepsilon H(P) + \\langle f, a - P \\mathbf{1}_k \\rangle + \\langle g, b - P^{\\top} \\mathbf{1}_m \\rangle .$",
+    "[s97 · §4 4. A detour through information geometry] Take $z = (i, j)$, let the sufficient statistic be the pair of indicator vectors of $i$ and of $j$, and use $K$ as the base measure; then the natural parameter is $(f, g) / \\varepsilon$, the expectation parameters are the two marginals of the plan, and $\\psi$ is the logarithm of the total mass of $\\operatorname{diag}(u) K \\operatorname{diag}(v)$.",
+    "[s38 · §2 2. Adding entropy] Setting its derivative in $P_{ij}$ to zero gives $\\varepsilon \\log P_{ij} = f_i + g_j - C_{ij}$.",
+    "[s41 · §2 2. Adding entropy] Define the Gibbs kernel $K = e^{-C / \\varepsilon}$, applied entrywise, so that $K_{ij} = e^{-\\lambda C_{ij}}$, and the scalings $u = e^{f / \\varepsilon}$ and $v = e^{g / \\varepsilon}$."
+   ],
+   "appears_with": [
+    "\\varepsilon",
+    "g",
+    "m",
+    "C",
+    "P",
+    "H"
+   ]
+  },
+  {
+   "key": "g",
+   "category": "identifier",
+   "occurrences": 9,
+   "variants": [
+    "g",
+    "g_{j}",
+    "g_{\\theta}"
+   ],
+   "sections": [
+    "§2 2. Adding entropy",
+    "§4 4. A detour through information geometry"
+   ],
+   "definitions": [
+    "[s82 · §4 4. A detour through information geometry · let-be] Here we let $g$ denote the Fisher metric on $\\mathcal{M}$, the Riemannian metric whose matrix in natural coordinates is the Hessian of the log-partition function:",
+    "[s84 · §4 4. A detour through information geometry · math=] Here we let $g$ denote the Fisher metric on $\\mathcal{M}$, the Riemannian metric whose matrix in natural coordinates is the Hessian of the log-partition function: $g_{\\theta}(\\xi, \\zeta) = \\xi^{\\top} \\nabla^{2} \\psi(\\theta) \\, \\zeta ,$",
+    "[s35 · §2 2. Adding entropy · math\\in] With dual potentials $f \\in \\mathbb{R}^m$ and $g \\in \\mathbb{R}^k$, the Lagrangian is"
+   ],
+   "contexts": [
+    "[s36 · §2 2. Adding entropy] With dual potentials $f \\in \\mathbb{R}^m$ and $g \\in \\mathbb{R}^k$, the Lagrangian is $\\mathcal{L}(P, f, g) = \\langle C, P \\rangle - \\varepsilon H(P) + \\langle f, a - P \\mathbf{1}_k \\rangle + \\langle g, b - P^{\\top} \\mathbf{1}_m \\rangle .$",
+    "[s91 · §4 4. A detour through information geometry] To second order, $D_{\\psi}$ is half the squared length measured by $g$.",
+    "[s38 · §2 2. Adding entropy] Setting its derivative in $P_{ij}$ to zero gives $\\varepsilon \\log P_{ij} = f_i + g_j - C_{ij}$.",
+    "[s97 · §4 4. A detour through information geometry] Take $z = (i, j)$, let the sufficient statistic be the pair of indicator vectors of $i$ and of $j$, and use $K$ as the base measure; then the natural parameter is $(f, g) / \\varepsilon$, the expectation parameters are the two marginals of the plan, and $\\psi$ is the logarithm of the total mass of $\\operatorname{diag}(u) K \\operatorname{diag}(v)$."
+   ],
+   "appears_with": [
+    "\\varepsilon",
+    "f",
+    "k",
+    "C",
+    "P",
+    "H"
+   ],
+   "flags": [
+    "used-before-defined"
+   ]
+  }
+ ],
+ "prompt_version": "1",
+ "hash": "1ff7fd7a4b01"
+}

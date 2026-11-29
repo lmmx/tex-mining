@@ -1,0 +1,126 @@
+{
+ "id": "E001",
+ "stage": 2,
+ "kind": "equations",
+ "isolated": false,
+ "section": 1,
+ "items": [
+  {
+   "span": "s1",
+   "tex": "\\mathcal{X} = \\{x_1, \\dots, x_m\\}",
+   "kind": "inline",
+   "section": "§1 1. Couplings and costs",
+   "symbols": [
+    "\\mathcal{X}",
+    "x",
+    "\\dots"
+   ],
+   "subexpressions": [
+    {
+     "id": "x1",
+     "kind": "set",
+     "tex": "\\{x_1, \\dots, x_m\\}"
+    }
+   ],
+   "context": "Let $\\mathcal{X} = \\{x_1, \\dots, x_m\\}$ and $\\mathcal{Y} = \\{y_1, \\dots, y_k\\}$ be finite sets of points, the sources and the targets. We write $\\mathcal{P}(\\mathcal{X})$ for the set of probability vectors on $\\mathcal{X}$, that is, the simplex of dimension $m - 1$."
+  },
+  {
+   "span": "s2",
+   "tex": "\\mathcal{Y} = \\{y_1, \\dots, y_k\\}",
+   "kind": "inline",
+   "section": "§1 1. Couplings and costs",
+   "symbols": [
+    "\\mathcal{Y}",
+    "y",
+    "\\dots"
+   ],
+   "subexpressions": [
+    {
+     "id": "x2",
+     "kind": "set",
+     "tex": "\\{y_1, \\dots, y_k\\}"
+    }
+   ],
+   "context": "Let $\\mathcal{X} = \\{x_1, \\dots, x_m\\}$ and $\\mathcal{Y} = \\{y_1, \\dots, y_k\\}$ be finite sets of points, the sources and the targets. We write $\\mathcal{P}(\\mathcal{X})$ for the set of probability vectors on $\\mathcal{X}$, that is, the simplex of dimension $m - 1$."
+  },
+  {
+   "span": "s6",
+   "tex": "\\mu \\in \\mathcal{P}(\\mathcal{X})",
+   "kind": "inline",
+   "section": "§1 1. Couplings and costs",
+   "symbols": [
+    "\\mu",
+    "\\mathcal{P}",
+    "\\mathcal{X}"
+   ],
+   "subexpressions": [
+    {
+     "id": "x4",
+     "kind": "apply",
+     "tex": "\\mathcal{P}(\\mathcal{X})"
+    }
+   ],
+   "context": "Fix two marginals $\\mu \\in \\mathcal{P}(\\mathcal{X})$ and $\\nu \\in \\mathcal{P}(\\mathcal{Y})$, and abbreviate their weights as $a_i = \\mu(x_i)$ and $b_j = \\nu(y_j)$. A ground cost $c : \\mathcal{X} \\times \\mathcal{Y} \\to [0, \\infty)$ prices moving one unit of mass from $x_i$ to $y_j$."
+  },
+  {
+   "span": "s7",
+   "tex": "\\nu \\in \\mathcal{P}(\\mathcal{Y})",
+   "kind": "inline",
+   "section": "§1 1. Couplings and costs",
+   "symbols": [
+    "\\nu",
+    "\\mathcal{P}",
+    "\\mathcal{Y}"
+   ],
+   "subexpressions": [
+    {
+     "id": "x5",
+     "kind": "apply",
+     "tex": "\\mathcal{P}(\\mathcal{Y})"
+    }
+   ],
+   "context": "Fix two marginals $\\mu \\in \\mathcal{P}(\\mathcal{X})$ and $\\nu \\in \\mathcal{P}(\\mathcal{Y})$, and abbreviate their weights as $a_i = \\mu(x_i)$ and $b_j = \\nu(y_j)$. A ground cost $c : \\mathcal{X} \\times \\mathcal{Y} \\to [0, \\infty)$ prices moving one unit of mass from $x_i$ to $y_j$."
+  },
+  {
+   "span": "s8",
+   "tex": "a_i = \\mu(x_i)",
+   "kind": "inline",
+   "section": "§1 1. Couplings and costs",
+   "symbols": [
+    "a",
+    "\\mu",
+    "x"
+   ],
+   "subexpressions": [
+    {
+     "id": "x6",
+     "kind": "apply",
+     "tex": "\\mu(x_i)"
+    }
+   ],
+   "context": "Fix two marginals $\\mu \\in \\mathcal{P}(\\mathcal{X})$ and $\\nu \\in \\mathcal{P}(\\mathcal{Y})$, and abbreviate their weights as $a_i = \\mu(x_i)$ and $b_j = \\nu(y_j)$. A ground cost $c : \\mathcal{X} \\times \\mathcal{Y} \\to [0, \\infty)$ prices moving one unit of mass from $x_i$ to $y_j$."
+  },
+  {
+   "span": "s9",
+   "tex": "b_j = \\nu(y_j)",
+   "kind": "inline",
+   "section": "§1 1. Couplings and costs",
+   "symbols": [
+    "b",
+    "\\nu",
+    "y"
+   ],
+   "subexpressions": [
+    {
+     "id": "x7",
+     "kind": "apply",
+     "tex": "\\nu(y_j)"
+    }
+   ],
+   "context": "Fix two marginals $\\mu \\in \\mathcal{P}(\\mathcal{X})$ and $\\nu \\in \\mathcal{P}(\\mathcal{Y})$, and abbreviate their weights as $a_i = \\mu(x_i)$ and $b_j = \\nu(y_j)$. A ground cost $c : \\mathcal{X} \\times \\mathcal{Y} \\to [0, \\infty)$ prices moving one unit of mass from $x_i$ to $y_j$."
+  }
+ ],
+ "depends_on": "stage 1 merged",
+ "prompt_version": "1",
+ "hash": "fb25981d320a"
+}

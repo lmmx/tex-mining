@@ -1,0 +1,75 @@
+{
+ "id": "E006",
+ "stage": 2,
+ "kind": "equations",
+ "isolated": false,
+ "section": 4,
+ "items": [
+  {
+   "span": "s93",
+   "tex": "z = (i, j)",
+   "kind": "inline",
+   "section": "§4 4. A detour through information geometry",
+   "symbols": [
+    "z",
+    "i",
+    "j"
+   ],
+   "subexpressions": [
+    {
+     "id": "x36",
+     "kind": "tuple",
+     "tex": "(i, j)"
+    }
+   ],
+   "context": "Take $z = (i, j)$, let the sufficient statistic be the pair of indicator vectors of $i$ and of $j$, and use $K$ as the base measure; then the natural parameter is $(f, g) / \\varepsilon$, the expectation parameters are the two marginals of the plan, and $\\psi$ is the logarithm of the total mass of $\\operatorname{diag}(u) K \\operatorname{diag}(v)$."
+  },
+  {
+   "span": "s97",
+   "tex": "(f, g) / \\varepsilon",
+   "kind": "inline",
+   "section": "§4 4. A detour through information geometry",
+   "symbols": [
+    "f",
+    "g",
+    "\\varepsilon"
+   ],
+   "subexpressions": [
+    {
+     "id": "x37",
+     "kind": "tuple",
+     "tex": "(f, g)"
+    }
+   ],
+   "context": "Take $z = (i, j)$, let the sufficient statistic be the pair of indicator vectors of $i$ and of $j$, and use $K$ as the base measure; then the natural parameter is $(f, g) / \\varepsilon$, the expectation parameters are the two marginals of the plan, and $\\psi$ is the logarithm of the total mass of $\\operatorname{diag}(u) K \\operatorname{diag}(v)$."
+  },
+  {
+   "span": "s99",
+   "tex": "\\operatorname{diag}(u) K \\operatorname{diag}(v)",
+   "kind": "inline",
+   "section": "§4 4. A detour through information geometry",
+   "symbols": [
+    "\\operatorname{diag}",
+    "u",
+    "K",
+    "v"
+   ],
+   "subexpressions": [
+    {
+     "id": "x38",
+     "kind": "apply",
+     "tex": "\\operatorname{diag}(u)"
+    },
+    {
+     "id": "x39",
+     "kind": "apply",
+     "tex": "\\operatorname{diag}(v)"
+    }
+   ],
+   "context": "Take $z = (i, j)$, let the sufficient statistic be the pair of indicator vectors of $i$ and of $j$, and use $K$ as the base measure; then the natural parameter is $(f, g) / \\varepsilon$, the expectation parameters are the two marginals of the plan, and $\\psi$ is the logarithm of the total mass of $\\operatorname{diag}(u) K \\operatorname{diag}(v)$."
+  }
+ ],
+ "depends_on": "stage 1 merged",
+ "prompt_version": "1",
+ "hash": "4d7b7ec0225b"
+}

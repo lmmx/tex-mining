@@ -1,0 +1,205 @@
+{
+ "id": "F015",
+ "stage": 1,
+ "kind": "families",
+ "isolated": false,
+ "section": 4,
+ "items": [
+  {
+   "key": "p",
+   "category": "identifier",
+   "occurrences": 5,
+   "variants": [
+    "p_{\\theta}",
+    "p_{\\theta'}"
+   ],
+   "sections": [
+    "§4 4. A detour through information geometry"
+   ],
+   "definitions": [
+    "[s67 · §4 4. A detour through information geometry · math=] Let $p_{\\theta}(z) = \\exp\\bigl( \\langle \\theta, T(z) \\rangle - \\psi(\\theta) \\bigr)$ for outcomes $z$, where $T$ is the sufficient statistic, $\\theta \\in \\Theta$ is the natural parameter, and $\\psi$ is the log-partition function."
+   ],
+   "contexts": [
+    "[s72 · §4 4. A detour through information geometry] The family $\\mathcal{M} = \\{ p_{\\theta} : \\theta \\in \\Theta \\}$ is a statistical manifold.",
+    "[s76 · §4 4. A detour through information geometry] For the other, we write $\\eta$ for the expectation parameters, $\\eta = \\nabla \\psi(\\theta) = \\mathbb{E}_{p_{\\theta}}[T]$.",
+    "[s89 · §4 4. A detour through information geometry] and for an exponential family it equals a Kullback–Leibler divergence with the arguments swapped: $D_{\\psi}(\\theta', \\theta) = \\mathrm{KL}(p_{\\theta} \\,\\|\\, p_{\\theta'})$."
+   ],
+   "appears_with": [
+    "\\theta",
+    "\\psi",
+    "T",
+    "z",
+    "\\Theta",
+    "\\mathcal{M}"
+   ]
+  },
+  {
+   "key": "\\theta",
+   "category": "identifier",
+   "occurrences": 23,
+   "variants": [
+    "\\theta",
+    "\\theta'"
+   ],
+   "sections": [
+    "§4 4. A detour through information geometry"
+   ],
+   "definitions": [
+    "[s70 · §4 4. A detour through information geometry · math\\in] Let $p_{\\theta}(z) = \\exp\\bigl( \\langle \\theta, T(z) \\rangle - \\psi(\\theta) \\bigr)$ for outcomes $z$, where $T$ is the sufficient statistic, $\\theta \\in \\Theta$ is the natural parameter, and $\\psi$ is the log-partition function.",
+    "[s74 · §4 4. A detour through information geometry · appositive-before] The natural parameters $\\theta$ are one."
+   ],
+   "contexts": [
+    "[s72 · §4 4. A detour through information geometry] The family $\\mathcal{M} = \\{ p_{\\theta} : \\theta \\in \\Theta \\}$ is a statistical manifold.",
+    "[s76 · §4 4. A detour through information geometry] For the other, we write $\\eta$ for the expectation parameters, $\\eta = \\nabla \\psi(\\theta) = \\mathbb{E}_{p_{\\theta}}[T]$.",
+    "[s77 · §4 4. A detour through information geometry] The map $\\theta \\mapsto \\eta$ is a bijection because $\\psi$ is strictly convex, and its inverse is $\\nabla \\psi^{*}$, where $\\psi^{*}$ is the convex conjugate of $\\psi$.",
+    "[s84 · §4 4. A detour through information geometry] Here we let $g$ denote the Fisher metric on $\\mathcal{M}$, the Riemannian metric whose matrix in natural coordinates is the Hessian of the log-partition function: $g_{\\theta}(\\xi, \\zeta) = \\xi^{\\top} \\nabla^{2} \\psi(\\theta) \\, \\zeta ,$"
+   ],
+   "appears_with": [
+    "\\psi",
+    "p",
+    "T",
+    "\\Theta",
+    "\\eta",
+    "D"
+   ]
+  },
+  {
+   "key": "\\psi",
+   "category": "identifier",
+   "occurrences": 16,
+   "variants": [
+    "\\psi",
+    "\\psi^{*}"
+   ],
+   "sections": [
+    "§4 4. A detour through information geometry"
+   ],
+   "definitions": [
+    "[s80 · §4 4. A detour through information geometry · where-is] The map $\\theta \\mapsto \\eta$ is a bijection because $\\psi$ is strictly convex, and its inverse is $\\nabla \\psi^{*}$, where $\\psi^{*}$ is the convex conjugate of $\\psi$.",
+    "[s71 · §4 4. A detour through information geometry · x-is-the] Let $p_{\\theta}(z) = \\exp\\bigl( \\langle \\theta, T(z) \\rangle - \\psi(\\theta) \\bigr)$ for outcomes $z$, where $T$ is the sufficient statistic, $\\theta \\in \\Theta$ is the natural parameter, and $\\psi$ is the log-partition function.",
+    "[s98 · §4 4. A detour through information geometry · x-is-the] Take $z = (i, j)$, let the sufficient statistic be the pair of indicator vectors of $i$ and of $j$, and use $K$ as the base measure; then the natural parameter is $(f, g) / \\varepsilon$, the expectation parameters are the two marginals of the plan, and $\\psi$ is the logarithm of the total mass of $\\operatorname{diag}(u) K \\operatorname{diag}(v)$."
+   ],
+   "contexts": [
+    "[s76 · §4 4. A detour through information geometry] For the other, we write $\\eta$ for the expectation parameters, $\\eta = \\nabla \\psi(\\theta) = \\mathbb{E}_{p_{\\theta}}[T]$.",
+    "[s84 · §4 4. A detour through information geometry] Here we let $g$ denote the Fisher metric on $\\mathcal{M}$, the Riemannian metric whose matrix in natural coordinates is the Hessian of the log-partition function: $g_{\\theta}(\\xi, \\zeta) = \\xi^{\\top} \\nabla^{2} \\psi(\\theta) \\, \\zeta ,$",
+    "[s87 · §4 4. A detour through information geometry] The divergence that matches this geometry is the Bregman divergence of $\\psi$,",
+    "[s88 · §4 4. A detour through information geometry] The divergence that matches this geometry is the Bregman divergence of $\\psi$, $D_{\\psi}(\\theta', \\theta) = \\psi(\\theta') - \\psi(\\theta) - \\langle \\nabla \\psi(\\theta), \\theta' - \\theta \\rangle ,$"
+   ],
+   "appears_with": [
+    "\\theta",
+    "p",
+    "D",
+    "T",
+    "z",
+    "\\eta"
+   ],
+   "superscript_roles": {
+    "marker": 2
+   }
+  },
+  {
+   "key": "T",
+   "category": "identifier",
+   "occurrences": 3,
+   "variants": [
+    "T"
+   ],
+   "sections": [
+    "§4 4. A detour through information geometry"
+   ],
+   "definitions": [
+    "[s69 · §4 4. A detour through information geometry · where-is] Let $p_{\\theta}(z) = \\exp\\bigl( \\langle \\theta, T(z) \\rangle - \\psi(\\theta) \\bigr)$ for outcomes $z$, where $T$ is the sufficient statistic, $\\theta \\in \\Theta$ is the natural parameter, and $\\psi$ is the log-partition function."
+   ],
+   "contexts": [
+    "[s76 · §4 4. A detour through information geometry] For the other, we write $\\eta$ for the expectation parameters, $\\eta = \\nabla \\psi(\\theta) = \\mathbb{E}_{p_{\\theta}}[T]$."
+   ],
+   "appears_with": [
+    "p",
+    "\\psi",
+    "\\theta",
+    "z",
+    "\\eta"
+   ]
+  },
+  {
+   "key": "z",
+   "category": "identifier",
+   "occurrences": 4,
+   "variants": [
+    "z"
+   ],
+   "sections": [
+    "§4 4. A detour through information geometry"
+   ],
+   "definitions": [
+    "[s93 · §4 4. A detour through information geometry · math=] Take $z = (i, j)$, let the sufficient statistic be the pair of indicator vectors of $i$ and of $j$, and use $K$ as the base measure; then the natural parameter is $(f, g) / \\varepsilon$, the expectation parameters are the two marginals of the plan, and $\\psi$ is the logarithm of the total mass of $\\operatorname{diag}(u) K \\operatorname{diag}(v)$."
+   ],
+   "contexts": [
+    "[s67 · §4 4. A detour through information geometry] Let $p_{\\theta}(z) = \\exp\\bigl( \\langle \\theta, T(z) \\rangle - \\psi(\\theta) \\bigr)$ for outcomes $z$, where $T$ is the sufficient statistic, $\\theta \\in \\Theta$ is the natural parameter, and $\\psi$ is the log-partition function."
+   ],
+   "appears_with": [
+    "p",
+    "T",
+    "\\psi",
+    "\\theta",
+    "i",
+    "j"
+   ]
+  },
+  {
+   "key": "\\Theta",
+   "category": "identifier",
+   "occurrences": 2,
+   "variants": [
+    "\\Theta"
+   ],
+   "sections": [
+    "§4 4. A detour through information geometry"
+   ],
+   "definitions": [],
+   "contexts": [
+    "[s70 · §4 4. A detour through information geometry] Let $p_{\\theta}(z) = \\exp\\bigl( \\langle \\theta, T(z) \\rangle - \\psi(\\theta) \\bigr)$ for outcomes $z$, where $T$ is the sufficient statistic, $\\theta \\in \\Theta$ is the natural parameter, and $\\psi$ is the log-partition function.",
+    "[s72 · §4 4. A detour through information geometry] The family $\\mathcal{M} = \\{ p_{\\theta} : \\theta \\in \\Theta \\}$ is a statistical manifold."
+   ],
+   "appears_with": [
+    "\\theta",
+    "p",
+    "\\mathcal{M}"
+   ],
+   "flags": [
+    "no-definition-found"
+   ]
+  },
+  {
+   "key": "\\mathcal{M}",
+   "category": "identifier",
+   "occurrences": 3,
+   "variants": [
+    "\\mathcal{M}"
+   ],
+   "sections": [
+    "§4 4. A detour through information geometry"
+   ],
+   "definitions": [
+    "[s72 · §4 4. A detour through information geometry · math=] The family $\\mathcal{M} = \\{ p_{\\theta} : \\theta \\in \\Theta \\}$ is a statistical manifold.",
+    "[s83 · §4 4. A detour through information geometry · appositive-before] Here we let $g$ denote the Fisher metric on $\\mathcal{M}$, the Riemannian metric whose matrix in natural coordinates is the Hessian of the log-partition function:"
+   ],
+   "contexts": [
+    "[s73 · §4 4. A detour through information geometry] Two coordinate systems live on $\\mathcal{M}$."
+   ],
+   "appears_with": [
+    "p",
+    "\\Theta",
+    "\\theta"
+   ],
+   "same_letter_other_fonts": [
+    "M"
+   ],
+   "flags": [
+    "font-collision"
+   ]
+  }
+ ],
+ "prompt_version": "1",
+ "hash": "15f2cac0d928"
+}

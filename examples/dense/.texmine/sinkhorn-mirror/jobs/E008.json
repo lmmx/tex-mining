@@ -1,0 +1,57 @@
+{
+ "id": "E008",
+ "stage": 2,
+ "kind": "equations",
+ "isolated": false,
+ "section": 5,
+ "items": [
+  {
+   "span": "s116",
+   "tex": "d_H(x, x') = \\log \\max_i (x_i / x'_i) - \\log \\min_i (x_i / x'_i)",
+   "kind": "inline",
+   "section": "§5 5. Sinkhorn as mirror descent",
+   "symbols": [
+    "d",
+    "x"
+   ],
+   "subexpressions": [
+    {
+     "id": "x45",
+     "kind": "apply",
+     "tex": "d_H(x, x')"
+    }
+   ],
+   "context": "Let $d_H$ be the Hilbert projective metric on positive vectors, $d_H(x, x') = \\log \\max_i (x_i / x'_i) - \\log \\min_i (x_i / x'_i)$, here applied to vectors $x$ and $x'$ rather than to points of $\\mathcal{X}$. Multiplication by $K$ contracts it: with $\\Delta = \\max_{i, i', j, j'} \\log \\bigl( K_{ij} K_{i'j'} / (K_{ij'} K_{i'j}) \\bigr)$ the projective diameter of $K$, Birkhoff's theorem gives the factor $\\kappa = \\tanh(\\Delta / 4) < 1$."
+  },
+  {
+   "span": "s124",
+   "tex": "\\Delta \\le 2 \\lambda M",
+   "kind": "inline",
+   "section": "§5 5. Sinkhorn as mirror descent",
+   "symbols": [
+    "\\Delta",
+    "\\lambda",
+    "M"
+   ],
+   "subexpressions": [],
+   "context": "Since $\\Delta \\le 2 \\lambda M$, the iteration converges linearly at rate $\\kappa^2$ per sweep. A sharper, spectral view: let $\\lambda$ denote the second-largest singular value of the normalised kernel $\\operatorname{diag}(a)^{-1/2} P^{\\star} \\operatorname{diag}(b)^{-1/2}$."
+  },
+  {
+   "span": "s127",
+   "tex": "\\operatorname{diag}(a)^{-1/2} P^{\\star} \\operatorname{diag}(b)^{-1/2}",
+   "kind": "inline",
+   "section": "§5 5. Sinkhorn as mirror descent",
+   "symbols": [
+    "\\operatorname{diag}",
+    "a",
+    "P",
+    "b"
+   ],
+   "subexpressions": [],
+   "context": "A sharper, spectral view: let $\\lambda$ denote the second-largest singular value of the normalised kernel $\\operatorname{diag}(a)^{-1/2} P^{\\star} \\operatorname{diag}(b)^{-1/2}$. Near the fixed point, $d_H$ shrinks by roughly $\\lambda^2$ per sweep, so the gap $1 - \\lambda^2$ plays the role that the spectral gap plays for a Markov chain."
+  }
+ ],
+ "depends_on": "stage 1 merged",
+ "prompt_version": "1",
+ "hash": "0053b679ccb1"
+}

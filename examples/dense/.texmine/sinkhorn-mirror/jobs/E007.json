@@ -1,0 +1,117 @@
+{
+ "id": "E007",
+ "stage": 2,
+ "kind": "equations",
+ "isolated": false,
+ "section": 5,
+ "items": [
+  {
+   "span": "s102",
+   "tex": "\\phi(P) = \\sum_{i,j} P_{ij} \\log P_{ij}",
+   "kind": "inline",
+   "section": "§5 5. Sinkhorn as mirror descent",
+   "symbols": [
+    "\\phi",
+    "P"
+   ],
+   "subexpressions": [
+    {
+     "id": "x40",
+     "kind": "apply",
+     "tex": "\\phi(P)"
+    }
+   ],
+   "context": "Given a mirror map $\\phi$, which here is the negative entropy $\\phi(P) = \\sum_{i,j} P_{ij} \\log P_{ij}$, and a step size, one step reads $\\nabla \\phi \\bigl( P^{(\\ell + 1)} \\bigr) = \\nabla \\phi \\bigl( P^{(\\ell)} \\bigr) - \\eta \\, \\nabla F \\bigl( P^{(\\ell)} \\bigr),$"
+  },
+  {
+   "span": "s103",
+   "tex": "\\nabla \\phi \\bigl( P^{(\\ell + 1)} \\bigr) = \\nabla \\phi \\bigl( P^{(\\ell)} \\bigr) - \\eta \\, \\nabla F \\bigl( P^{(\\ell)} \\bigr),",
+   "kind": "display",
+   "section": "§5 5. Sinkhorn as mirror descent",
+   "symbols": [
+    "\\phi",
+    "P",
+    "\\eta",
+    "F"
+   ],
+   "subexpressions": [],
+   "context": "Given a mirror map $\\phi$, which here is the negative entropy $\\phi(P) = \\sum_{i,j} P_{ij} \\log P_{ij}$, and a step size, one step reads $\\nabla \\phi \\bigl( P^{(\\ell + 1)} \\bigr) = \\nabla \\phi \\bigl( P^{(\\ell)} \\bigr) - \\eta \\, \\nabla F \\bigl( P^{(\\ell)} \\bigr),$ where now we let $\\eta$ denote the step size, not the expectation parameters of §4."
+  },
+  {
+   "span": "s107",
+   "tex": "\\mathcal{C}_1 = \\{ P : P \\mathbf{1}_k = a \\}",
+   "kind": "inline",
+   "section": "§5 5. Sinkhorn as mirror descent",
+   "symbols": [
+    "\\mathcal{C}",
+    "P",
+    "\\mathbf{1}",
+    "a"
+   ],
+   "subexpressions": [
+    {
+     "id": "x41",
+     "kind": "set",
+     "tex": "\\{ P : P \\mathbf{1}_k = a \\}"
+    }
+   ],
+   "context": "Let $\\mathcal{C}_1 = \\{ P : P \\mathbf{1}_k = a \\}$ and $\\mathcal{C}_2 = \\{ P : P^{\\top} \\mathbf{1}_m = b \\}$ be the two affine constraint sets. The $u$-update of §3 is exactly the KL projection"
+  },
+  {
+   "span": "s108",
+   "tex": "\\mathcal{C}_2 = \\{ P : P^{\\top} \\mathbf{1}_m = b \\}",
+   "kind": "inline",
+   "section": "§5 5. Sinkhorn as mirror descent",
+   "symbols": [
+    "\\mathcal{C}",
+    "P",
+    "\\mathbf{1}",
+    "b"
+   ],
+   "subexpressions": [
+    {
+     "id": "x42",
+     "kind": "set",
+     "tex": "\\{ P : P^{\\top} \\mathbf{1}_m = b \\}"
+    }
+   ],
+   "context": "Let $\\mathcal{C}_1 = \\{ P : P \\mathbf{1}_k = a \\}$ and $\\mathcal{C}_2 = \\{ P : P^{\\top} \\mathbf{1}_m = b \\}$ be the two affine constraint sets. The $u$-update of §3 is exactly the KL projection"
+  },
+  {
+   "span": "s110",
+   "tex": "P^{(\\ell + 1)} = \\operatorname*{arg\\,min}_{P \\in \\mathcal{C}_1} \\mathrm{KL}\\bigl( P \\,\\|\\, P^{(\\ell)} \\bigr),",
+   "kind": "display",
+   "section": "§5 5. Sinkhorn as mirror descent",
+   "symbols": [
+    "P",
+    "\\operatorname*{argmin}",
+    "\\mathrm{KL}"
+   ],
+   "subexpressions": [],
+   "context": "The $u$-update of §3 is exactly the KL projection $P^{(\\ell + 1)} = \\operatorname*{arg\\,min}_{P \\in \\mathcal{C}_1} \\mathrm{KL}\\bigl( P \\,\\|\\, P^{(\\ell)} \\bigr),$ and the $v$-update is the same projection onto $\\mathcal{C}_2$."
+  },
+  {
+   "span": "s113",
+   "tex": "F(P) = \\mathrm{KL}(P \\,\\|\\, K)",
+   "kind": "inline",
+   "section": "§5 5. Sinkhorn as mirror descent",
+   "symbols": [
+    "F",
+    "P",
+    "\\mathrm{KL}",
+    "K"
+   ],
+   "subexpressions": [
+    {
+     "id": "x44",
+     "kind": "apply",
+     "tex": "\\mathrm{KL}(P \\,\\|\\, K)"
+    }
+   ],
+   "context": "Alternating Bregman projections onto two sets is mirror descent on $F(P) = \\mathrm{KL}(P \\,\\|\\, K)$ restricted to their intersection, with step size $\\eta = 1$. In the coordinates of §4, each projection fixes one block of expectation parameters and moves the natural parameters along a straight line: Sinkhorn walks along geodesics of the dual flat connection."
+  }
+ ],
+ "depends_on": "stage 1 merged",
+ "prompt_version": "1",
+ "hash": "9505a96010e5"
+}

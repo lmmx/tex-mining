@@ -1,0 +1,88 @@
+{
+ "id": "F017",
+ "stage": 1,
+ "kind": "families",
+ "isolated": false,
+ "section": 4,
+ "items": [
+  {
+   "key": "\\xi",
+   "category": "identifier",
+   "occurrences": 3,
+   "variants": [
+    "\\xi"
+   ],
+   "sections": [
+    "§4 4. A detour through information geometry"
+   ],
+   "definitions": [],
+   "contexts": [
+    "[s84 · §4 4. A detour through information geometry] Here we let $g$ denote the Fisher metric on $\\mathcal{M}$, the Riemannian metric whose matrix in natural coordinates is the Hessian of the log-partition function: $g_{\\theta}(\\xi, \\zeta) = \\xi^{\\top} \\nabla^{2} \\psi(\\theta) \\, \\zeta ,$",
+    "[s85 · §4 4. A detour through information geometry] for tangent vectors $\\xi$ and $\\zeta$."
+   ],
+   "appears_with": [
+    "\\psi",
+    "\\theta",
+    "g",
+    "\\zeta"
+   ],
+   "superscript_roles": {
+    "transpose": 1
+   },
+   "flags": [
+    "no-definition-found"
+   ]
+  },
+  {
+   "key": "\\zeta",
+   "category": "identifier",
+   "occurrences": 3,
+   "variants": [
+    "\\zeta"
+   ],
+   "sections": [
+    "§4 4. A detour through information geometry"
+   ],
+   "definitions": [],
+   "contexts": [
+    "[s84 · §4 4. A detour through information geometry] Here we let $g$ denote the Fisher metric on $\\mathcal{M}$, the Riemannian metric whose matrix in natural coordinates is the Hessian of the log-partition function: $g_{\\theta}(\\xi, \\zeta) = \\xi^{\\top} \\nabla^{2} \\psi(\\theta) \\, \\zeta ,$",
+    "[s86 · §4 4. A detour through information geometry] for tangent vectors $\\xi$ and $\\zeta$."
+   ],
+   "appears_with": [
+    "\\psi",
+    "\\theta",
+    "g",
+    "\\xi"
+   ],
+   "flags": [
+    "no-definition-found"
+   ]
+  },
+  {
+   "key": "D",
+   "category": "identifier",
+   "occurrences": 3,
+   "variants": [
+    "D_{\\psi}"
+   ],
+   "sections": [
+    "§4 4. A detour through information geometry"
+   ],
+   "definitions": [
+    "[s88 · §4 4. A detour through information geometry · math=] The divergence that matches this geometry is the Bregman divergence of $\\psi$, $D_{\\psi}(\\theta', \\theta) = \\psi(\\theta') - \\psi(\\theta) - \\langle \\nabla \\psi(\\theta), \\theta' - \\theta \\rangle ,$",
+    "[s89 · §4 4. A detour through information geometry · math=] and for an exponential family it equals a Kullback–Leibler divergence with the arguments swapped: $D_{\\psi}(\\theta', \\theta) = \\mathrm{KL}(p_{\\theta} \\,\\|\\, p_{\\theta'})$."
+   ],
+   "contexts": [
+    "[s90 · §4 4. A detour through information geometry] To second order, $D_{\\psi}$ is half the squared length measured by $g$."
+   ],
+   "appears_with": [
+    "\\psi",
+    "\\theta",
+    "p",
+    "\\mathrm{KL}"
+   ]
+  }
+ ],
+ "prompt_version": "1",
+ "hash": "e0ad39a984e8"
+}

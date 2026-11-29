@@ -1,0 +1,43 @@
+{
+ "id": "F008",
+ "stage": 1,
+ "kind": "families",
+ "isolated": false,
+ "section": 1,
+ "items": [
+  {
+   "key": "a",
+   "category": "identifier",
+   "occurrences": 10,
+   "variants": [
+    "a",
+    "a_{i}"
+   ],
+   "sections": [
+    "§1 1. Couplings and costs",
+    "§2 2. Adding entropy",
+    "§3 3. Sinkhorn's iteration",
+    "§5 5. Sinkhorn as mirror descent"
+   ],
+   "definitions": [
+    "[s8 · §1 1. Couplings and costs · math=] Fix two marginals $\\mu \\in \\mathcal{P}(\\mathcal{X})$ and $\\nu \\in \\mathcal{P}(\\mathcal{Y})$, and abbreviate their weights as $a_i = \\mu(x_i)$ and $b_j = \\nu(y_j)$."
+   ],
+   "contexts": [
+    "[s16 · §1 1. Couplings and costs] A transport plan is a nonnegative matrix whose rows sum to $a$ and whose columns sum to $b$.",
+    "[s36 · §2 2. Adding entropy] With dual potentials $f \\in \\mathbb{R}^m$ and $g \\in \\mathbb{R}^k$, the Lagrangian is $\\mathcal{L}(P, f, g) = \\langle C, P \\rangle - \\varepsilon H(P) + \\langle f, a - P \\mathbf{1}_k \\rangle + \\langle g, b - P^{\\top} \\mathbf{1}_m \\rangle .$",
+    "[s46 · §3 3. Sinkhorn's iteration] The marginal constraints say $u \\odot (K v) = a$ and $v \\odot (K^{\\top} u) = b$, where $\\odot$ is the entrywise product.",
+    "[s107 · §5 5. Sinkhorn as mirror descent] Let $\\mathcal{C}_1 = \\{ P : P \\mathbf{1}_k = a \\}$ and $\\mathcal{C}_2 = \\{ P : P^{\\top} \\mathbf{1}_m = b \\}$ be the two affine constraint sets."
+   ],
+   "appears_with": [
+    "b",
+    "P",
+    "\\mathbf{1}",
+    "k",
+    "\\mu",
+    "i"
+   ]
+  }
+ ],
+ "prompt_version": "1",
+ "hash": "dccbb9e95194"
+}

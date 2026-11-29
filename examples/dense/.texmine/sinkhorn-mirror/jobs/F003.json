@@ -1,0 +1,59 @@
+{
+ "id": "F003",
+ "stage": 1,
+ "kind": "families",
+ "isolated": true,
+ "section": 2,
+ "items": [
+  {
+   "key": "K",
+   "category": "identifier",
+   "occurrences": 20,
+   "variants": [
+    "K",
+    "K_{ij}",
+    "K_{i'j'}",
+    "K_{ij'}",
+    "K_{i'j}"
+   ],
+   "sections": [
+    "§2 2. Adding entropy",
+    "§3 3. Sinkhorn's iteration",
+    "§4 4. A detour through information geometry",
+    "§5 5. Sinkhorn as mirror descent",
+    "§6 6. Two geometries on the same simplex",
+    "§7 7. What to take away"
+   ],
+   "definitions": [
+    "[s39 · §2 2. Adding entropy · math=] Define the Gibbs kernel $K = e^{-C / \\varepsilon}$, applied entrywise, so that $K_{ij} = e^{-\\lambda C_{ij}}$, and the scalings $u = e^{f / \\varepsilon}$ and $v = e^{g / \\varepsilon}$.",
+    "[s122 · §5 5. Sinkhorn as mirror descent · appositive-before] Multiplication by $K$ contracts it: with $\\Delta = \\max_{i, i', j, j'} \\log \\bigl( K_{ij} K_{i'j'} / (K_{ij'} K_{i'j}) \\bigr)$ the projective diameter of $K$, Birkhoff's theorem gives the factor $\\kappa = \\tanh(\\Delta / 4) < 1$."
+   ],
+   "contexts": [
+    "[s43 · §2 2. Adding entropy] Then the optimal plan factors as $P^{\\star} = \\operatorname{diag}(u) \\, K \\, \\operatorname{diag}(v), \\qquad P^{\\star}_{ij} = u_i K_{ij} v_j .$",
+    "[s46 · §3 3. Sinkhorn's iteration] The marginal constraints say $u \\odot (K v) = a$ and $v \\odot (K^{\\top} u) = b$, where $\\odot$ is the entrywise product.",
+    "[s96 · §4 4. A detour through information geometry] Take $z = (i, j)$, let the sufficient statistic be the pair of indicator vectors of $i$ and of $j$, and use $K$ as the base measure; then the natural parameter is $(f, g) / \\varepsilon$, the expectation parameters are the two marginals of the plan, and $\\psi$ is the logarithm of the total mass of $\\operatorname{diag}(u) K \\operatorname{diag}(v)$.",
+    "[s113 · §5 5. Sinkhorn as mirror descent] Alternating Bregman projections onto two sets is mirror descent on $F(P) = \\mathrm{KL}(P \\,\\|\\, K)$ restricted to their intersection, with step size $\\eta = 1$.",
+    "[s141 · §6 6. Two geometries on the same simplex] Let $\\tau$ denote the time step of a discretisation of either flow; one implicit step of size $\\tau$ of the Fisher–Rao flow for $F = \\mathrm{KL}(\\cdot \\,\\|\\, K)$ is a Sinkhorn half-sweep, while one step of the Wasserstein flow is itself an entropic transport problem with $\\varepsilon$ proportional to $\\tau$.",
+    "[s146 · §7 7. What to take away] Sinkhorn needs only $u$, $v$ and $K$; the plan $P^{(\\ell)}$ is never stored.",
+    "[s52 · §3 3. Sinkhorn's iteration] Starting from $v^{(0)} = \\mathbf{1}_k$, the iterates $u^{(\\ell)}$ and $v^{(\\ell)}$ are $u^{(\\ell + 1)} = a \\oslash \\bigl( K v^{(\\ell)} \\bigr), \\qquad v^{(\\ell + 1)} = b \\oslash \\bigl( K^{\\top} u^{(\\ell + 1)} \\bigr),$",
+    "[s55 · §3 3. Sinkhorn's iteration] Write $P^{(\\ell)} = \\operatorname{diag}(u^{(\\ell)}) K \\operatorname{diag}(v^{(\\ell)})$ for the current plan; after a $v$-update its columns are exact and only the rows are off."
+   ],
+   "appears_with": [
+    "u",
+    "v",
+    "i",
+    "j",
+    "\\operatorname{diag}",
+    "P"
+   ],
+   "superscript_roles": {
+    "transpose": 2
+   },
+   "flags": [
+    "many-variants"
+   ]
+  }
+ ],
+ "prompt_version": "1",
+ "hash": "3e92afc3dea7"
+}

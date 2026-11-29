@@ -1,6 +1,6 @@
 {
  "line": "katex-verify",
- "state": "held",
+ "state": "released",
  "by": "claude-code",
  "instance": "c1ecc136",
  "session": "5e20c5",
@@ -12,5 +12,6 @@
   "src/texmine/verify.py",
   "tests/test_katex_parity.py",
   ".github/workflows/"
- ]
+ ],
+ "released": "2026-11-29T14:56Z"
 }

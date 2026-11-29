@@ -1,6 +1,6 @@
 {
  "line": "swarm-machinery",
- "state": "held",
+ "state": "released",
  "by": "claude-code",
  "instance": "72049b9d",
  "session": "39f5ab",
@@ -19,5 +19,6 @@
   "journal/README.md",
   "incidents/README.md",
   "flags/README.md"
- ]
+ ],
+ "released": "2026-11-29T14:50Z"
 }

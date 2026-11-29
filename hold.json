@@ -1,0 +1,13 @@
+{
+ "line": "incident--2026-11-29T224158Z-b6dda2.md",
+ "state": "held",
+ "by": "claude-code",
+ "instance": "c00aa83d",
+ "session": "c89bb5",
+ "since": "2026-11-29T23:00Z",
+ "until": "2026-11-30T00:00Z",
+ "branch": "work/incident--2026-11-29T224158Z-b6dda2.md",
+ "paths": [
+  "incidents/review-2026-11-29T224158Z-b6dda2.md"
+ ]
+}

@@ -29,6 +29,7 @@ set is a regression test on *meaning*, not just on parsing.
 
 from __future__ import annotations
 
+import functools
 import json
 import re
 
@@ -106,6 +107,12 @@ def evaluate(source: str, cat: dict, gl: dict, gold: dict | None = None) -> dict
     return report
 
 
+def _scope(sc, occurs: set) -> list:
+    if not isinstance(sc, list):
+        return ["all"]
+    return sorted(x for x in sc if x in occurs) if occurs else sorted(sc)
+
+
 def _gold(cat: dict, gl: dict, gold: dict) -> dict:
     fails, passes = [], 0
     fams = gl.get("families", {})
@@ -126,11 +133,7 @@ def _gold(cat: dict, gl: dict, gold: dict) -> dict:
         # a scope is compared only over the sections where the symbol occurs: claiming a section
         # it never appears in changes no reading, so it is not a disagreement about meaning
         occurs = set((cat.get("families", {}).get(key) or {}).get("sections") or [])
-
-        def norm(sc):
-            if not isinstance(sc, list):
-                return ["all"]
-            return sorted(x for x in sc if x in occurs) if occurs else sorted(sc)
+        norm = functools.partial(_scope, occurs=occurs)
 
         if "senses" in g:
             check(len(senses) == g["senses"], f"{key}: {len(senses)} senses, gold says {g['senses']}")

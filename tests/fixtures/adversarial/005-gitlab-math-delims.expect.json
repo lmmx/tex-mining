@@ -1,9 +1,0 @@
-{
-  "description": "GitLab Flavored Markdown inline $`...`$ and fenced ```math blocks.",
-  "spans": [
-    "x_i + y_j",
-    "z = \\alpha + \\beta"
-  ],
-  "display_count": 1,
-  "parse_errors": 0
-}

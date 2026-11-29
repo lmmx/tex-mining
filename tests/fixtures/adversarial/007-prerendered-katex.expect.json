@@ -1,9 +1,0 @@
-{
-  "description": "Pre-rendered KaTeX HTML <annotation encoding='application/x-tex'> extraction (inline and display).",
-  "spans": [
-    "\\alpha + \\beta",
-    "E = mc^2"
-  ],
-  "display_count": 1,
-  "parse_errors": 0
-}

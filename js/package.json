@@ -1,9 +1,0 @@
-{
-  "name": "texmine-js-helpers",
-  "private": true,
-  "type": "module",
-  "description": "Optional Node helpers for texmine verify / postrender (KaTeX rendering, pixel parity)",
-  "dependencies": {
-    "katex": "0.16.22"
-  }
-}

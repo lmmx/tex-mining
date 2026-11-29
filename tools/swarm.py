@@ -796,12 +796,14 @@ def check_all(base: str | None = None, rev: str = "HEAD") -> list[str]:
                     problems.append(f"{p}: name must be YYYY-MM-DDTHHMMZ-<line>.md (use `swarm.py journal <line>`)")
                 continue
             named = dt.datetime.strptime(m.group(1), "%Y-%m-%dT%H%MZ").replace(tzinfo=dt.timezone.utc)
-            added = git("log", "--diff-filter=A", "--format=%cI", "-1", f"{base}..{rev}", "--", p, check=False).stdout.strip()
+            # author date: a rebase (integrate's, whenever master has moved) re-dates the committer, never the author
+            added = git("log", "--diff-filter=A", "--format=%aI", "-1", f"{base}..{rev}", "--", p, check=False).stdout.strip()
             if added:
                 at = dt.datetime.fromisoformat(added.replace("Z", "+00:00")).astimezone(dt.timezone.utc)
                 if named > at + dt.timedelta(minutes=10):
                     problems.append(f"{p}: named {int((named - at).total_seconds() // 60)} min after the commit that adds it "
-                                    "(use `swarm.py journal <line>`, which names it from the clock)")
+                                    "(use `swarm.py journal <line>`, which names it from the clock; "
+                                    "if you amended it into an older commit, `git commit --amend --reset-author`)")
         for p in ls(base, "lines/"):
             new = show(rev, p)
             if new is None:
@@ -974,13 +976,14 @@ by: {by}@{inst}
 def cmd_journal(a) -> int:
     """Create the entry named from the clock (incident 2026-11-29T150326Z-a938fa: guessed names ran ahead)."""
     os.makedirs(os.path.join(ROOT, "journal"), exist_ok=True)
-    name = f"{dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H%MZ')}-{a.line}.md"
+    line = a.line[:-3] if a.line.endswith(".md") else a.line  # incident holds carry the report's .md (incident b6dda2)
+    name = f"{dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H%MZ')}-{line}.md"
     p = os.path.join(ROOT, "journal", name)
     if os.path.exists(p):
         print(f"journal/{name} exists; write into it or wait a minute")
         return 1
     with open(p, "w") as fh:
-        fh.write(JOURNAL_TEMPLATE.format(line=a.line, by=a.by, inst=instance()))
+        fh.write(JOURNAL_TEMPLATE.format(line=line, by=a.by, inst=instance()))
     print(f"journal/{name}")
     return 0
 

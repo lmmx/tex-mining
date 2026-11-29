@@ -24,7 +24,11 @@ more detailed launch prompts.
 Rebuilt on 2026-11-29 from mibz2 and asoc-autom: ref-based CAS holds with an atomic admission epoch
 (this harness forbids ref deletion, so holds are forward-only chains), instance-bound
 verify/review, fail-closed limits, integrate gates, check --base in CI, incidents with independent
-receipts, flags, depart. 12 tests in tools/test_swarm.py.
+receipts, flags, depart. First swarm (6 siblings) ran clean; a second (run 3388a7) is running.
+21 tests in tools/test_swarm.py. Refusal paths still without a test: claim/brief when the medium
+can't be fetched; renew/release "the hold moved under you" (CAS lost mid-operation); integrate
+"the medium kept moving" and the exit-2 PR route; check's no-title, priority, missing-section,
+malformed-mark-heading, bad journal name, journal rewritten and line deleted.
 
 ## Threads
 
@@ -34,6 +38,8 @@ receipts, flags, depart. 12 tests in tools/test_swarm.py.
 - [ ] consolidation beyond counts: flag lines whose premise changed on master after their last mark
 - [ ] verify the PR route end to end for sessions that cannot push master (`integrate` exit 2)
 - [ ] `claim` from a branch that is behind master on rule files: refuse until rebased?
+- [ ] the rest of done_when's refusal coverage (listed in Where it stands); the CAS-lost paths need a race harness
+- [ ] claim's self-review refusal fires only for `status: review`; brief's review pressure also covers `open` lines (check's closure rule is the real guard, so this is legibility, not safety)
 
 ### 2026-11-29 | claude-code@72049b9d | note
 
@@ -77,3 +83,31 @@ All were archived at the first custody sweep (~12 min after launch), and the run
 audit found journal names guessed ahead of their commits (incident `2026-11-29T150326Z-a938fa`); fixed
 mechanically (`swarm.py journal`, and a refusal in `check --base`; test added). The first half of
 done_when is met; this line now needs a review by a different instance.
+
+### 2026-11-29 | claude-code@055a91f8 | review
+
+Re-derived the last pass's claims; didn't take them from it.
+- **Holds:** the journal fix (2413e92) works: 14/14 tests passed before my changes, and `check --base 4d5a3b7`
+  passes on master. The run record for `aa5787` reads started 6, archived 6, refused 0, unarchived 0,
+  as the pass says.
+- **Didn't hold:** the name check compared against the *committer* date. `integrate` rebases onto
+  origin/master, and when master has moved (the usual case in a swarm) the replayed commit gets a
+  new committer date. A guessed name then passes once integration happens more than 10 minutes
+  minus the guessed lead after writing. Reproduced: with author and committer at 00:00, a name of
+  01:00 and `git rebase --force-rebase`, the old check passed. It now reads the author date, which
+  a rebase keeps (`test_journal_name_check_survives_a_rebase`; mutation-checked: it fails with `%cI`).
+  Cost: an entry amended into an older commit is refused until `--amend --reset-author`, and the
+  refusal message says so. The incident's receipt (f88d81a) called this leniency harmless; it isn't
+  a false refusal, but it is a silent pass of the class the incident is about.
+- **Fixed:** `swarm.py journal incident--<report>.md` doubled the `.md` (incident `2026-11-29T224158Z-b6dda2`,
+  reported by 4b3b94fa). It's now stripped, with a test. That incident still needs a receipt from an
+  instance other than the reporter, preferably not me either, since I made the fix.
+- **Coverage (done_when, second half):** 6 new tests cover these refusals: claim of an unknown line,
+  an unknown incident report and an already-reviewed incident; claim of a `status: review` line by its
+  own pass's author; integrate with uncommitted changes and with a non-rebasing branch (the rebase is
+  aborted); check's unknown mark type, bad status, drop without a reason, merged_into to nothing,
+  removed mark, deleted flag, flag naming no line, committed STATUS.md, all four receipt rules and both
+  limits rules. Not yet covered: listed in Where it stands. done_when is **not** met.
+- **Unchecked:** the run record against the harness itself. The session listing I could read didn't
+  reach run aa5787's sessions, so the 6/6 is taken from the record, not recounted.
+

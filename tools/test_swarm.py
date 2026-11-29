@@ -287,6 +287,8 @@ def test_journal_names_cannot_run_ahead(origin):
     base = sh(a, "git", "rev-parse", "HEAD").stdout.strip()
     rc, out = tool(a, "journal", "alpha", "--by", "t")
     assert rc == 0 and out.startswith("journal/")
+    rc, out = tool(a, "journal", "incident--2026-01-01T000000Z-abc123.md", "--by", "t")
+    assert rc == 0 and out.strip().endswith("-incident--2026-01-01T000000Z-abc123.md"), out  # one .md, not two
     sh(a, "git", "add", "-A")
     sh(a, "git", "commit", "-qm", "honest name")
     assert tool(a, "check", "--base", base)[0] == 0
@@ -295,3 +297,127 @@ def test_journal_names_cannot_run_ahead(origin):
     sh(a, "git", "commit", "-qm", "future name")
     rc, out = tool(a, "check", "--base", base)
     assert rc == 1 and "after the commit that adds it" in out
+
+
+def test_journal_name_check_survives_a_rebase(origin):
+    """Integrate rebases whenever master moved, which re-dates the committer; the check reads the author date."""
+    a = clone(origin, "a")
+    base = sh(a, "git", "rev-parse", "HEAD").stdout.strip()
+    (a / "journal" / "2026-01-02T0100Z-alpha.md").write_text("---\nline: alpha\nby: t\n---\n")
+    sh(a, "git", "add", "-A")
+    env = {**os.environ, "GIT_AUTHOR_DATE": "2026-01-02T00:00:00Z", "GIT_COMMITTER_DATE": "2026-01-02T00:00:00Z"}
+    subprocess.run(["git", "commit", "-qm", "guessed 60 min ahead"], cwd=a, env=env, check=True)
+    sh(a, "git", "rebase", "-q", "--force-rebase", base)  # committer date is now; author date stays
+    rc, out = tool(a, "check", "--base", base)
+    assert rc == 1 and "60 min after the commit that adds it" in out
+
+
+def test_claim_refusals_without_a_target(origin):
+    a, b = clone(origin, "a"), clone(origin, "b")
+    rc, out = tool(a, "claim", "nosuch", "--by", "t")
+    assert rc == 1 and "no line 'nosuch'" in out
+    rc, out = tool(a, "claim", "incident--nosuch.md", "--by", "t")
+    assert rc == 1 and "no incident report" in out
+    rc, out = tool(a, "incident", "new", "--kind", "tool", "--by", "t")
+    name = out.split()[0].split("/")[1]
+    sh(a, "git", "add", "-A")
+    sh(a, "git", "commit", "-qm", "incident")
+    sh(a, "git", "push", "-q", "origin", "master")
+    sh(b, "git", "pull", "-q", "origin", "master")
+    assert tool(b, "incident", "review", name, "--disposition", "transient", "--by", "t")[0] == 0
+    sh(b, "git", "add", "-A")
+    sh(b, "git", "commit", "-qm", "receipt")
+    sh(b, "git", "push", "-q", "origin", "master")
+    rc, out = tool(clone(origin, "c"), "claim", f"incident--{name}", "--by", "t")
+    assert rc == 1 and "already reviewed" in out
+
+
+def test_claim_refuses_review_of_own_pass(origin):
+    a, b = clone(origin, "a"), clone(origin, "b")
+    tool(a, "brief")
+    gd = sh(a, "git", "rev-parse", "--git-common-dir").stdout.strip()
+    inst = open(os.path.join(a, gd, "texmine-swarm", "instance")).read().strip()
+    marks = f"\n### 2026-01-02 | t@{inst} | pass\n\nmine\n"
+    (a / "lines" / "alpha.md").write_text(line("alpha", status="review", paths="src/a", marks=marks))
+    sh(a, "git", "commit", "-qam", "pass")
+    sh(a, "git", "push", "-q", "origin", "master")
+    rc, out = tool(a, "claim", "alpha", "--by", "t")
+    assert rc == 1 and "made by this instance" in out
+    rc, out = tool(b, "claim", "alpha", "--by", "t")
+    assert rc == 0 and "acquired alpha" in out, out
+
+
+def test_integrate_refuses_uncommitted_and_conflicting_work(origin):
+    a, b = clone(origin, "a"), clone(origin, "b")
+    assert tool(a, "claim", "delta", "--by", "t")[0] == 0
+    sh(a, "git", "checkout", "-q", "-b", "work/delta")
+    (a / "docs.txt").write_text("mine\n")
+    rc, out = tool(a, "integrate", "delta")
+    assert rc == 1 and "uncommitted changes" in out
+    sh(a, "git", "add", "-A")
+    sh(a, "git", "commit", "-qm", "mine")
+    (b / "docs.txt").write_text("theirs\n")
+    sh(b, "git", "add", "-A")
+    sh(b, "git", "commit", "-qm", "theirs")
+    sh(b, "git", "push", "-q", "origin", "master")
+    rc, out = tool(a, "integrate", "delta")
+    assert rc == 1 and "does not rebase cleanly" in out
+    assert not os.path.exists(a / ".git" / "rebase-merge")  # the failed rebase was aborted
+
+
+def test_check_line_legibility_and_drop_rules(origin):
+    a = clone(origin, "a")
+    base = sh(a, "git", "rev-parse", "HEAD").stdout.strip()
+    (a / "lines" / "alpha.md").write_text(line("alpha", marks="\n### 2026-01-02 | t | bogus\n"))
+    (a / "lines" / "beta.md").write_text(line("beta", status="dropped"))
+    (a / "lines" / "gamma.md").write_text(line("gamma", status="dropped").replace("kind: build", "merged_into: nosuch"))
+    (a / "lines" / "delta.md").write_text(line("delta", status="limbo"))
+    sh(a, "git", "commit", "-qam", "illegible")
+    rc, out = tool(a, "check", "--base", base)
+    assert rc == 1
+    for want in ("unknown mark type 'bogus'", "beta.md: dropped needs merged_into", "gamma.md: merged_into names no line",
+                 "status 'limbo'"):
+        assert want in out, want
+
+
+def test_check_marks_flags_and_stray_state_are_conserved(origin):
+    a = clone(origin, "a")
+    (a / "lines" / "alpha.md").write_text(line("alpha", marks="\n### 2026-01-02 | t@aaaaaa | note\n\nkeep me\n"))
+    (a / "flags").mkdir()
+    (a / "flags" / "beta-x.md").write_text("---\nline: beta\nby: a\nstatus: open\n---\n")
+    sh(a, "git", "add", "-A")
+    sh(a, "git", "commit", "-qm", "mark and flag")
+    base = sh(a, "git", "rev-parse", "HEAD").stdout.strip()
+    (a / "lines" / "alpha.md").write_text(line("alpha"))
+    os.remove(a / "flags" / "beta-x.md")
+    (a / "flags" / "nosuch-y.md").write_text("---\nline: nosuch\nby: a\nstatus: open\n---\n")
+    (a / "STATUS.md").write_text("generated\n")
+    sh(a, "git", "add", "-A")
+    sh(a, "git", "commit", "-qm", "erase")
+    rc, out = tool(a, "check", "--base", base)
+    assert rc == 1
+    for want in ("mark removed", "beta-x.md: deleted (resolve a flag", "nosuch-y.md: line: must name an existing line",
+                 "STATUS.md: holds live in"):
+        assert want in out, want
+
+
+def test_check_incident_receipts_and_limits(origin):
+    a = clone(origin, "a")
+    (a / "incidents").mkdir()
+    (a / "incidents" / "r1.md").write_text("---\nkind: tool\nby: t\ninstance: aaaaaa\n---\n")
+    receipts = {"r1.md": "disposition: resolved\nby: t\ninstance: aaaaaa\n",
+                "r2.md": "disposition: shrug\nby: t\ninstance: bbbbbb\n"}
+    for rep, fm in receipts.items():
+        (a / "incidents" / f"review-{rep}").write_text(f"---\nreport: {rep}\n{fm}---\n")
+    (a / "limits.conf").write_text((a / "limits.conf").read_text() + "quiet_at: soon\n")
+    sh(a, "git", "add", "-A")
+    sh(a, "git", "commit", "-qm", "receipts")
+    rc, out = tool(a, "check")
+    assert rc == 1
+    for want in ("review-r1.md: resolved must name the fix", "review-r1.md: reviewed by the instance that reported it",
+                 "review-r2.md: names no report", "review-r2.md: disposition must be one of", "quiet_at 'soon' unreadable"):
+        assert want in out, want
+    os.remove(a / "limits.conf")
+    sh(a, "git", "commit", "-qam", "no limits")
+    rc, out = tool(a, "check")
+    assert rc == 1 and "limits.conf: missing or unreadable" in out

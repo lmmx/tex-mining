@@ -1,6 +1,6 @@
 {
  "line": "annotation-quality-eval",
- "state": "held",
+ "state": "released",
  "by": "claude-code",
  "instance": "8c1626d2",
  "session": "6d79c6",
@@ -18,5 +18,6 @@
   "until": "2026-11-29T15:51Z",
   "state": "released",
   "branch": "work/annotation-quality-eval"
- }
+ },
+ "released": "2026-11-29T22:46Z"
 }

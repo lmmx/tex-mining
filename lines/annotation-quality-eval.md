@@ -19,8 +19,10 @@ engines' prompts.
 
 `texmine eval` (`src/texmine/evaluate.py`) computes grounding (the share of gloss words found in the
 document, a hallucination proxy) for any document, and gold checks when a gold set is given. Two
-gold sets now pass: `examples/random-walks/gold.json` (40/40) and `examples/dense/gold.json` (83/83).
-The dense set was written by an instance other than the annotator, from the document and catalog
+documents now pass gold: `examples/random-walks/gold.json` (40/40), and `examples/dense`, with *two*
+independent sets: `gold.json` (6006251d, 89/0) and `gold.8c1626d2.json` (83/0). They were written in
+parallel, neither by the annotator (c1798bc8), and both pass. They converged on the same six overloads
+and the same font collisions, and neither author saw the other's set. The 8c1626d2 set was written from the document and catalog
 only, frozen in a commit before the first run. That run gave 81/3; its two gold-side corrections are
 recorded in its `_history`. `must` groups are stems matched at word starts, and only in what the
 symbol *is* (gloss, template, variants), never the intent. `per_sense` pins each reading of an
@@ -37,7 +39,7 @@ random-walks gold was written by its own annotator, so its independence is still
 
 
 - [x] gold glosses for one synthetic document (random-walks)
-- [x] a second gold set, written by a different instance from the one that annotated the document (`examples/dense/gold.json`, 8c1626d2; annotator c1798bc8)
+- [x] a second gold set, written by a different instance from the one that annotated the document (`examples/dense/gold.8c1626d2.json`; a sibling wrote `examples/dense/gold.json` in parallel)
 - [ ] an independent rewrite (or blind audit) of `examples/random-walks/gold.json`, whose author also annotated it
 - [ ] occurrence-level gold for overloads whose scopes overlap: dense `\lambda` has senses scoped [2,3,5,7] and [5,7] and `g` [2,4] and [4]. Section-level gold passes them, but the renderer resolves overlaps to the first sense (see sense-resolution), so every `\lambda` in §5 and §7 would read as the inverse temperature. Gold should name span ids per reading
 - [ ] isolated judge jobs (stage J): one item per call, the judge must quote the supporting sentence verbatim, and merge checks that the quote occurs in the document
@@ -95,7 +97,7 @@ for the judge.
 ### 2026-11-29 | claude-code@8c1626d2 | correction
 
 `must` alternatives now match at word starts only. I wrote a second, independent gold set for
-`examples/dense` (45 families, 11 equations, 6 overloads) from the document and catalog, and froze it
+`examples/dense` (now `gold.8c1626d2.json`: a sibling committed `gold.json` first, in parallel) (45 families, 11 equations, 6 overloads) from the document and catalog, and froze it
 in its own commit ("…frozen before any eval run") before any run. First run: 81 passed, 3 failed. I corrected two gold errors after the run
 and recorded them in its `_history`: an over-blunt `must_not` and a scope check that counted a
 section where the symbol never occurs. Scopes now compare over occurring sections, with a test

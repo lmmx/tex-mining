@@ -15,6 +15,11 @@ which the renderer resolves to the first sense. That's now a thread.
 audit of the random-walks gold. Reviewing this correction includes diffing the frozen-gold commit against the
 current dense gold, to check that it wasn't tuned.
 **Sensed:** My first draw (the incident review) was taken by a sibling between `brief` and `claim`,
-and `claim` refused cleanly. No incident.
+and `claim` refused cleanly. A sibling under the dense-notation-example hold (6006251d) wrote
+`examples/dense/gold.json` while I held this line, whose `paths:` own `examples/*/gold.json`.
+`claim` only compares the paths of live holds, so the overlap went unsensed until a rebase conflict.
+The result was useful anyway: two blind gold sets that agree. Mine is kept as `gold.8c1626d2.json`.
+Their mark says 90/0, but that same file reruns at 89/0 on their own master commit. It's a
+count slip, not a failure.
 **Utility:** 2 | the faithfulness measure now covers a second, independently written document,
 and two ways it passed wrong glosses are closed.

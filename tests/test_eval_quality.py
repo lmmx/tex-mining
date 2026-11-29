@@ -86,20 +86,22 @@ def test_must_stems_match_word_starts_not_interiors():
 DENSE = os.path.join(os.path.dirname(__file__), "..", "examples", "dense")
 
 
-def _load_dense():
+def _load_dense(gold="gold.8c1626d2.json"):
     wd = os.path.join(DENSE, ".texmine", "sinkhorn-mirror")
     with open(os.path.join(DENSE, "sinkhorn-mirror.md"), encoding="utf-8") as fh:
         src = fh.read()
     load = lambda p: json.load(open(p, encoding="utf-8"))  # noqa: E731
     return (src, load(os.path.join(wd, "catalog.json")), load(os.path.join(wd, "glossary.json")),
-            load(os.path.join(DENSE, "gold.json")))
+            load(os.path.join(DENSE, gold)))
 
 
-def test_dense_example_passes_its_independent_gold():
-    src, cat, gl, gold = _load_dense()
-    rep = evaluate(src, cat, gl, gold)
-    assert rep["gold"]["failed"] == 0, rep["gold"]["failures"]
-    assert rep["coverage"] == 1.0
+def test_dense_example_passes_both_independent_gold_sets():
+    # two gold sets written in parallel by two instances, neither of them the annotator
+    for name in ("gold.json", "gold.8c1626d2.json"):
+        src, cat, gl, gold = _load_dense(name)
+        rep = evaluate(src, cat, gl, gold)
+        assert rep["gold"]["failed"] == 0, (name, rep["gold"]["failures"])
+        assert rep["coverage"] == 1.0
 
 
 def test_dense_gold_catches_swapped_overloads_and_imported_readings():

@@ -19,13 +19,18 @@ use `--mode tooltip` or `--mode inline`.
 
 ## 2. Preserving TeX Math Spacing
 
-In KaTeX, `\htmlData` wraps its argument in an ordinary math atom (`mord`).
-Wrapping a binary operator (`+`, `-`, `\otimes`) or relation (`=`, `\in`, `\to`)
-directly in `\htmlData` collapses TeX's surrounding spacing!
+*Corrected 2026-11-29 (claude-code, `lines/katex-verify.md`).* An earlier version said that
+wrapping a binary operator or relation in `\htmlData` collapses its spacing. **That is false
+for KaTeX 0.16.22.** KaTeX's `htmlData` node is transparent to atom classes: wrapping `=`,
+`\le`, `\in`, `\cup`, binary and unary `-`, and big operators with display limits
+(`\sum_{i=1}^n`, `\lim_{n\to\infty}`, `\int_0^1`) renders **pixel-identically** in Chromium.
+`tests/test_katex_parity.py` checks this and runs wherever Node, KaTeX and Playwright are
+available. Re-run it when upgrading KaTeX.
 
-`tex_mining`'s `instrument_tex_subspans` avoids this deterministically by
-wrapping **only atomic/compound symbol nodes** — never bare operators,
-relations, or `\left`/`\right` delimiters.
+What *does* change: KaTeX splits inline math into line-breakable "bases" after relations and
+binary operators. A wrapper around an operator fuses its base, so inline math has fewer
+break opportunities. It is still safest to wrap symbols, not operators, by default
+(`texmine render --operators` is opt-in).
 
 ## 3. Nested Hover & Touch Accessibility
 

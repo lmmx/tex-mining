@@ -1,0 +1,57 @@
+{
+ "id": "E002",
+ "stage": 2,
+ "kind": "equations",
+ "isolated": false,
+ "section": 2,
+ "items": [
+  {
+   "span": "s19",
+   "tex": "\\pi P = \\pi .",
+   "kind": "display",
+   "section": "§2 2. The stationary distribution",
+   "symbols": [
+    "\\pi",
+    "P"
+   ],
+   "subexpressions": [],
+   "context": "A probability vector $\\pi$ on $V$ is stationary if one step of the walk leaves it unchanged: $\\pi P = \\pi .$ For simple random walk the stationary distribution is proportional to degree, where $\\pi_v$ is the long-run fraction of time spent at $v$:"
+  },
+  {
+   "span": "s22",
+   "tex": "\\pi_v = \\frac{d(v)}{2|E|}.",
+   "kind": "display",
+   "section": "§2 2. The stationary distribution",
+   "symbols": [
+    "\\pi",
+    "d",
+    "v",
+    "E"
+   ],
+   "subexpressions": [
+    {
+     "id": "x7",
+     "kind": "fraction",
+     "tex": "\\frac{d(v)}{2|E|}"
+    }
+   ],
+   "context": "For simple random walk the stationary distribution is proportional to degree, where $\\pi_v$ is the long-run fraction of time spent at $v$: $\\pi_v = \\frac{d(v)}{2|E|}.$ Since $\\sum_{v \\in V} d(v) = 2|E|$, this is indeed a probability vector."
+  },
+  {
+   "span": "s23",
+   "tex": "\\sum_{v \\in V} d(v) = 2|E|",
+   "kind": "inline",
+   "section": "§2 2. The stationary distribution",
+   "symbols": [
+    "d",
+    "v",
+    "E"
+   ],
+   "subexpressions": [],
+   "context": "Since $\\sum_{v \\in V} d(v) = 2|E|$, this is indeed a probability vector. We write $\\pi_{\\min} = \\min_{v} \\pi_v$ for the smallest stationary mass."
+  }
+ ],
+ "depends_on": "stage 1 merged",
+ "prompt_version": "1",
+ "hash": "60a90fff4d4c"
+}

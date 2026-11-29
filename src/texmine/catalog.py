@@ -55,6 +55,8 @@ def build(doc: Document) -> dict:
     for b in block_ids:
         if b >= len(doc.blocks):
             continue
+        if doc.fmt == "md" and re.match(r"\s*#{1,6}\s", doc.block_text(b)):
+            continue  # headings are structure (sections), not prose evidence
         text, _ = prose_with_placeholders(doc, b)
         if not text:
             continue
@@ -289,8 +291,10 @@ def doc_card(doc: Document, sent_rows: list[dict], intro_chars: int = 1200) -> d
     intro, n = [], 0
     spans_by_id = {s.id: s.tex for s in doc.spans}
     for row in sent_rows:
+        if row["section"] > 1:
+            break  # the opening: preamble and first section only
         t = render_placeholders(row["text"], spans_by_id)
-        if row["text"].startswith(("#",)) or len(t) < 20:
+        if len(t) < 20 or re.fullmatch(r"\s*⟦s\d+⟧[\s.,;:]*", row["text"]):
             continue
         intro.append(t)
         n += len(t)

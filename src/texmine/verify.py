@@ -1,0 +1,70 @@
+"""Check an annotated document against its source (needs Node + ``js/node_modules/katex``).
+
+1. The annotated document must contain the *same* math spans, in the same order (the
+   rewrite must not create, destroy or merge spans).
+2. Stripping annotations from it must give back the source byte for byte.
+3. Every annotated span must render in KaTeX (trust limited to ``\\htmlData``).
+4. ``--pixels``: original and annotated spans must be pixel-identical in Chromium.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import shutil
+import subprocess
+
+from .document import load
+from .render import strip_annotations
+
+JS = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "js")
+
+
+def _node(script: str, payload: list) -> list:
+    node = shutil.which("node")
+    if not node or not os.path.isdir(os.path.join(JS, "node_modules", "katex")):
+        raise RuntimeError("Node and js/node_modules/katex are required: (cd js && npm install)")
+    p = subprocess.run([node, os.path.join(JS, script)], input=json.dumps(payload), text=True,
+                       capture_output=True, cwd=JS, timeout=600)
+    if p.returncode:
+        raise RuntimeError(p.stderr.strip()[:2000])
+    return json.loads(p.stdout)
+
+
+def verify(doc_path: str, wd: str, annotated: str | None = None, pixels: bool = False) -> int:
+    annotated = annotated or re.sub(r"(\.\w+)$", r".annotated\1", doc_path)
+    with open(doc_path, encoding="utf-8") as fh:
+        src = fh.read()
+    with open(annotated, encoding="utf-8") as fh:
+        ann = fh.read()
+    fails = 0
+    back = strip_annotations(ann)
+    if back.rstrip("\n") != src.rstrip("\n"):
+        fails += 1
+        i = next((k for k, (x, y) in enumerate(zip(back, src, strict=False)) if x != y), min(len(back), len(src)))
+        print(f"FAIL round-trip: stripped output differs from source at offset {i}: {back[i:i + 60]!r} vs {src[i:i + 60]!r}")
+    else:
+        print("ok   round-trip: stripping annotations restores the source exactly")
+    body = ann.split("<!-- texmine:begin -->")[0]
+    d0, d1 = load(doc_path, src), load(annotated, body)
+    if len(d0.spans) != len(d1.spans):
+        fails += 1
+        print(f"FAIL span count changed: {len(d0.spans)} → {len(d1.spans)}")
+    else:
+        print(f"ok   span structure preserved ({len(d0.spans)} spans)")
+    pairs = [(a, b) for a, b in zip(d0.spans, d1.spans, strict=False) if a.tex != b.tex]
+    res = _node("katex_check.mjs", [{"id": b.id, "tex": b.tex, "display": b.kind == "display"} for _, b in pairs])
+    bad = [r for r in res if not r["ok"]]
+    fails += len(bad)
+    for r in bad:
+        print(f"FAIL KaTeX [{r['id']}]: {r['error'][:200]}")
+    print(f"{'ok  ' if not bad else 'FAIL'} KaTeX renders {len(res) - len(bad)}/{len(res)} annotated spans")
+    if pixels and pairs:
+        pr = _node("pixel_parity.mjs", [{"id": a.id, "a": a.tex, "b": b.tex, "display": a.kind == "display"} for a, b in pairs])
+        diff = [r for r in pr if not r["same"]]
+        fails += len(diff)
+        for r in diff:
+            print(f"FAIL pixels [{r['id']}]: {r['a']} vs {r['b']} {r['diff']}")
+        print(f"{'ok  ' if not diff else 'FAIL'} pixel parity {len(pr) - len(diff)}/{len(pr)}")
+    return 1 if fails else 0

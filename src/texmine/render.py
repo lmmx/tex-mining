@@ -1,0 +1,342 @@
+"""Render a glossary back into the document by insertion only.
+
+Invariant (tested): removing every inserted ``\\htmlData{tm-…}{`` … ``}`` wrapper, the empty
+equation markers, and the appended data/asset block returns the source byte for byte.
+
+Wrapping policy
+---------------
+* occurrences of identifiers/names/labels/constants outside scripts → ``\\htmlData{tm-o=oN}{…}``
+  (the whole scripts node, so ``x_i^2`` keeps KaTeX's stacked scripts)
+* glossed sub-expressions → ``\\htmlData{tm-x=xN}{…}`` (properly nested, or dropped)
+* each glossed span → an *empty* leading marker ``\\htmlData{tm-e=sN}{}``. KaTeX treats it as
+  transparent (unary minus, ``\\tag`` and top-level ``\\\\`` are unaffected; see lines/katex-verify)
+* an occurrence that is an unbraced macro/script argument (``\\frac ab``) is wrapped as
+  ``{\\htmlData{…}{a}}`` so the macro still sees one argument
+* intervals that would cross an alignment ``&`` or row break ``\\\\`` are never wrapped
+"""
+
+from __future__ import annotations
+
+import html
+import json
+import os
+import re
+from importlib import resources
+
+from .catalog import load_catalog
+from .document import load
+from .plan import load_glossary
+
+WRAP_CATEGORIES = {"identifier", "name", "label", "constant"}
+SUP_SUFFIX = {"inverse": "inverse", "transpose": "transpose", "complement": "complement",
+              "orthogonal complement": "orthogonal complement"}
+BACKENDS = {"katex": "\\htmlData", "mathjax": "\\data"}
+MARK = "texmine"  # used in the appended block's comment fences
+
+
+# ------------------------------------------------------------------ gloss selection
+
+def pick_sense(entry: dict, section: int) -> tuple[int, dict]:
+    senses = entry.get("senses") or [{"gloss": entry.get("gloss", ""), "scope": "all"}]
+    for i, s in enumerate(senses):
+        sc = s.get("scope", "all")
+        if sc != "all" and section in sc:
+            return i, s
+    for i, s in enumerate(senses):
+        if s.get("scope", "all") == "all":
+            return i, s
+    return 0, senses[0]
+
+
+_SLOT = re.compile(r"\{(sub|sup|arg|base)(?:\.(\d+))?\}")
+
+
+def fill_template(tpl: str, occ: dict) -> str | None:
+    """Fill ``{sub.0}``-style slots from an occurrence; None if a slot can't be filled."""
+    vals = {
+        "sub": occ.get("sub"), "sup": occ.get("sup"), "arg": occ.get("arg"), "base": occ.get("family"),
+    }
+    parts = {"sub": occ.get("sub_parts") or [], "sup": occ.get("sup_parts") or []}
+    missing = False
+
+    def rep(m: re.Match) -> str:
+        nonlocal missing
+        kind, idx = m.group(1), m.group(2)
+        if idx is None:
+            v = vals.get(kind)
+            if kind == "sup" and v and v.startswith("(") and v.endswith(")"):
+                v = v[1:-1]
+        else:
+            lst = parts.get(kind, [])
+            v = lst[int(idx)] if int(idx) < len(lst) else None
+        if not v:
+            missing = True
+            return ""
+        return f"${v}$"
+
+    out = _SLOT.sub(rep, tpl)
+    return None if missing else out
+
+
+def occurrence_gloss(entry: dict, occ: dict, section: int) -> tuple[int, str]:
+    si, sense = pick_sense(entry, section)
+    variants = entry.get("variants") or {}
+    if occ["variant"] in variants:
+        g = variants[occ["variant"]]
+    else:
+        g = None
+        if sense.get("template"):
+            g = fill_template(sense["template"], occ)
+        if g is None:
+            g = sense.get("gloss", "")
+    role = occ.get("sup_role")
+    used_sup = bool(sense.get("template") and "{sup" in sense["template"])
+    if role and not used_sup and occ.get("sup"):
+        if role in SUP_SUFFIX:
+            g += f" ({SUP_SUFFIX[role]})"
+        elif role == "power":
+            g += " (squared)" if occ["sup"] == "2" else f" (to the power ${occ['sup']}$)"
+    if occ.get("primes"):
+        pass  # primes are identity-bearing: the variant gloss (if any) already covers them
+    return si, g
+
+
+# ------------------------------------------------------------------ TeX insertion
+
+def _crosses_alignment(tex: str, a: int, b: int) -> bool:
+    seg = tex[a:b]
+    if "\\begin" in seg:
+        return False  # a whole environment inside the interval is fine
+    return bool(re.search(r"(?<!\\)&|\\\\", seg))
+
+
+def annotate_tex(tex: str, occs: list[dict], subs: list[dict], span_id: str, *,
+                 eq_marker: bool, glossed_subs: set[str], backend: str = "katex",
+                 wrap_scripts: bool = False, operators: bool = False) -> tuple[str, list[str]]:
+    """Return (annotated TeX, list of occurrence ids actually wrapped)."""
+    cmd = BACKENDS[backend]
+    iv: list[tuple[int, int, str, bool]] = []  # start, end, attr, needs_braces
+    for o in occs:
+        if o["in_script"] and not wrap_scripts:
+            continue
+        if o["category"] not in WRAP_CATEGORIES and not (operators and o["category"] == "operator"):
+            continue
+        if o["end"] <= o["start"] or _crosses_alignment(tex, o["start"], o["end"]):
+            continue
+        iv.append((o["start"], o["end"], f"tm-o={o['id']}", bool(o.get("bare_arg"))))
+    for x in subs:
+        if x["id"] not in glossed_subs or _crosses_alignment(tex, x["start"], x["end"]):
+            continue
+        iv.append((x["start"], x["end"], f"tm-x={x['id']}", False))
+
+    # merge identical intervals (an application f(x) that is also an occurrence, etc.)
+    merged: dict[tuple[int, int], list] = {}
+    for s, e, attr, br in iv:
+        m = merged.setdefault((s, e), [[], False])
+        m[0].append(attr)
+        m[1] = m[1] or br
+    # keep a properly nested subset (outer first)
+    ordered = sorted(merged.items(), key=lambda kv: (kv[0][0], -kv[0][1]))
+    kept: list[tuple[int, int, str, bool]] = []
+    stack: list[tuple[int, int]] = []
+    for (s, e), (attrs, br) in ordered:
+        while stack and stack[-1][1] <= s:
+            stack.pop()
+        if stack and e > stack[-1][1]:
+            continue  # partial overlap with an enclosing interval: drop the inner one
+        kept.append((s, e, ",".join(attrs), br))
+        stack.append((s, e))
+
+    inserts: list[tuple[int, int, int, str]] = []  # pos, order (0=close,1=open), tiebreak, text
+    for s, e, attr, br in kept:
+        open_t = ("{" if br else "") + f"{cmd}{{{attr}}}{{"
+        close_t = "}" + ("}" if br else "")
+        inserts.append((s, 1, -e, open_t))
+        inserts.append((e, 0, -s, close_t))
+    if eq_marker:
+        lead = len(tex) - len(tex.lstrip())
+        inserts.append((lead, -1, 0, f"{cmd}{{tm-e={span_id}}}{{}}"))
+    inserts.sort(key=lambda t: (t[0], t[1], t[2]))
+    out, pos = [], 0
+    for p, _, _, t in inserts:
+        out.append(tex[pos:p])
+        out.append(t)
+        pos = p
+    out.append(tex[pos:])
+    wrapped = [a.split("=", 1)[1] for _, _, attrs, _ in kept for a in attrs.split(",") if a.startswith("tm-o=")]
+    return "".join(out), wrapped
+
+
+_STRIP = re.compile(r"\{?\\(?:htmlData|data)\{tm-[^{}]*\}\{")
+
+
+def strip_annotations(text: str) -> str:
+    """Inverse of :func:`render` for the TeX layer (used by tests and ``texmine strip``)."""
+    text = re.sub(r"\n?<!-- " + MARK + r":begin -->.*?<!-- " + MARK + r":end -->\n?", "", text, flags=re.S)
+    text = re.sub(r"\\(?:htmlData|data)\{tm-e=[^{}]*\}\{\}", "", text)
+    out = []
+    i = 0
+    # remove wrapper opens and their matching closes, honouring the optional outer brace
+    while True:
+        m = _STRIP.search(text, i)
+        if not m:
+            out.append(text[i:])
+            break
+        out.append(text[i:m.start()])
+        braced = text[m.start()] == "{"
+        j, depth = m.end(), 1
+        while j < len(text) and depth:
+            c = text[j]
+            if c == "\\":
+                j += 2
+                continue
+            if c == "{":
+                depth += 1
+            elif c == "}":
+                depth -= 1
+            j += 1
+        inner = strip_annotations(text[m.end():j - 1])
+        out.append(inner)
+        i = j + (1 if braced and j < len(text) and text[j] == "}" else 0)
+    return "".join(out)
+
+
+# ------------------------------------------------------------------ page data
+
+def build_payload(cat: dict, gl: dict, wrapped: dict[str, list[str]], display: list[str]) -> dict:
+    fams = gl.get("families", {})
+    fam_index: dict[str, int] = {}
+    f_out = []
+    span_by_id = {s["id"]: s for s in cat["spans"]}
+    sec_label = {s["index"]: (s["title"] or "") for s in cat["sections"]}
+
+    def fidx(key: str) -> int | None:
+        if key not in fams:
+            return None
+        if key not in fam_index:
+            fam_index[key] = len(f_out)
+            e, f = fams[key], cat["families"].get(key, {})
+            f_out.append({
+                "k": key,
+                "s": [{"g": s.get("gloss", ""), "i": s.get("intent", ""), "d": s.get("defined_at"),
+                       "sc": s.get("scope", "all")} for s in e.get("senses", [])],
+                "n": f.get("count", 0),
+                "first": f.get("first_span"),
+                "sec": [sec_label.get(i, "") for i in f.get("sections", [])],
+                "c": e.get("confidence"),
+                "src": e.get("source"),
+            })
+        return fam_index[key]
+
+    o_out = {}
+    for sid, oids in wrapped.items():
+        sec = span_by_id[sid]["section"]
+        for oid in oids:
+            occ = cat["occurrences"][oid]
+            fi = fidx(occ["family"])
+            if fi is None:
+                continue
+            si, g = occurrence_gloss(fams[occ["family"]], occ, sec)
+            o_out[oid] = [fi, si, g, occ["variant"], sid]
+    e_out, x_out = {}, {}
+    for sid, e in gl.get("equations", {}).items():
+        if sid not in span_by_id:
+            continue
+        sp = span_by_id[sid]
+        fam_list = []
+        for oid in sp.get("occurrences", []):
+            o = cat["occurrences"][oid]
+            if not o["in_script"] and o["category"] in WRAP_CATEGORIES:
+                fi = fidx(o["family"])
+                if fi is not None and fi not in fam_list:
+                    fam_list.append(fi)
+        e_out[sid] = {"g": e.get("gloss", ""), "i": e.get("intent", ""), "f": fam_list,
+                      "d": sp["kind"] == "display", "sec": sec_label.get(sp["section"], "")}
+        for xid, xv in e.get("subexpressions", {}).items():
+            x_out[xid] = xv["gloss"]
+    return {"v": 1, "display": display, "f": f_out, "o": o_out, "e": e_out, "x": x_out,
+            "spans": {sid: sec_label.get(span_by_id[sid]["section"], "") for sid in wrapped}}
+
+
+def asset(name: str) -> str:
+    return resources.files("texmine").joinpath("assets", name).read_text(encoding="utf-8")
+
+
+def _data_block(payload: dict, assets: str, assets_url: str | None) -> str:
+    data = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    lines = [f"<!-- {MARK}:begin -->", f'<script type="application/json" id="texmine-data">{data}</script>']
+    if assets == "inline":
+        lines.append(f"<style>{asset('texmine.css')}</style>")
+        lines.append(f"<script>{asset('texmine.js')}</script>")
+    elif assets == "link":
+        base = (assets_url or "").rstrip("/")
+        lines.append(f'<link rel="stylesheet" href="{base}/texmine.css">')
+        lines.append(f'<script src="{base}/texmine.js" defer></script>')
+    lines.append(f"<!-- {MARK}:end -->")
+    return "\n" + "\n".join(lines) + "\n"
+
+
+# ------------------------------------------------------------------ entry points
+
+def render(path: str, wd: str, out: str | None = None, display: tuple[str, ...] = ("tooltip",),
+           backend: str = "katex", assets: str = "inline", assets_url: str | None = None,
+           wrap_scripts: bool = False, operators: bool = False, mentions: bool = False) -> dict:
+    cat = load_catalog(wd)
+    gl = load_glossary(wd)
+    doc = load(path)
+    if doc.source and cat["doc"]["sha"] and _sha_changed(doc, cat):
+        raise SystemExit("document changed since `scan`; run `texmine scan` (and plan/merge) again")
+    fams = gl.get("families", {})
+    eqs = gl.get("equations", {})
+    glossed_subs = {x for e in eqs.values() for x in e.get("subexpressions", {})}
+    occ_by_span: dict[str, list[dict]] = {}
+    for o in cat["occurrences"].values():
+        if o["family"] in fams:
+            occ_by_span.setdefault(o["span"], []).append(o)
+    sub_by_span: dict[str, list[dict]] = {}
+    for x in cat["subexprs"].values():
+        sub_by_span.setdefault(x["span"], []).append(x)
+
+    src = doc.source
+    edits: list[tuple[int, int, str]] = []
+    wrapped: dict[str, list[str]] = {}
+    for sp in cat["spans"]:
+        if "error" in sp:
+            continue
+        occs = occ_by_span.get(sp["id"], [])
+        subs = sub_by_span.get(sp["id"], [])
+        has_eq = sp["id"] in eqs
+        if not occs and not has_eq:
+            continue
+        new, w = annotate_tex(sp["tex"], occs, subs, sp["id"], eq_marker=has_eq, glossed_subs=glossed_subs,
+                              backend=backend, wrap_scripts=wrap_scripts, operators=operators)
+        if new == sp["tex"]:
+            continue
+        if w:
+            wrapped[sp["id"]] = w
+        if sp.get("entity_encoded"):
+            new = html.escape(new, quote=False)
+        edits.append((sp["tex_start"], sp["tex_end"], new))
+    if mentions:
+        for m in cat.get("mentions", []):
+            if m["family"] in fams:
+                fi_key = m["family"]
+                edits.append((m["start"], m["end"],
+                              f'<span class="tm-mention" data-tm-f="{html.escape(fi_key, quote=True)}">{src[m["start"]:m["end"]]}</span>'))
+    edits.sort(key=lambda t: t[0], reverse=True)
+    text = src
+    for s, e, new in edits:
+        text = text[:s] + new + text[e:]
+    payload = build_payload(cat, gl, wrapped, list(display))
+    text = text.rstrip("\n") + "\n" + _data_block(payload, assets, assets_url)
+    if out:
+        os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+        with open(out, "w", encoding="utf-8") as fh:
+            fh.write(text)
+    return {"text": text, "payload": payload, "edits": len(edits),
+            "wrapped": sum(len(v) for v in wrapped.values())}
+
+
+def _sha_changed(doc, cat) -> bool:
+    from .catalog import _sha
+    return _sha(doc.source) != cat["doc"]["sha"]

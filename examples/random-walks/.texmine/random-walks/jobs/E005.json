@@ -1,0 +1,82 @@
+{
+ "id": "E005",
+ "stage": 2,
+ "kind": "equations",
+ "isolated": false,
+ "section": 5,
+ "items": [
+  {
+   "span": "s43",
+   "tex": "\\begin{aligned} t_{\\mathrm{mix}}(\\varepsilon) &\\le \\frac{1}{\\gamma} \\log \\frac{1}{\\varepsilon \\, \\pi_{\\min}} \\\\ &= \\frac{1}{1 - \\lambda_2} \\left( \\log \\frac{1}{\\varepsilon} + \\log \\frac{1}{\\pi_{\\min}} \\right). \\end{aligned}",
+   "kind": "display",
+   "section": "§5 5. The bound",
+   "symbols": [
+    "t",
+    "\\varepsilon",
+    "\\gamma",
+    "\\pi",
+    "\\lambda"
+   ],
+   "subexpressions": [
+    {
+     "id": "x21",
+     "kind": "apply",
+     "tex": "t_{\\mathrm{mix}}(\\varepsilon)"
+    },
+    {
+     "id": "x22",
+     "kind": "fraction",
+     "tex": "\\frac{1}{\\gamma}"
+    },
+    {
+     "id": "x23",
+     "kind": "fraction",
+     "tex": "\\frac{1}{\\varepsilon \\, \\pi_{\\min}}"
+    },
+    {
+     "id": "x24",
+     "kind": "fraction",
+     "tex": "\\frac{1}{1 - \\lambda_2}"
+    },
+    {
+     "id": "x25",
+     "kind": "group",
+     "tex": "\\left( \\log \\frac{1}{\\varepsilon} + \\log \\frac{1}{\\pi_{\\min}} \\right)"
+    },
+    {
+     "id": "x26",
+     "kind": "fraction",
+     "tex": "\\frac{1}{\\varepsilon}"
+    },
+    {
+     "id": "x27",
+     "kind": "fraction",
+     "tex": "\\frac{1}{\\pi_{\\min}}"
+    }
+   ],
+   "context": "Combining the spectral decomposition of $P$ with Cauchy–Schwarz gives the standard estimate $\\begin{aligned} t_{\\mathrm{mix}}(\\varepsilon) &\\le \\frac{1}{\\gamma} \\log \\frac{1}{\\varepsilon \\, \\pi_{\\min}} \\\\ &= \\frac{1}{1 - \\lambda_2} \\left( \\log \\frac{1}{\\varepsilon} + \\log \\frac{1}{\\pi_{\\min}} \\right). \\end{aligned}$ Now let $n$ denote the number of steps taken so far."
+  },
+  {
+   "span": "s45",
+   "tex": "n \\ge t_{\\mathrm{mix}}(\\varepsilon)",
+   "kind": "inline",
+   "section": "§5 5. The bound",
+   "symbols": [
+    "n",
+    "t",
+    "\\varepsilon"
+   ],
+   "subexpressions": [
+    {
+     "id": "x28",
+     "kind": "apply",
+     "tex": "t_{\\mathrm{mix}}(\\varepsilon)"
+    }
+   ],
+   "context": "After $n \\ge t_{\\mathrm{mix}}(\\varepsilon)$ steps, the law of $X_n$ is within $\\varepsilon$ of $\\pi$ no matter where the walk started. A large gap $\\gamma$ means fast forgetting; a bottleneck forces $\\gamma$ to be small."
+  }
+ ],
+ "depends_on": "stage 1 merged",
+ "prompt_version": "1",
+ "hash": "9123af2fd51c"
+}

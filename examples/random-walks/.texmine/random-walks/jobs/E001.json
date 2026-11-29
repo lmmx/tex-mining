@@ -1,0 +1,62 @@
+{
+ "id": "E001",
+ "stage": 2,
+ "kind": "equations",
+ "isolated": false,
+ "section": 1,
+ "items": [
+  {
+   "span": "s1",
+   "tex": "G = (V, E)",
+   "kind": "inline",
+   "section": "§1 1. Walks on graphs",
+   "symbols": [
+    "G",
+    "V",
+    "E"
+   ],
+   "subexpressions": [
+    {
+     "id": "x1",
+     "kind": "tuple",
+     "tex": "(V, E)"
+    }
+   ],
+   "context": "Let $G = (V, E)$ be a finite connected graph, with $n = |V|$ vertices. For a vertex $v$ we write $d(v)$ for its degree, the number of edges incident to $v$."
+  },
+  {
+   "span": "s8",
+   "tex": "P_{uv} = \\begin{cases} \\dfrac{1}{d(u)} & \\text{if } \\{u, v\\} \\in E, \\\\ 0 & \\text{otherwise,} \\end{cases}",
+   "kind": "display",
+   "section": "§1 1. Walks on graphs",
+   "symbols": [
+    "P",
+    "d",
+    "u",
+    "v",
+    "E"
+   ],
+   "subexpressions": [
+    {
+     "id": "x3",
+     "kind": "env",
+     "tex": "\\begin{cases} \\dfrac{1}{d(u)} & \\text{if } \\{u, v\\} \\in E, \\\\ 0 & \\text{otherwise,} \\end{cases}"
+    },
+    {
+     "id": "x4",
+     "kind": "fraction",
+     "tex": "\\dfrac{1}{d(u)}"
+    },
+    {
+     "id": "x6",
+     "kind": "set",
+     "tex": "\\{u, v\\}"
+    }
+   ],
+   "context": "Its transition matrix $P$ has entries $P_{uv} = \\begin{cases} \\dfrac{1}{d(u)} & \\text{if } \\{u, v\\} \\in E, \\\\ 0 & \\text{otherwise,} \\end{cases}$ so that $P_{uv}$ is the probability of stepping from $u$ to $v$."
+  }
+ ],
+ "depends_on": "stage 1 merged",
+ "prompt_version": "1",
+ "hash": "4cc08a27826b"
+}

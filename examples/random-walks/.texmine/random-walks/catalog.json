@@ -1,7 +1,7 @@
 {
  "version": 1,
  "doc": {
-  "path": "../examples/random-walks/random-walks.md",
+  "path": "examples/random-walks/random-walks.md",
   "title": "How fast does a random walk forget where it started?",
   "fmt": "md",
   "sha": "1d27455d67b3"
@@ -1719,7 +1719,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o2": {
    "id": "o2",
@@ -1737,7 +1738,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o3": {
    "id": "o3",
@@ -1755,7 +1757,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o4": {
    "id": "o4",
@@ -1773,7 +1776,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o5": {
    "id": "o5",
@@ -1791,7 +1795,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o6": {
    "id": "o6",
@@ -1809,7 +1814,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o7": {
    "id": "o7",
@@ -1827,7 +1833,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o8": {
    "id": "o8",
@@ -1845,7 +1852,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o9": {
    "id": "o9",
@@ -1863,7 +1871,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o10": {
    "id": "o10",
@@ -1881,7 +1890,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o11": {
    "id": "o11",
@@ -1899,7 +1909,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": "v",
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o12": {
    "id": "o12",
@@ -1917,7 +1928,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o13": {
    "id": "o13",
@@ -1935,7 +1947,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o14": {
    "id": "o14",
@@ -1955,7 +1968,8 @@
    ],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o15": {
    "id": "o15",
@@ -1973,7 +1987,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o16": {
    "id": "o16",
@@ -1994,7 +2009,8 @@
    ],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o17": {
    "id": "o17",
@@ -2012,7 +2028,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o18": {
    "id": "o18",
@@ -2030,7 +2047,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o19": {
    "id": "o19",
@@ -2048,7 +2066,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o20": {
    "id": "o20",
@@ -2066,7 +2085,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": "u",
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o21": {
    "id": "o21",
@@ -2084,7 +2104,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o22": {
    "id": "o22",
@@ -2102,7 +2123,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o23": {
    "id": "o23",
@@ -2120,7 +2142,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o24": {
    "id": "o24",
@@ -2138,7 +2161,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o25": {
    "id": "o25",
@@ -2156,7 +2180,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o26": {
    "id": "o26",
@@ -2177,7 +2202,8 @@
    ],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o27": {
    "id": "o27",
@@ -2195,7 +2221,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o28": {
    "id": "o28",
@@ -2213,7 +2240,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o29": {
    "id": "o29",
@@ -2231,7 +2259,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o30": {
    "id": "o30",
@@ -2249,7 +2278,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o31": {
    "id": "o31",
@@ -2272,7 +2302,8 @@
     "t"
    ],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o32": {
    "id": "o32",
@@ -2290,7 +2321,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o33": {
    "id": "o33",
@@ -2308,7 +2340,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o34": {
    "id": "o34",
@@ -2326,7 +2359,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o35": {
    "id": "o35",
@@ -2344,7 +2378,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o36": {
    "id": "o36",
@@ -2362,7 +2397,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o37": {
    "id": "o37",
@@ -2380,7 +2416,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o38": {
    "id": "o38",
@@ -2403,7 +2440,8 @@
     "t"
    ],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o39": {
    "id": "o39",
@@ -2421,7 +2459,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o40": {
    "id": "o40",
@@ -2439,7 +2478,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o41": {
    "id": "o41",
@@ -2457,7 +2497,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o42": {
    "id": "o42",
@@ -2475,7 +2516,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o43": {
    "id": "o43",
@@ -2493,7 +2535,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o44": {
    "id": "o44",
@@ -2511,7 +2554,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": true
   },
   "o45": {
    "id": "o45",
@@ -2529,7 +2573,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o46": {
    "id": "o46",
@@ -2547,7 +2592,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o47": {
    "id": "o47",
@@ -2565,7 +2611,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o48": {
    "id": "o48",
@@ -2583,7 +2630,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o49": {
    "id": "o49",
@@ -2601,7 +2649,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o50": {
    "id": "o50",
@@ -2619,7 +2668,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o51": {
    "id": "o51",
@@ -2637,7 +2687,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o52": {
    "id": "o52",
@@ -2655,7 +2706,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o53": {
    "id": "o53",
@@ -2675,7 +2727,8 @@
    ],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o54": {
    "id": "o54",
@@ -2693,7 +2746,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": true
   },
   "o55": {
    "id": "o55",
@@ -2711,7 +2765,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o56": {
    "id": "o56",
@@ -2731,7 +2786,8 @@
    ],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o57": {
    "id": "o57",
@@ -2749,7 +2805,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": true
   },
   "o58": {
    "id": "o58",
@@ -2767,7 +2824,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o59": {
    "id": "o59",
@@ -2785,7 +2843,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": "v",
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o60": {
    "id": "o60",
@@ -2803,7 +2862,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o61": {
    "id": "o61",
@@ -2821,7 +2881,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o62": {
    "id": "o62",
@@ -2839,7 +2900,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o63": {
    "id": "o63",
@@ -2857,7 +2919,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o64": {
    "id": "o64",
@@ -2877,7 +2940,8 @@
    ],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o65": {
    "id": "o65",
@@ -2895,7 +2959,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o66": {
    "id": "o66",
@@ -2913,7 +2978,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o67": {
    "id": "o67",
@@ -2931,7 +2997,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o68": {
    "id": "o68",
@@ -2949,7 +3016,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": "v",
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o69": {
    "id": "o69",
@@ -2967,7 +3035,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o70": {
    "id": "o70",
@@ -2985,7 +3054,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o71": {
    "id": "o71",
@@ -3003,7 +3073,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o72": {
    "id": "o72",
@@ -3021,7 +3092,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o73": {
    "id": "o73",
@@ -3039,7 +3111,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o74": {
    "id": "o74",
@@ -3059,7 +3132,8 @@
    ],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o75": {
    "id": "o75",
@@ -3077,7 +3151,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o76": {
    "id": "o76",
@@ -3095,7 +3170,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o77": {
    "id": "o77",
@@ -3115,7 +3191,8 @@
    ],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o78": {
    "id": "o78",
@@ -3133,7 +3210,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o79": {
    "id": "o79",
@@ -3153,7 +3231,8 @@
    ],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o80": {
    "id": "o80",
@@ -3171,7 +3250,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": true
   },
   "o81": {
    "id": "o81",
@@ -3189,7 +3269,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o82": {
    "id": "o82",
@@ -3207,7 +3288,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o83": {
    "id": "o83",
@@ -3225,7 +3307,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o84": {
    "id": "o84",
@@ -3243,7 +3326,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o85": {
    "id": "o85",
@@ -3263,7 +3347,8 @@
    ],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o86": {
    "id": "o86",
@@ -3281,7 +3366,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o87": {
    "id": "o87",
@@ -3299,7 +3385,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o88": {
    "id": "o88",
@@ -3319,7 +3406,8 @@
    ],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o89": {
    "id": "o89",
@@ -3337,7 +3425,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o90": {
    "id": "o90",
@@ -3355,7 +3444,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o91": {
    "id": "o91",
@@ -3373,7 +3463,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o92": {
    "id": "o92",
@@ -3391,7 +3482,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o93": {
    "id": "o93",
@@ -3409,7 +3501,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": "v",
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o94": {
    "id": "o94",
@@ -3427,7 +3520,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o95": {
    "id": "o95",
@@ -3445,7 +3539,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o96": {
    "id": "o96",
@@ -3463,7 +3558,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": "v",
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o97": {
    "id": "o97",
@@ -3481,7 +3577,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o98": {
    "id": "o98",
@@ -3499,7 +3596,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o99": {
    "id": "o99",
@@ -3517,7 +3615,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o100": {
    "id": "o100",
@@ -3535,7 +3634,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o101": {
    "id": "o101",
@@ -3553,7 +3653,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o102": {
    "id": "o102",
@@ -3571,7 +3672,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o103": {
    "id": "o103",
@@ -3589,7 +3691,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o104": {
    "id": "o104",
@@ -3609,7 +3712,8 @@
    ],
    "sup_parts": [],
    "arg": "\\varepsilon",
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o105": {
    "id": "o105",
@@ -3627,7 +3731,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o106": {
    "id": "o106",
@@ -3645,7 +3750,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o107": {
    "id": "o107",
@@ -3663,7 +3769,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o108": {
    "id": "o108",
@@ -3681,7 +3788,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o109": {
    "id": "o109",
@@ -3699,7 +3807,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o110": {
    "id": "o110",
@@ -3719,7 +3828,8 @@
    ],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o111": {
    "id": "o111",
@@ -3737,7 +3847,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o112": {
    "id": "o112",
@@ -3755,7 +3866,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o113": {
    "id": "o113",
@@ -3777,7 +3889,8 @@
     "t"
    ],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o114": {
    "id": "o114",
@@ -3795,7 +3908,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o115": {
    "id": "o115",
@@ -3813,7 +3927,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o116": {
    "id": "o116",
@@ -3831,7 +3946,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o117": {
    "id": "o117",
@@ -3849,7 +3965,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o118": {
    "id": "o118",
@@ -3867,7 +3984,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o119": {
    "id": "o119",
@@ -3887,7 +4005,8 @@
    ],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o120": {
    "id": "o120",
@@ -3905,7 +4024,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o121": {
    "id": "o121",
@@ -3923,7 +4043,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o122": {
    "id": "o122",
@@ -3941,7 +4062,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o123": {
    "id": "o123",
@@ -3959,7 +4081,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o124": {
    "id": "o124",
@@ -3977,7 +4100,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o125": {
    "id": "o125",
@@ -3995,7 +4119,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o126": {
    "id": "o126",
@@ -4015,7 +4140,8 @@
    ],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o127": {
    "id": "o127",
@@ -4033,7 +4159,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o128": {
    "id": "o128",
@@ -4053,7 +4180,8 @@
    ],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o129": {
    "id": "o129",
@@ -4071,7 +4199,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o130": {
    "id": "o130",
@@ -4089,7 +4218,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o131": {
    "id": "o131",
@@ -4107,7 +4237,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o132": {
    "id": "o132",
@@ -4127,7 +4258,8 @@
    ],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o133": {
    "id": "o133",
@@ -4145,7 +4277,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": true
   },
   "o134": {
    "id": "o134",
@@ -4163,7 +4296,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o135": {
    "id": "o135",
@@ -4181,7 +4315,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o136": {
    "id": "o136",
@@ -4199,7 +4334,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o137": {
    "id": "o137",
@@ -4217,7 +4353,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o138": {
    "id": "o138",
@@ -4235,7 +4372,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o139": {
    "id": "o139",
@@ -4253,7 +4391,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o140": {
    "id": "o140",
@@ -4273,7 +4412,8 @@
    ],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o141": {
    "id": "o141",
@@ -4291,7 +4431,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o142": {
    "id": "o142",
@@ -4309,7 +4450,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o143": {
    "id": "o143",
@@ -4327,7 +4469,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o144": {
    "id": "o144",
@@ -4345,7 +4488,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o145": {
    "id": "o145",
@@ -4363,7 +4507,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": "f",
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o146": {
    "id": "o146",
@@ -4381,7 +4526,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o147": {
    "id": "o147",
@@ -4399,7 +4545,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o148": {
    "id": "o148",
@@ -4420,7 +4567,8 @@
    ],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o149": {
    "id": "o149",
@@ -4438,7 +4586,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o150": {
    "id": "o150",
@@ -4456,7 +4605,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o151": {
    "id": "o151",
@@ -4476,7 +4626,8 @@
    ],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o152": {
    "id": "o152",
@@ -4494,7 +4645,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": true
   },
   "o153": {
    "id": "o153",
@@ -4515,7 +4667,8 @@
    ],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o154": {
    "id": "o154",
@@ -4533,7 +4686,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o155": {
    "id": "o155",
@@ -4551,7 +4705,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o156": {
    "id": "o156",
@@ -4569,7 +4724,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": "u",
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o157": {
    "id": "o157",
@@ -4587,7 +4743,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o158": {
    "id": "o158",
@@ -4605,7 +4762,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o159": {
    "id": "o159",
@@ -4623,7 +4781,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": "v",
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o160": {
    "id": "o160",
@@ -4641,7 +4800,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o161": {
    "id": "o161",
@@ -4659,7 +4819,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o162": {
    "id": "o162",
@@ -4677,7 +4838,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o163": {
    "id": "o163",
@@ -4697,7 +4859,8 @@
    ],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o164": {
    "id": "o164",
@@ -4715,7 +4878,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": true
   },
   "o165": {
    "id": "o165",
@@ -4733,7 +4897,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": "f",
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o166": {
    "id": "o166",
@@ -4751,7 +4916,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o167": {
    "id": "o167",
@@ -4771,7 +4937,8 @@
    ],
    "sup_parts": [],
    "arg": "f",
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o168": {
    "id": "o168",
@@ -4789,7 +4956,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": true
   },
   "o169": {
    "id": "o169",
@@ -4807,7 +4975,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o170": {
    "id": "o170",
@@ -4825,7 +4994,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o171": {
    "id": "o171",
@@ -4843,7 +5013,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o172": {
    "id": "o172",
@@ -4861,7 +5032,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o173": {
    "id": "o173",
@@ -4881,7 +5053,8 @@
    ],
    "sup_parts": [],
    "arg": "\\varepsilon",
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o174": {
    "id": "o174",
@@ -4899,7 +5072,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o175": {
    "id": "o175",
@@ -4917,7 +5091,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o176": {
    "id": "o176",
@@ -4935,7 +5110,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o177": {
    "id": "o177",
@@ -4953,7 +5129,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o178": {
    "id": "o178",
@@ -4971,7 +5148,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o179": {
    "id": "o179",
@@ -4989,7 +5167,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o180": {
    "id": "o180",
@@ -5009,7 +5188,8 @@
    ],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o181": {
    "id": "o181",
@@ -5027,7 +5207,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o182": {
    "id": "o182",
@@ -5045,7 +5226,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o183": {
    "id": "o183",
@@ -5063,7 +5245,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o184": {
    "id": "o184",
@@ -5083,7 +5266,8 @@
    ],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o185": {
    "id": "o185",
@@ -5101,7 +5285,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o186": {
    "id": "o186",
@@ -5119,7 +5304,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o187": {
    "id": "o187",
@@ -5137,7 +5323,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o188": {
    "id": "o188",
@@ -5155,7 +5342,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o189": {
    "id": "o189",
@@ -5175,7 +5363,8 @@
    ],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o190": {
    "id": "o190",
@@ -5193,7 +5382,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o191": {
    "id": "o191",
@@ -5211,7 +5401,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o192": {
    "id": "o192",
@@ -5229,7 +5420,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o193": {
    "id": "o193",
@@ -5247,7 +5439,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o194": {
    "id": "o194",
@@ -5267,7 +5460,8 @@
    ],
    "sup_parts": [],
    "arg": "\\varepsilon",
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o195": {
    "id": "o195",
@@ -5285,7 +5479,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o196": {
    "id": "o196",
@@ -5303,7 +5498,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o197": {
    "id": "o197",
@@ -5323,7 +5519,8 @@
    ],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o198": {
    "id": "o198",
@@ -5341,7 +5538,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": true
   },
   "o199": {
    "id": "o199",
@@ -5359,7 +5557,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o200": {
    "id": "o200",
@@ -5377,7 +5576,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o201": {
    "id": "o201",
@@ -5395,7 +5595,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   },
   "o202": {
    "id": "o202",
@@ -5413,7 +5614,8 @@
    "sub_parts": [],
    "sup_parts": [],
    "arg": null,
-   "decorates": null
+   "decorates": null,
+   "bare_arg": false
   }
  },
  "subexprs": {
@@ -5853,8 +6055,8 @@
     "\\pi",
     "V",
     "E",
-    "P",
     "u",
+    "P",
     "d",
     "t"
    ],
@@ -5907,9 +6109,9 @@
     "G",
     "n",
     "d",
+    "\\mu",
     "\\mathrm{TV}",
-    "\\nu",
-    "\\mu"
+    "\\nu"
    ],
    "collisions": [],
    "flags": [],
@@ -5950,12 +6152,12 @@
     }
    ],
    "cooccurs": [
-    "d",
     "v",
+    "d",
     "V",
     "G",
-    "P",
     "u",
+    "P",
     "\\pi"
    ],
    "collisions": [
@@ -6018,9 +6220,9 @@
    "cooccurs": [
     "V",
     "\\lambda",
-    "t",
-    "\\varepsilon",
     "\\mathrm{mix}",
+    "\\varepsilon",
+    "t",
     "X"
    ],
    "collisions": [],
@@ -6064,8 +6266,8 @@
     "E",
     "n",
     "\\pi",
-    "\\mathrm{TV}",
-    "\\nu"
+    "\\mu",
+    "\\mathrm{TV}"
    ],
    "collisions": [],
    "flags": [],
@@ -6188,8 +6390,8 @@
    "cooccurs": [
     "v",
     "E",
-    "P",
     "u",
+    "P",
     "\\pi",
     "V"
    ],
@@ -6424,10 +6626,10 @@
     "d",
     "E",
     "V",
-    "P",
     "u",
-    "\\mathrm{TV}",
-    "\\nu"
+    "P",
+    "\\mu",
+    "\\mathrm{TV}"
    ],
    "collisions": [],
    "flags": [],
@@ -6481,8 +6683,8 @@
     "v",
     "P",
     "\\varepsilon",
-    "\\mathrm{TV}",
     "\\mathrm{mix}",
+    "\\mathrm{TV}",
     "\\pi"
    ],
    "collisions": [],
@@ -6621,10 +6823,10 @@
    "cooccurs": [
     "v",
     "P",
-    "t",
     "\\varepsilon",
     "\\mathrm{mix}",
     "u",
+    "t",
     "\\mathcal{E}",
     "f"
    ],
@@ -6667,10 +6869,10 @@
     "V",
     "d",
     "E",
+    "\\mu",
     "\\mathrm{TV}",
     "\\nu",
-    "\\mu",
-    "P"
+    "\\mathcal{E}"
    ],
    "collisions": [],
    "flags": [],
@@ -6709,13 +6911,13 @@
    "definitions": [],
    "cooccurs": [
     "\\pi",
-    "t",
     "\\varepsilon",
     "\\mathrm{mix}",
+    "t",
     "\\gamma",
     "v",
-    "\\mathrm{TV}",
-    "u"
+    "u",
+    "\\mathrm{TV}"
    ],
    "collisions": [],
    "flags": [],
@@ -6749,12 +6951,12 @@
    "cooccurs": [
     "\\mathrm{TV}",
     "V",
-    "\\nu",
-    "\\mu",
     "v",
-    "t",
+    "\\mu",
+    "\\nu",
     "\\varepsilon",
-    "\\mathrm{mix}"
+    "\\mathrm{mix}",
+    "u"
    ],
    "collisions": [],
    "flags": [],
@@ -6793,9 +6995,9 @@
    ],
    "cooccurs": [
     "V",
+    "v",
     "\\mathrm{TV}",
-    "\\nu",
-    "v"
+    "\\nu"
    ],
    "collisions": [],
    "flags": [],
@@ -6834,12 +7036,12 @@
    "cooccurs": [
     "\\pi",
     "\\lambda",
-    "\\mathrm{TV}",
     "v",
-    "t",
+    "\\mathrm{TV}",
     "\\varepsilon",
     "\\mathrm{mix}",
-    "u"
+    "u",
+    "t"
    ],
    "collisions": [],
    "flags": [],
@@ -6878,9 +7080,9 @@
    ],
    "cooccurs": [
     "V",
-    "\\mathrm{TV}",
+    "v",
     "\\mu",
-    "v"
+    "\\mathrm{TV}"
    ],
    "collisions": [],
    "flags": [],
@@ -6912,13 +7114,13 @@
    "definitions": [],
    "cooccurs": [
     "V",
-    "\\nu",
-    "\\mu",
     "v",
-    "t",
+    "\\mu",
+    "\\nu",
     "\\varepsilon",
     "\\mathrm{mix}",
-    "u"
+    "u",
+    "t"
    ],
    "collisions": [],
    "flags": [
@@ -6962,11 +7164,11 @@
     }
    ],
    "cooccurs": [
-    "t",
     "\\mathrm{mix}",
+    "t",
     "\\pi",
-    "\\mathrm{TV}",
     "u",
+    "\\mathrm{TV}",
     "p",
     "\\lambda",
     "\\gamma"
@@ -7002,11 +7204,11 @@
    "decorates": null,
    "definitions": [],
    "cooccurs": [
-    "t",
     "\\varepsilon",
+    "t",
     "\\pi",
-    "\\mathrm{TV}",
     "u",
+    "\\mathrm{TV}",
     "p",
     "\\lambda",
     "\\gamma"
@@ -7041,11 +7243,11 @@
    "decorates": null,
    "definitions": [],
    "cooccurs": [
-    "t",
     "\\varepsilon",
-    "\\mathrm{TV}",
     "\\mathrm{mix}",
     "u",
+    "t",
+    "\\mathrm{TV}",
     "p",
     "\\pi"
    ],
@@ -7077,11 +7279,11 @@
    "decorates": null,
    "definitions": [],
    "cooccurs": [
-    "t",
     "\\varepsilon",
-    "\\mathrm{TV}",
     "\\mathrm{mix}",
     "u",
+    "t",
+    "\\mathrm{TV}",
     "p",
     "\\pi"
    ],
@@ -7115,12 +7317,12 @@
    "decorates": null,
    "definitions": [],
    "cooccurs": [
-    "t",
     "\\varepsilon",
     "\\mathrm{mix}",
+    "t",
     "\\pi",
-    "\\mathrm{TV}",
     "u",
+    "\\mathrm{TV}",
     "p",
     "\\lambda"
    ],
@@ -7159,9 +7361,9 @@
    "cooccurs": [
     "\\gamma",
     "n",
-    "t",
     "\\varepsilon",
     "\\mathrm{mix}",
+    "t",
     "\\pi"
    ],
    "collisions": [],
@@ -7194,8 +7396,8 @@
    "decorates": null,
    "definitions": [],
    "cooccurs": [
-    "\\lambda",
-    "n"
+    "n",
+    "\\lambda"
    ],
    "collisions": [],
    "flags": [],
@@ -7229,9 +7431,9 @@
    "cooccurs": [
     "n",
     "\\lambda",
-    "t",
+    "\\mathrm{mix}",
     "\\varepsilon",
-    "\\mathrm{mix}"
+    "t"
    ],
    "collisions": [],
    "flags": [],
@@ -7261,8 +7463,8 @@
    "decorates": null,
    "definitions": [],
    "cooccurs": [
-    "\\lambda",
-    "n"
+    "n",
+    "\\lambda"
    ],
    "collisions": [],
    "flags": [],
@@ -7324,12 +7526,12 @@
    "cooccurs": [
     "\\lambda",
     "\\pi",
-    "\\operatorname{Var}",
     "\\mathcal{E}",
+    "\\operatorname{Var}",
     "f",
-    "t",
     "\\varepsilon",
-    "\\mathrm{mix}"
+    "\\mathrm{mix}",
+    "t"
    ],
    "collisions": [],
    "flags": [],
@@ -7373,9 +7575,9 @@
     "\\mathcal{E}",
     "\\pi",
     "V",
-    "P",
     "u",
     "v",
+    "P",
     "\\operatorname{Var}",
     "\\gamma"
    ],
@@ -7479,9 +7681,9 @@
    "cooccurs": [
     "f",
     "\\pi",
-    "P",
     "u",
     "v",
+    "P",
     "\\operatorname{Var}",
     "\\gamma"
    ],
@@ -7518,8 +7720,8 @@
    "definitions": [],
    "cooccurs": [
     "\\mathcal{E}",
-    "f",
     "\\gamma",
+    "f",
     "\\pi"
    ],
    "collisions": [],
@@ -7552,10 +7754,10 @@
    "decorates": null,
    "definitions": [],
    "cooccurs": [
-    "\\lambda",
-    "t",
     "\\varepsilon",
+    "\\lambda",
     "\\mathrm{mix}",
+    "t",
     "\\gamma",
     "\\pi"
    ],
@@ -7587,10 +7789,10 @@
    "decorates": null,
    "definitions": [],
    "cooccurs": [
-    "\\lambda",
-    "t",
     "\\varepsilon",
+    "\\lambda",
     "\\mathrm{mix}",
+    "t",
     "\\gamma",
     "\\pi"
    ],

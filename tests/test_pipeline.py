@@ -1,0 +1,132 @@
+"""End-to-end texmine pipeline on a small synthetic document, with hand-written results."""
+
+import json
+import os
+import re
+import shutil
+
+import pytest
+
+from texmine.catalog import scan
+from texmine.merge import merge
+from texmine.plan import plan, render_prompt
+from texmine.render import annotate_tex, fill_template, render, strip_annotations
+from texmine.symbols import mine
+from texmine.texparse import parse
+
+DOC = r"""---
+title: Tiny
+---
+
+## Setup
+
+Let $G = (V, E)$ be a graph and let $p^{(t)}_{uv}$ denote the probability of going from $u$ to $v$ in $t$ steps.
+
+$$
+\pi P = \pi
+$$
+
+where $\pi$ is the stationary distribution and $P$ the transition matrix. Note $\frac ab$ and $x_i^2$.
+"""
+
+
+@pytest.fixture()
+def wd(tmp_path):
+    p = tmp_path / "tiny.md"
+    p.write_text(DOC)
+    cat, wd = scan(str(p))
+    return str(p), wd, cat
+
+
+def _write(wd, jid, obj):
+    with open(os.path.join(wd, "results", f"{jid}.json"), "w") as fh:
+        json.dump(obj, fh)
+
+
+def test_plan_is_deterministic(wd, tmp_path):
+    path, w, cat = wd
+    j1 = [(j["id"], j["hash"]) for j in plan(cat, w)]
+    j2 = [(j["id"], j["hash"]) for j in plan(cat, w)]
+    assert j1 == j2 and j1
+
+
+def test_merge_validates_and_render_roundtrips(wd):
+    path, w, cat = wd
+    jobs = plan(cat, w, stages=(1,))
+    items = []
+    for j in jobs:
+        out = {"job": j["id"], "items": []}
+        for it in j["items"]:
+            sense = {"gloss": f"gloss of {it['key']}", "intent": "matters", "scope": "all", "defined_at": None}
+            if it["key"] == "p":
+                sense["template"] = "probability from {sub.0} to {sub.1} in {sup.0} steps"
+            out["items"].append({"key": it["key"], "senses": [sense], "confidence": "high"})
+            items.append(it["key"])
+        _write(w, j["id"], out)
+    gl, rep = merge(cat, w)
+    assert rep.ok(), rep.errors
+    assert "p" in gl["families"]
+    # stage 2
+    jobs2 = plan(cat, w, stages=(2,))
+    assert jobs2, "display equation should get a stage-2 job"
+    prompt = render_prompt(cat, jobs2[0], gl)
+    assert "symbol_glosses" in prompt
+    for j in jobs2:
+        _write(w, j["id"], {"job": j["id"], "items": [{"span": it["span"], "gloss": "says something",
+                                                       "intent": "why", "subexpressions": {}} for it in j["items"]]})
+    gl, rep = merge(cat, w)
+    assert rep.ok(), rep.errors
+    r = render(path, w, out=path + ".out.md", display=("tooltip", "legend"))
+    text = r["text"]
+    assert "\\htmlData{tm-o=" in text and "\\htmlData{tm-e=" in text
+    assert strip_annotations(text).rstrip("\n") == DOC.rstrip("\n")
+    payload = r["payload"]
+    filled = [o[2] for o in payload["o"].values() if o[3].startswith("p_")]
+    assert filled == ["probability from $u$ to $v$ in $t$ steps"]
+
+
+def test_merge_rejects_bad_results(wd):
+    path, w, cat = wd
+    jobs = plan(cat, w, stages=(1,))
+    j = jobs[0]
+    bad = {"job": j["id"], "items": [{"key": "nope", "senses": []},
+                                     {"key": j["items"][0]["key"], "senses": [{"gloss": "x" * 500, "intent": "$\\frac{$"}]}]}
+    _write(w, j["id"], bad)
+    gl, rep = merge(cat, w)
+    fields = {(e["item"], e["field"].split("[")[0]) for e in rep.errors}
+    assert ("nope", "key") in fields
+    assert any(f[1] == "senses" for f in fields)
+    assert j["items"][0]["key"] not in gl["families"]  # invalid item not merged
+
+
+def test_bare_args_are_braced():
+    tex = r"\frac ab + x_i^2"
+    o, x = mine("s1", tex, parse(tex), [0], [0])
+    new, wrapped = annotate_tex(tex, [vars(q) for q in o], [], "s1", eq_marker=True, glossed_subs=set())
+    assert new.startswith(r"\htmlData{tm-e=s1}{}\frac {\htmlData{tm-o=")
+    assert re.search(r"\\htmlData\{tm-o=o\d+\}\{x_i\^2\}", new)
+    assert strip_annotations(new) == tex
+    parse(new)  # still valid TeX for our parser
+
+
+def test_alignment_never_crossed():
+    tex = r"\begin{aligned} a &= (b, c) \\ d &= e \end{aligned}"
+    o, x = mine("s1", tex, parse(tex), [0], [0])
+    new, _ = annotate_tex(tex, [vars(q) for q in o], [vars(q) for q in x], "s1", eq_marker=False,
+                          glossed_subs={q.id for q in x})
+    parse(new)
+    assert strip_annotations(new) == tex
+
+
+def test_fill_template_missing_slot():
+    assert fill_template("from {sub.0} to {sub.1}", {"sub_parts": ["u"]}) is None
+    assert fill_template("at {sup}", {"sup": "(t+1)"}) == "at $t+1$"
+
+
+@pytest.mark.skipif(not shutil.which("node") or not os.path.isdir(
+    os.path.join(os.path.dirname(__file__), "..", "js", "node_modules", "katex")), reason="needs node + katex")
+def test_verify_katex(wd):
+    from texmine.verify import verify
+    path, w, cat = wd
+    test_merge_validates_and_render_roundtrips(wd)
+    assert verify(path, w, annotated=path + ".out.md", pixels=False) == 0

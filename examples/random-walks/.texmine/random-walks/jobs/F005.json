@@ -1,0 +1,152 @@
+{
+ "id": "F005",
+ "stage": 1,
+ "kind": "families",
+ "isolated": false,
+ "section": 4,
+ "items": [
+  {
+   "key": "\\lambda",
+   "category": "identifier",
+   "occurrences": 5,
+   "variants": [
+    "\\lambda_{2}",
+    "\\lambda_{1}",
+    "\\lambda_{n}"
+   ],
+   "sections": [
+    "§4 4. The spectral gap",
+    "§5 5. The bound"
+   ],
+   "definitions": [],
+   "contexts": [
+    "[s34 · §4 4. The spectral gap] The matrix $P$ is reversible with respect to $\\pi$, so its eigenvalues are real and can be ordered $1 = \\lambda_1 > \\lambda_2 \\ge \\cdots \\ge \\lambda_n \\ge -1$.",
+    "[s43 · §5 5. The bound] Combining the spectral decomposition of $P$ with Cauchy–Schwarz gives the standard estimate $\\begin{aligned} t_{\\mathrm{mix}}(\\varepsilon) &\\le \\frac{1}{\\gamma} \\log \\frac{1}{\\varepsilon \\, \\pi_{\\min}} \\\\ &= \\frac{1}{1 - \\lambda_2} \\left( \\log \\frac{1}{\\varepsilon} + \\log \\frac{1}{\\pi_{\\min}} \\right). \\end{aligned}$",
+    "[s36 · §4 4. The spectral gap] The spectral gap is $\\gamma = 1 - \\lambda_2$."
+   ],
+   "appears_with": [
+    "\\gamma",
+    "n",
+    "\\varepsilon",
+    "\\mathrm{mix}",
+    "t",
+    "\\pi"
+   ],
+   "flags": [
+    "no-definition-found"
+   ]
+  },
+  {
+   "key": "\\gamma",
+   "category": "identifier",
+   "occurrences": 5,
+   "variants": [
+    "\\gamma"
+   ],
+   "sections": [
+    "§4 4. The spectral gap",
+    "§5 5. The bound"
+   ],
+   "definitions": [
+    "[s36 · §4 4. The spectral gap · math=] The spectral gap is $\\gamma = 1 - \\lambda_2$.",
+    "[s39 · §4 4. The spectral gap · math=] and the gap has the variational characterisation $\\gamma = \\min_f \\mathcal{E}(f) / \\operatorname{Var}_\\pi(f)$ over non-constant $f$.",
+    "[s49 · §5 5. The bound · appositive-before] A large gap $\\gamma$ means fast forgetting; a bottleneck forces $\\gamma$ to be small."
+   ],
+   "contexts": [
+    "[s43 · §5 5. The bound] Combining the spectral decomposition of $P$ with Cauchy–Schwarz gives the standard estimate $\\begin{aligned} t_{\\mathrm{mix}}(\\varepsilon) &\\le \\frac{1}{\\gamma} \\log \\frac{1}{\\varepsilon \\, \\pi_{\\min}} \\\\ &= \\frac{1}{1 - \\lambda_2} \\left( \\log \\frac{1}{\\varepsilon} + \\log \\frac{1}{\\pi_{\\min}} \\right). \\end{aligned}$"
+   ],
+   "appears_with": [
+    "\\lambda",
+    "\\pi",
+    "\\mathcal{E}",
+    "\\operatorname{Var}",
+    "f",
+    "\\varepsilon"
+   ]
+  },
+  {
+   "key": "f",
+   "category": "identifier",
+   "occurrences": 9,
+   "variants": [
+    "f"
+   ],
+   "sections": [
+    "§4 4. The spectral gap"
+   ],
+   "definitions": [
+    "[s37 · §4 4. The spectral gap · math:] The Dirichlet energy of a function $f : V \\to \\mathbb{R}$ is"
+   ],
+   "contexts": [
+    "[s38 · §4 4. The spectral gap] The Dirichlet energy of a function $f : V \\to \\mathbb{R}$ is $\\mathcal{E}(f) = \\frac{1}{2} \\sum_{u, v} \\pi_u P_{uv} \\bigl( f(u) - f(v) \\bigr)^2 ,$",
+    "[s39 · §4 4. The spectral gap] and the gap has the variational characterisation $\\gamma = \\min_f \\mathcal{E}(f) / \\operatorname{Var}_\\pi(f)$ over non-constant $f$.",
+    "[s41 · §4 4. The spectral gap] Small energy means $f$ varies little across edges: a bottleneck."
+   ],
+   "appears_with": [
+    "\\mathcal{E}",
+    "\\pi",
+    "V",
+    "u",
+    "v",
+    "P"
+   ]
+  },
+  {
+   "key": "\\mathcal{E}",
+   "category": "identifier",
+   "occurrences": 2,
+   "variants": [
+    "\\mathcal{E}"
+   ],
+   "sections": [
+    "§4 4. The spectral gap"
+   ],
+   "definitions": [
+    "[s38 · §4 4. The spectral gap · math=] The Dirichlet energy of a function $f : V \\to \\mathbb{R}$ is $\\mathcal{E}(f) = \\frac{1}{2} \\sum_{u, v} \\pi_u P_{uv} \\bigl( f(u) - f(v) \\bigr)^2 ,$"
+   ],
+   "contexts": [
+    "[s39 · §4 4. The spectral gap] and the gap has the variational characterisation $\\gamma = \\min_f \\mathcal{E}(f) / \\operatorname{Var}_\\pi(f)$ over non-constant $f$."
+   ],
+   "appears_with": [
+    "f",
+    "\\pi",
+    "u",
+    "v",
+    "P",
+    "\\operatorname{Var}"
+   ],
+   "same_letter_other_fonts": [
+    "E"
+   ],
+   "flags": [
+    "font-collision"
+   ]
+  },
+  {
+   "key": "\\operatorname{Var}",
+   "category": "name",
+   "occurrences": 1,
+   "variants": [
+    "\\operatorname{Var}_{\\pi}"
+   ],
+   "sections": [
+    "§4 4. The spectral gap"
+   ],
+   "definitions": [],
+   "contexts": [
+    "[s39 · §4 4. The spectral gap] and the gap has the variational characterisation $\\gamma = \\min_f \\mathcal{E}(f) / \\operatorname{Var}_\\pi(f)$ over non-constant $f$."
+   ],
+   "appears_with": [
+    "\\mathcal{E}",
+    "\\gamma",
+    "f",
+    "\\pi"
+   ],
+   "flags": [
+    "no-definition-found"
+   ]
+  }
+ ],
+ "prompt_version": "1",
+ "hash": "754a0fe9915c"
+}

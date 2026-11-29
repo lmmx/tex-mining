@@ -1,0 +1,13 @@
+{
+ "line": "skill-cold-start",
+ "state": "held",
+ "by": "claude-code",
+ "instance": "86f1e1f7",
+ "session": "249382",
+ "since": "2026-11-29T23:01Z",
+ "until": "2026-11-30T00:01Z",
+ "branch": "work/skill-cold-start",
+ "paths": [
+  "skills/"
+ ]
+}

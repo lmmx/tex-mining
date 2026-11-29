@@ -1,0 +1,13 @@
+{
+ "tag": "20261129T145027Z-aa5787",
+ "mode": "swarm",
+ "state": "launching",
+ "start": "2026-11-29T14:50Z",
+ "target": 6,
+ "custody_deadline": "2026-11-29T16:50Z",
+ "started": null,
+ "archived": null,
+ "unarchived": null,
+ "refused": null,
+ "reason": ""
+}

@@ -1,6 +1,6 @@
 {
  "line": "worked-example",
- "state": "held",
+ "state": "released",
  "by": "claude-code",
  "instance": "e63a3739",
  "session": "5793f0",
@@ -9,5 +9,6 @@
  "branch": "work/worked-example",
  "paths": [
   "examples/random-walks/"
- ]
+ ],
+ "released": "2026-11-29T14:54Z"
 }

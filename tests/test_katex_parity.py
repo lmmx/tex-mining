@@ -82,10 +82,25 @@ def test_leading_marker_is_invisible_outside_numbered_environments():
 
 
 @pytest.mark.skipif(not _can_run(), reason="needs node + katex + playwright chromium")
-@pytest.mark.xfail(strict=True, reason="render.annotate_tex puts the tm-e marker before \\begin{equation|align|"
-                   "gather|alignat}, which widens the render; fix in render.py (render-texmine paths)")
 def test_engine_marker_is_invisible_in_numbered_environments():
+    """The engine places the marker after \\begin{env}{args} (render.annotate_tex)."""
     from texmine.render import annotate_tex
 
-    pairs = [(n, t, annotate_tex(t, [], [], "s1", eq_marker=True, glossed_subs=set())[0]) for n, t in NUMBERED]
+    pairs = [(n, t, annotate_tex(t, [], [], "s1", eq_marker=True, glossed_subs=set())[0])
+             for n, t in NUMBERED + UNAFFECTED]
     assert not _parity(pairs)
+
+
+@pytest.mark.skipif(not _can_run(), reason="needs node + katex + playwright chromium")
+@pytest.mark.xfail(strict=True, reason="KaTeX 0.16.22 multline: any \\htmlData inside it (marker anywhere, or a "
+                   "plain symbol wrap) changes the layout width (352px -> 536px); no placement found yet")
+def test_wrappers_are_invisible_in_multline():
+    t = r"\begin{multline} a + b \\ = c \end{multline}"
+    pairs = [("marker", t, annotate_tex_marker(t)), ("symbol", t, t.replace(" a ", r" \htmlData{tm-o=o1}{a} "))]
+    assert not _parity(pairs)
+
+
+def annotate_tex_marker(t: str) -> str:
+    from texmine.render import annotate_tex
+
+    return annotate_tex(t, [], [], "s1", eq_marker=True, glossed_subs=set())[0]

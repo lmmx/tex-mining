@@ -5,7 +5,10 @@
  *    with a breadcrumb of enclosing levels (symbol › sub-expression › equation); click pins.
  *  - keyboard: equations are focusable (KaTeX's HTML layer is aria-hidden, so the symbols
  *    themselves must not be). With an equation focused: ←/→ step through its symbols,
- *    ↑ goes out one level, ↓ goes in, Esc closes. The tooltip is an aria-live region.
+ *    ↑ goes out one level, ↓ goes in, Esc closes. Each equation is a named role="group"; the
+ *    tooltip is a plain popup (it holds buttons, so it is not role="tooltip") that the focused
+ *    equation points to with aria-describedby; arrow-key moves are announced as plain text
+ *    through a separate visually hidden role="status" region.
  *  - display modes (payload.display): tooltip, margin (equation glosses as sidenotes),
  *    legend ("where x is …" under display equations), nomenclature (table of symbols).
  * Gloss text may contain $…$; it is rendered with window.katex when present.
@@ -57,6 +60,7 @@
     c.classList.add("tm-eq");
     c.setAttribute("data-tm-eq", id);
     c.setAttribute("tabindex", "0");
+    c.setAttribute("role", "group");
     c.setAttribute("aria-label", "Equation. " + (D.e[id].g || "").replace(/\$/g, "") + " Use arrow keys to explore its symbols.");
     eqById[id] = c;
   });
@@ -64,7 +68,13 @@
   document.querySelectorAll("[data-tm-o]").forEach(function (n) {
     n.classList.add("tm-sym");
     var c = n.closest(".katex-display") || n.closest(".katex");
-    if (c && !c.hasAttribute("tabindex")) { c.setAttribute("tabindex", "0"); c.classList.add("tm-eq"); }
+    if (c && !c.hasAttribute("tabindex")) {
+      c.setAttribute("tabindex", "0");
+      c.classList.add("tm-eq");
+      c.setAttribute("role", "group");
+      c.setAttribute("aria-label", (c.classList.contains("katex-display") ? "Equation" : "Expression") +
+        ". Use arrow keys to explore its symbols.");
+    }
   });
   document.querySelectorAll("[data-tm-x]").forEach(function (n) { n.classList.add("tm-sub"); });
 
@@ -102,10 +112,21 @@
   // ---------------------------------------------------------------- tooltip
   var tip = document.createElement("div");
   tip.className = "tm-tip";
-  tip.setAttribute("role", "tooltip");
-  tip.setAttribute("aria-live", "polite");
+  tip.id = "tm-tip";
   tip.hidden = true;
   document.body.appendChild(tip);
+  var live = document.createElement("div"); // announcements for keyboard moves within an equation
+  live.className = "tm-sr";
+  live.setAttribute("role", "status");
+  document.body.appendChild(live);
+  function spoken() { // the tooltip as plain text: no crumbs, no TeX source, no aria-hidden layer
+    var c = tip.cloneNode(true);
+    c.querySelectorAll('nav, annotation, [aria-hidden="true"], .tm-meta a').forEach(function (x) { x.remove(); });
+    return Array.prototype.map.call(c.querySelectorAll(".tm-head > span, p"), function (x) {
+      return x.textContent.replace(/\s+/g, " ").trim();
+    }).filter(Boolean).join(". ");
+  }
+  function announce() { live.textContent = ""; live.textContent = spoken(); }
   var current = null, pinned = false, levels = [], li = 0;
 
   function clearSameFam() {
@@ -159,6 +180,11 @@
     }
     tip.innerHTML = h;
     tip.hidden = false;
+    var owner = node.closest(".tm-eq,.tm-mention"), prev = document.querySelector('[aria-describedby="tm-tip"]');
+    if (prev && prev !== owner) prev.removeAttribute("aria-describedby");
+    // an equation's own gloss is already its accessible name; describe only what differs from it
+    if (owner && !(node === owner && owner.hasAttribute("data-tm-eq"))) owner.setAttribute("aria-describedby", "tm-tip");
+    else if (owner) owner.removeAttribute("aria-describedby");
     place(node);
   }
   function place(node) {
@@ -172,6 +198,8 @@
   }
   function hide() {
     tip.hidden = true;
+    var owner = document.querySelector('[aria-describedby="tm-tip"]');
+    if (owner) owner.removeAttribute("aria-describedby");
     pinned = false;
     if (current) current.classList.remove("tm-active");
     clearSameFam();
@@ -205,7 +233,10 @@
     });
     document.addEventListener("focusin", function (ev) {
       var n = ev.target.closest && ev.target.closest(".tm-eq,.tm-mention");
-      if (n) show(n);
+      if (!n) return;
+      pinned = false; // a new focus target replaces whatever was pinned, even if it has no gloss
+      show(n);
+      if (tip.hidden || !n.contains(current)) hide();
     });
     document.addEventListener("keydown", function (ev) {
       if (ev.key === "Escape") { hide(); return; }
@@ -218,11 +249,11 @@
       if (ev.key === "ArrowRight" || ev.key === "ArrowLeft") {
         ev.preventDefault();
         i = ev.key === "ArrowRight" ? (i + 1) % syms.length : (i <= 0 ? syms.length - 1 : i - 1);
-        pinned = true; show(syms[i]);
+        pinned = true; show(syms[i]); announce();
       } else if (ev.key === "ArrowUp" && levels.length && li + 1 < levels.length) {
-        ev.preventDefault(); pinned = true; show(levels[li + 1], levels);
+        ev.preventDefault(); pinned = true; show(levels[li + 1], levels); announce();
       } else if (ev.key === "ArrowDown" && levels.length && li > 0) {
-        ev.preventDefault(); pinned = true; show(levels[li - 1], levels);
+        ev.preventDefault(); pinned = true; show(levels[li - 1], levels); announce();
       }
     });
     window.addEventListener("resize", function () { if (current && !tip.hidden) place(current); });

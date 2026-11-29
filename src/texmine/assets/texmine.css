@@ -47,6 +47,7 @@
   font: 0.9rem/1.45 var(--tm-font); text-align: left;
 }
 .tm-tip[hidden] { display: none; }
+.tm-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 .tm-tip p { margin: 0.25rem 0 0; }
 .tm-head { display: flex; align-items: baseline; gap: 0.5rem; }
 .tm-sym-tex { font-size: 1.15em; }

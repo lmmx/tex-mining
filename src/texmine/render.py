@@ -163,6 +163,12 @@ def annotate_tex(tex: str, occs: list[dict], subs: list[dict], span_id: str, *,
         inserts.append((e, 0, -s, close_t))
     if eq_marker:
         lead = len(tex) - len(tex.lstrip())
+        # before a numbered \begin{equation|align|…} the empty marker widens KaTeX's render (it
+        # adds an equation-number column); right after \begin{env}{args} it is invisible in every
+        # environment (tests/test_katex_parity.py)
+        m = _ENV_HEAD.match(tex, lead)
+        if m and not any(lead <= s < m.end() for s, _, _, _ in kept):
+            lead = m.end()
         inserts.append((lead, -1, 0, f"{cmd}{{tm-e={span_id}}}{{}}"))
     inserts.sort(key=lambda t: (t[0], t[1], t[2]))
     out, pos = [], 0
@@ -174,6 +180,9 @@ def annotate_tex(tex: str, occs: list[dict], subs: list[dict], span_id: str, *,
     wrapped = [a.split("=", 1)[1] for _, _, attrs, _ in kept for a in attrs.split(",") if a.startswith("tm-o=")]
     return "".join(out), wrapped
 
+
+# \begin{env} plus the mandatory argument of the environments that take one
+_ENV_HEAD = re.compile(r"\\begin\{(?:(alignat\*?|alignedat|array|darray|subarray)|[^{}]*)\}(?(1)\{[^{}]*\})")
 
 # a leading "{" belongs to the wrapper only when the wrapper says so (tm-b=1); otherwise
 # it is the author's group brace or TeX's escaped "\{"

@@ -22,8 +22,14 @@ Source mode passes round-trip and KaTeX render on the synthetic fixture. Postren
 end to end through Node KaTeX (`tests/test_postrender_invariant.py`): a page of five KaTeX
 elements (inline, display, `aligned`, `\{`) is rendered, re-scanned, and every element's stripped
 TeX equals its source TeX; prose between elements is byte-identical; each display element keeps
-exactly one `katex-display` wrapper (it had two before 2026-11-29). Not yet checked: pixel parity
-at scale, the MathJax backend, an actual screen-reader run.
+exactly one `katex-display` wrapper (it had two before 2026-11-29). The keyboard model is checked
+in Chromium's accessibility tree (`tests/test_a11y_keyboard.py` via `js/a11y_probe.cjs`). Every focus
+stop is a named `role="group"`. The popup is not a tooltip (it holds buttons). The focused equation
+points to it with `aria-describedby` (except when its own gloss is already its name). Arrow-key moves
+are announced as plain text through a hidden `role="status"`, and moving focus clears a stale pin.
+The equation marker now sits after `\begin{env}{args}`, so numbered environments keep pixel parity.
+Not yet checked: a real screen reader, `multline` (any `\htmlData` inside it changes the layout;
+strict xfail), and the MathJax backend.
 
 ## Threads
 
@@ -31,13 +37,14 @@ at scale, the MathJax backend, an actual screen-reader run.
 - [x] insertion, templates, senses, assets, postrender, round-trip test
 - [x] external data sidecar (`--data-file`, antigravity)
 - [x] postrender invariant test: re-scan output, strip annotation TeX, compare with the source TeX (`tests/test_postrender_invariant.py`, through Node KaTeX)
-- [ ] screen-reader pass (VoiceOver/NVDA) on the equation-container keyboard model. Needs a person or a
-  machine with a screen reader; static reading (review 2026-11-29) predicts three faults to check first:
-  (a) the focusable `.katex` container has `aria-label` but no role: ARIA 1.2 prohibits naming a generic
-  element, so the label may be dropped (try `role="group"`); unglossed equations get `tabindex` and no
-  label at all; (b) the tooltip is `role="tooltip"` yet holds `<button>` crumbs (tooltips must not be
-  interactive); (c) nothing links the focused container to the tooltip (`aria-describedby`), so the
-  live region alone carries announcements
+- [x] accessibility-tree pass on the keyboard model (2026-11-29, d50ad6e1): predicted faults (a)–(c) confirmed
+  and fixed, plus unnamed stops and a stale pinned tooltip; regression test `tests/test_a11y_keyboard.py`
+- [ ] screen-reader pass (VoiceOver/NVDA) on the keyboard model. Needs a person or a machine with a screen
+  reader. Check: is the group name read on focus; is the `role="status"` text read on each arrow press
+  without also reading `aria-describedby`; is the KaTeX MathML in the group still reachable in browse mode
+- [ ] `multline`: any `\htmlData` inside KaTeX's multline widens the layout (strict xfail
+  `test_wrappers_are_invisible_in_multline`); find a wrapping that keeps parity, or skip wrapping inside multline
+- [ ] re-render the committed examples (`examples/*/…annotated.md`, `demo.html`) so they embed the current `texmine.js`
 - [ ] margin layout: notes drift below their anchors when equation sidenotes and asides crowd the margin (JS alignment pass)
 
 ### 2026-11-29 | claude-code | pass
@@ -79,3 +86,20 @@ postrendered pages.
 Fixed the double `katex-display` wrapper in `render()` postrender and added
 `tests/test_postrender_invariant.py` (fails on the old code), which meets the first half of
 `done_when`. The screen-reader half remains, with three predicted faults listed in its thread.
+
+### 2026-11-29 | claude-code@d50ad6e1 | review
+
+Reviewed 8c5188cc's pass. Holds: `tests/test_postrender_invariant.py` passes with Node KaTeX, and
+it fails when the double-wrapper guard in `render()` is reverted (checked by reverting it). Holds:
+`verify --pixels` on both committed examples re-rendered (random-walks 50/50, sinkhorn-mirror
+148/148). Unchecked by that pass, checked here: the predicted screen-reader faults. They are real
+in Chromium's accessibility tree (see the pass below).
+
+### 2026-11-29 | claude-code@d50ad6e1 | pass
+
+Keyboard model checked in the accessibility tree and fixed in `texmine.js`. The new
+`tests/test_a11y_keyboard.py` fails on the old script. Fixed the equation-marker parity defect
+flagged by the katex-verify review in `render.annotate_tex`, and removed its strict xfail.
+`done_when` still needs a real screen-reader run, which this is not, so the status stays open.
+The `katex-verify` thread "render.py: put the tm-e marker after …" is done by this pass; its holder
+should tick it.

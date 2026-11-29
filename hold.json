@@ -5,7 +5,7 @@
  "instance": "77605b65",
  "session": "5bdf01",
  "since": "2026-11-29T22:40Z",
- "until": "2026-11-29T23:40Z",
+ "until": "2026-11-29T23:43Z",
  "branch": "work/latex-macros",
  "paths": [
   "src/texmine/macros.py",

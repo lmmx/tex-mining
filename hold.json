@@ -1,0 +1,15 @@
+{
+ "line": "render-texmine",
+ "state": "held",
+ "by": "claude-code",
+ "instance": "8c5188cc",
+ "session": "f22f0a",
+ "since": "2026-11-29T14:51Z",
+ "until": "2026-11-29T15:51Z",
+ "branch": "work/render-texmine",
+ "paths": [
+  "src/texmine/render.py",
+  "src/texmine/assets/",
+  "src/texmine/marginalia.py"
+ ]
+}

@@ -1,14 +1,14 @@
 {
  "tag": "20261129T230012Z-35dbdd",
  "mode": "swarm",
- "state": "active",
+ "state": "stopped",
  "start": "2026-11-29T23:00Z",
  "target": 6,
  "custody_deadline": "2026-11-30T01:00Z",
  "started": 6,
- "archived": null,
- "unarchived": 6,
+ "archived": 6,
+ "unarchived": 0,
  "refused": 0,
- "reason": "launched 6 of target 6; custody until 01:00Z",
- "updated": "2026-11-29T23:00Z"
+ "reason": "all 6 completed, unpushed_work false, 0 live holds; archived at first sweep 23:12Z",
+ "updated": "2026-11-29T23:12Z"
 }

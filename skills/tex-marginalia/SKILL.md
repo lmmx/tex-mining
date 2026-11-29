@@ -52,61 +52,64 @@ texmine anchors <document> -o .texmine/anchors.json
 6. **Inferential pivots** (`inferential-pivot`): Theorem/Lemma/Definition/Hence
    transitions paired with math.
 
-### Step 2 — Pass 1: Holistic Triage (One Cheap Pass)
-
-Read `references/aside-taxonomy.md` and `references/density-and-style.md`.
-
-Inspect `.texmine/anchors.json`:
-- Respect `recommended_budget` (~1 aside per 350 words) and `min_block_spacing`
-  (at least 2 blocks apart).
-- Keep only anchors where commentary adds non-redundant value (skip paragraphs
-  the author already explains clearly in prose).
-- Assign each selected anchor an `aside_type` (`intuition`, `formal-unpack`,
-  `recall`, `bridge`, `historical`, `caveat`).
-
-### Step 3 — Pass 2: Contextually Isolated Drafting
-
-Spawn an isolated worker / fresh context per selected anchor, passing ONLY:
-- The anchor metadata & triggering signals from `.texmine/anchors.json`
-- The local surrounding blocks
-- Relevant symbol glosses from `.texmine/<doc>/glossary.json` (if available)
-
-Write the resulting list to `.texmine/asides.json`:
-
-```json
-{
-  "asides": [
-    {
-      "id": "a001",
-      "block": 14,
-      "type": "recall",
-      "title": "Recall: transition kernel P",
-      "body": "Here P is the stochastic matrix introduced in Section 1 (rows sum to 1), now raised to the k-th power for k-step reachability.",
-      "placement": "collapsible"
-    }
-  ]
-}
-```
-
-### Step 4 — Insertion-Only Render
-
-Choose the presentation style matching the target publishing pipeline:
-
-| Style | Output | Best for |
-|-------|--------|----------|
-| `tufte-html` | Right-margin `.tm-side` on desktop + mobile toggle | Wide-margin essays / blogs (pair with `texmine.css`) |
-| `aside-block` | Collapsible `<details class="tm-aside">` or `<aside>` | Single-column blogs, docs, HTML pages |
-| `markdown-admonition` | Portable `> [!NOTE]` / `> [!TIP]` / `> [!WARNING]` | GitHub Markdown, Obsidian, MkDocs |
+### Step 2: triage (one job, one worker)
 
 ```bash
-texmine marginalia <document> .texmine/asides.json \
-  --style tufte-html \
-  -o out/with-marginalia.md
+texmine plan <document> --stages 3            # writes jobs/T001.json (optionally --aside-budget N)
+texmine prompt <document> T001                # self-contained prompt: send it as is
+# write the JSON reply to .texmine/<stem>/results/T001.json, then:
+texmine merge <document>
 ```
 
-Every injection is fenced with `<!-- texmine:aside:begin ... -->` /
-`<!-- texmine:aside:end -->`; `texmine strip <file>` recovers the original text
-byte for byte.
+The triage worker sees all ranked candidates at once, because deciding what is redundant
+(with the author's prose, or with another aside) needs the whole set. It picks at most the
+budget (~1 aside per 350 words, at least 2 blocks apart), giving each a `kind`, a
+`placement` (`margin` / `inline` / `details`) and a one-sentence `focus`. Read
+`references/aside-taxonomy.md` and `references/density-and-style.md` if you are the worker.
+Choosing *fewer* is a valid answer.
+
+### Step 3: isolated drafting (one fresh worker per aside)
+
+```bash
+texmine plan <document> --stages 4            # D001…: one job per triaged anchor
+texmine prompt <document> D001                # → results/D001.json, and so on
+texmine merge <document>
+```
+
+**Each D job must go to a fresh context** (a new subagent, worker or conversation). The
+prompt holds only that paragraph, the one before it, the symbol glosses from `tex-gloss`
+(if it ran), and the triage `focus`. That isolation is what keeps asides from converging on
+the same phrasing. `merge` checks that `anchor_text` occurs exactly once in the
+paragraph's prose (outside math), as well as the lengths, kind and inline TeX. Hand
+errors back to the worker that produced them.
+
+Automated alternative: `texmine run <document> --exec '<llm cli>' --stage 3`, then merge,
+`plan --stages 4`, `run --stage 4`, and merge again.
+
+### Step 4: render (insertion-only)
+
+```bash
+texmine render <document> --display tooltip,asides                 # per-aside placement
+texmine render <document> --display asides --aside-style markdown-admonition
+texmine verify <document>                                          # round-trip + KaTeX
+```
+
+| `--aside-style` | Output | Best for |
+|-------|--------|----------|
+| `auto` (default) | margin notes float level with their paragraph on wide screens; `inline` / `details` below it. `$…$` pre-rendered when Node is available. The quoted `anchor_text` is underlined and linked on hover | HTML blogs with KaTeX |
+| `tufte-html` | Right-margin `.tm-side` + mobile toggle | Wide-margin essays |
+| `aside-block` | Collapsible `<details class="tm-aside">` or `<aside>` | Single-column pages |
+| `markdown-admonition` | Portable `> [!NOTE]` / `> [!TIP]` / `> [!WARNING]` | GitHub Markdown, Obsidian, MkDocs |
+
+Every insertion is fenced with HTML comments, so `texmine strip <file>` recovers the
+original byte for byte.
+
+### Alternative: hand-written asides
+
+If asides come from elsewhere (an editor, a previous run), put them in a JSON list of
+`{id, block, type, title, body, placement}` and run
+`texmine marginalia <document> asides.json --style tufte-html -o out.md`. This path has no
+validation, so check anchors yourself.
 
 ## References
 

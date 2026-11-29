@@ -1,0 +1,28 @@
+{
+ "id": "D002",
+ "stage": 4,
+ "kind": "aside",
+ "isolated": true,
+ "section": 0,
+ "items": [
+  {
+   "anchor": "anc_b20",
+   "block": 20,
+   "kind": "intuition",
+   "placement": "margin",
+   "focus": "Give the picture behind the Dirichlet energy: pi_u P_uv is the long-run rate of traversing edge u to v, so the sum adds up squared differences of f across edges weighted by traffic. Energy is small exactly when f changes little where the walk actually goes, which is why it detects a bottleneck.",
+   "paragraph": "$\\mathcal{E}(f) = \\frac{1}{2} \\sum_{u, v} \\pi_u P_{uv} \\bigl( f(u) - f(v) \\bigr)^2 ,$",
+   "previous": "The Dirichlet energy of a function $f : V \\to \\mathbb{R}$ is",
+   "symbol_glosses": {
+    "\\mathcal{E}": "Dirichlet energy of a function on $V$",
+    "f": "real-valued function on the vertices, $f : V \\to \\mathbb{R}$",
+    "\\pi": "stationary distribution of the walk, a probability vector on $V$",
+    "P": "transition matrix of the simple random walk",
+    "u": "vertex of $G$, used as the starting vertex or as a summation/maximisation index",
+    "v": "a vertex of $G$"
+   }
+  }
+ ],
+ "prompt_version": "1",
+ "hash": "f8f3f3534d97"
+}

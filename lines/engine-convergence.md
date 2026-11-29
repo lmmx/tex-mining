@@ -34,9 +34,11 @@ distinct wins folded directly into `texmine`:
 
 - [x] Run both scanners over every fixture (`tests/fixtures/**`, `examples/**`) and diff span sets; each disagreement becomes a fixture with the correct answer.
 - [x] Same for symbol identity: which engine gets `x_i ≡ x_{i}`, `p^{(t)}_{ij}` (sup = label), `u^{-1}` (sup = operation), `\mathcal{E}(f)` (application)? (`texmine` passes `011-superscript-roles`, `010-font-collisions`, and `015-bound-dummy-variables`.)
-- [ ] Check one claim each way. tex_mining's `katex-gotchas.md` says wrapping relations in `\htmlData` collapses spacing. texmine's design §5 says KaTeX 0.16 keeps `mrel` spacing through `htmlData` (checked with `katex.renderToString`). Settle it with a test in `js/` (needs Node `katex` installed).
+- [x] Check one claim each way: settled in `lines/katex-verify.md` (`tests/test_katex_parity.py`). Wrapping operators is pixel-safe in KaTeX 0.16.22; `katex-gotchas.md` §2 corrected.
 - [ ] Decide the single CLI and package name (`texmine` recommended on evidence); keep `tex-mining` as a thin alias until `tex-marginalia` skill is updated to call `texmine`, then archive `src/tex_mining/`.
-- [ ] Unify the skills: `skills/tex-gloss` (already on `texmine`) supersedes `skills/tex-symbol-annotate`; retarget `skills/tex-marginalia` to `texmine anchors` + marginalia renderer.
+- [x] Retarget `skills/tex-marginalia` onto texmine: stage 3 triage (`T001`) over `anchors.mine_anchors`, stage 4 isolated drafts (`D###`), validated by `merge`, rendered by `render --display asides [--aside-style …]` (marginalia.py's portable styles reused).
+- [ ] Unify the skills: `skills/tex-gloss` supersedes `skills/tex-symbol-annotate`; delete the latter together with `src/tex_mining/` (its tests in `tests/test_*` that import `tex_mining` go too, after checking each has a texmine counterpart).
+- [ ] Margin layout: floats stack correctly but drift below their anchors when the margin is crowded (equation sidenotes + asides). A small JS pass that aligns each note to its anchor's top and pushes down on collision would fix it.
 
 ### 2026-11-29 | antigravity | pass
 
@@ -46,3 +48,15 @@ bound-variable tagging (`symbols.py`/`catalog.py` → `texmine` reaches 17/17 on
 readability anchor miner (`src/texmine/anchors.py` + `texmine anchors`), co-occurrence clustering
 (`plan.py --grouping cooccur|section`), and anti-tautology warnings (`merge.py`). Verified with
 `79 passed, 1 skipped, 9 xfailed` and `ruff check .` clean.
+
+### 2026-11-29 | claude-code | pass
+
+Marginalia now runs on texmine's job system end to end: `plan --stages 3` builds one triage job
+over Neon's anchor miner; `plan --stages 4` builds one isolated draft job per pick; `merge`
+validates both (anchors exist, budget and spacing, `anchor_text` unique in the paragraph's
+prose, lengths, kinds, inline TeX). `render --display asides` inserts fenced HTML (margin
+notes before their paragraph so the float sits level with it; inline/details after), with
+`$…$` pre-rendered. `--aside-style` reuses `marginalia.py`'s portable styles. On the
+example: triage picked 3 of 12 candidates and skipped 9 the prose already explains. Each draft
+came from a fresh worker; all are faithful. `verify --pixels` still 4/4 green with asides
+included. The planner now replaces only the planned stages' jobs (it used to wipe all).

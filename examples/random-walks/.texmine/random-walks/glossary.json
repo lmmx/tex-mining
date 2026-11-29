@@ -840,5 +840,77 @@
  "subexprs": {},
  "version": 1,
  "doc_sha": "1d27455d67b3",
- "updated": "2026-11-29T13:42:55+00:00"
+ "updated": "2026-11-29T13:50:34+00:00",
+ "asides": {
+  "anc_b16": {
+   "anchor": "anc_b16",
+   "block": 16,
+   "kind": "formal-unpack",
+   "placement": "margin",
+   "title": "Reading the mixing-time definition",
+   "body": "Here $p^{(t)}_{u\\cdot}$ is row $u$ of $P^t$: the distribution of the walk after $t$ steps from $u$. The TV distance $\\|p^{(t)}_{u\\cdot}-\\pi\\|_{\\mathrm{TV}}$ says how far that distribution still is from equilibrium. Taking $\\max_u$ makes the worst starting vertex the one that counts, so $t_{\\mathrm{mix}}(\\varepsilon)$ is the first $t$ at which every start is within $\\varepsilon$ of $\\pi$.",
+   "anchor_text": "",
+   "source": "D001",
+   "agent": "claude worker"
+  },
+  "anc_b24": {
+   "anchor": "anc_b24",
+   "block": 24,
+   "kind": "bridge",
+   "placement": "margin",
+   "title": "The goal of the note, in one display",
+   "body": "This is the answer to the opening question. The first line says the number of steps to get within $\\varepsilon$ of $\\pi$ scales like $1/\\gamma$ times a logarithm. The second line only substitutes $\\gamma = 1-\\lambda_2$ and splits the log, so the cost separates: $\\log(1/\\varepsilon)$ is the price of accuracy, and $\\log(1/\\pi_{\\min})$ is the price of the least likely vertex. A larger gap means faster forgetting.",
+   "anchor_text": "",
+   "source": "D003",
+   "agent": "claude worker"
+  },
+  "anc_b20": {
+   "anchor": "anc_b20",
+   "block": 20,
+   "kind": "intuition",
+   "placement": "margin",
+   "title": "Energy as traffic-weighted roughness",
+   "body": "In stationarity, $\\pi_u P_{uv}$ is the long-run rate at which the walk crosses the edge from $u$ to $v$. So the sum adds up the squared jump $(f(u)-f(v))^2$ across each edge, weighted by how much traffic uses it. $\\mathcal{E}(f)$ is small exactly when $f$ barely changes where the walk actually goes, so a non-constant $f$ with small energy signals a bottleneck: it varies only across rarely used edges.",
+   "anchor_text": "",
+   "source": "D002",
+   "agent": "claude worker"
+  }
+ },
+ "triage": {
+  "selected": [
+   {
+    "anchor": "anc_b16",
+    "kind": "formal-unpack",
+    "placement": "margin",
+    "focus": "Unpack the mixing-time definition piece by piece: p^{(t)}_{u.} is the row of the t-step matrix (the distribution after t steps from u), the TV distance to pi measures how far it is from equilibrium, and the max over u means the worst starting vertex must be within epsilon."
+   },
+   {
+    "anchor": "anc_b20",
+    "kind": "intuition",
+    "placement": "margin",
+    "focus": "Give the picture behind the Dirichlet energy: pi_u P_uv is the long-run rate of traversing edge u to v, so the sum adds up squared differences of f across edges weighted by traffic. Energy is small exactly when f changes little where the walk actually goes, which is why it detects a bottleneck."
+   },
+   {
+    "anchor": "anc_b24",
+    "kind": "bridge",
+    "placement": "margin",
+    "focus": "Read the two lines of the bound as the goal of the note: the first line says mixing time grows like 1/gap times log(1/(eps*pi_min)); the second just substitutes gamma = 1 - lambda_2 and splits the log, showing the cost separates into accuracy (log 1/eps) and the smallest stationary mass (log 1/pi_min)."
+   }
+  ],
+  "blocks": {
+   "anc_b20": 20,
+   "anc_b24": 24,
+   "anc_b2": 2,
+   "anc_b25": 25,
+   "anc_b18": 18,
+   "anc_b10": 10,
+   "anc_b4": 4,
+   "anc_b21": 21,
+   "anc_b16": 16,
+   "anc_b5": 5,
+   "anc_b14": 14,
+   "anc_b11": 11
+  },
+  "rationale": "Left out anc_b2, anc_b4, anc_b5, anc_b10, anc_b11, anc_b14 and anc_b18 because the author's prose already explains them (including the overloaded n in b18 and b25), and anc_b21 because it already states the bottleneck meaning. Kept the three bare displayed equations that carry the argument and are spread apart."
+ }
 }

@@ -1,0 +1,11 @@
+{"job": "T001",
+ "agent": "claude worker",
+ "rationale": "Left out anc_b2, anc_b4, anc_b5, anc_b10, anc_b11, anc_b14 and anc_b18 because the author's prose already explains them (including the overloaded n in b18 and b25), and anc_b21 because it already states the bottleneck meaning. Kept the three bare displayed equations that carry the argument and are spread apart.",
+ "selected": [
+  {"anchor": "anc_b16", "kind": "formal-unpack", "placement": "margin",
+   "focus": "Unpack the mixing-time definition piece by piece: p^{(t)}_{u.} is the row of the t-step matrix (the distribution after t steps from u), the TV distance to pi measures how far it is from equilibrium, and the max over u means the worst starting vertex must be within epsilon."},
+  {"anchor": "anc_b20", "kind": "intuition", "placement": "margin",
+   "focus": "Give the picture behind the Dirichlet energy: pi_u P_uv is the long-run rate of traversing edge u to v, so the sum adds up squared differences of f across edges weighted by traffic. Energy is small exactly when f changes little where the walk actually goes, which is why it detects a bottleneck."},
+  {"anchor": "anc_b24", "kind": "bridge", "placement": "margin",
+   "focus": "Read the two lines of the bound as the goal of the note: the first line says mixing time grows like 1/gap times log(1/(eps*pi_min)); the second just substitutes gamma = 1 - lambda_2 and splits the log, showing the cost separates into accuracy (log 1/eps) and the smallest stationary mass (log 1/pi_min)."}
+ ]}

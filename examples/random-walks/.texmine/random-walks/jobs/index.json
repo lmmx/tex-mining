@@ -1,5 +1,32 @@
 [
  {
+  "id": "D001",
+  "stage": 4,
+  "kind": "aside",
+  "isolated": true,
+  "items": 1,
+  "hash": "fcba8b1cfd1f",
+  "approx_prompt_tokens": 857
+ },
+ {
+  "id": "D002",
+  "stage": 4,
+  "kind": "aside",
+  "isolated": true,
+  "items": 1,
+  "hash": "f8f3f3534d97",
+  "approx_prompt_tokens": 859
+ },
+ {
+  "id": "D003",
+  "stage": 4,
+  "kind": "aside",
+  "isolated": true,
+  "items": 1,
+  "hash": "d161370fd2b0",
+  "approx_prompt_tokens": 898
+ },
+ {
   "id": "E001",
   "stage": 2,
   "kind": "equations",

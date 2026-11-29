@@ -1,0 +1,13 @@
+{
+ "line": "dense-notation-example",
+ "state": "held",
+ "by": "claude-code",
+ "instance": "c1798bc8",
+ "session": "5bdb6a",
+ "since": "2026-11-29T14:51Z",
+ "until": "2026-11-29T15:51Z",
+ "branch": "work/dense-notation-example",
+ "paths": [
+  "examples/dense/"
+ ]
+}

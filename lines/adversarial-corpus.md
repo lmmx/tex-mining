@@ -1,9 +1,12 @@
 ---
-title: One shared adversarial corpus that both engines are run against
+title: A shared adversarial corpus that every engine change is run against
 status: open
-priority: 1
+priority: 2
+kind: eval
 needs: shell
-needs_owner:
+needs_owner: 
+paths: tests/fixtures/adversarial/, tests/test_adversarial_corpus.py
+done_when: each phenomenon listed in this line has a synthetic fixture with an .expect.json that texmine passes or a strict xfail naming the gap
 ---
 
 ## Question
@@ -23,9 +26,13 @@ Current scoreboard (strict xfails track remaining gaps):
 
 ## Threads
 
-- [x] seed ≥ 15 fixtures, each with the expected outcome stated in a sibling `.expect.json`
-- [x] a parametrised test that runs each engine and reports per-fixture pass/fail
-- [ ] add fixtures for digit-base label collapse (`1_1, 1_2, 1_{12}`), inline-only stage-2 triggers, `\newcommand`/`\DeclareMathOperator` expansion, and round-trip insertion-strip invariants
+
+- [x] seed ≥ 15 fixtures with .expect.json (17, antigravity)
+- [x] parametrised test per fixture
+- [ ] digit-base state labels (`1_1, 1_2, 1_{12}`) as one label-pattern family (fixture + decision)
+- [ ] confusable subscripts `X_o` / `X_0` reported by `lint` (fixture)
+- [ ] a document whose math is all inline (stage 2 via the ≥3-symbols rule) (fixture)
+- [ ] KaTeX macros defined by the site (`\R`, `\abs{x}`) used without definition in the source (fixture; see latex-macros)
 
 ### 2026-11-29 | claude-code | note
 
@@ -47,3 +54,7 @@ environment args (`array[t]{cc}`, `pmatrix*[r]`, `alignat{2}`), nested sets, and
 KaTeX HTML `<annotation>`. Fixed 8 real bugs found in `texmine` (`document.py`, `texparse.py`,
 `symbols.py`) so `texmine` reaches 16/17; remaining gaps on both engines are pinned with
 `xfail(strict=True)` in `tests/test_adversarial_corpus.py`.
+
+### 2026-11-29 | claude-code@72049b9d | note
+
+Corpus now runs on texmine only (tex_mining retired); its 9 tex_mining xfails went with it.

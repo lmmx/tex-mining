@@ -1,9 +1,12 @@
 ---
-title: End-to-end worked example with real annotations and a published demo page
+title: Worked examples that show the skills earning their keep
 status: open
 priority: 2
+kind: eval
 needs: shell, node
-needs_owner:
+needs_owner: 
+paths: examples/random-walks/
+done_when: the random-walks example's full state, demo and screenshots are committed and pass texmine verify --pixels and texmine eval with its gold set
 ---
 
 ## Question
@@ -28,16 +31,12 @@ used where scripts carry meaning (`p`, `X`, `d`, `\lambda`), and variant glosses
 
 ## Threads
 
-- [x] results for every job, written by isolated workers per the plan
-- [x] demo HTML with KaTeX + texmine.js; screenshots
-- [ ] tokens: rendered prompts total ~18k tokens for 10 jobs (`jobs/index.json`). Each worker
-      session cost ~67–70k tokens, almost all of it the harness's fixed overhead and not the
-      prompt. For small docs, a single worker doing all batch jobs sequentially is far cheaper;
-      the skill should say when fan-out pays (isolated jobs, or large docs).
-- [ ] legend: bound variables (`u`, `v` as summation indices) clutter "where …" lines. Skip
-      families whose intent marks them as dummies? (Needs a structured `dummy: true` field,
-      not text matching; cf. fixture 015 bound-dummy-variables.)
-- [ ] publish the demo somewhere viewable (GitHub Pages or an artifact)
+
+- [x] results for every job, by isolated workers
+- [x] demo HTML and screenshots
+- [x] gold set + eval passing (38/38)
+- [ ] legend: bound variables (`u`, `v` as summation indices) clutter "where …" lines; use the catalog's bound-variable tagging to omit them
+- [ ] say in the skills when fan-out pays: a fresh worker costs ~65k tokens of harness overhead against a 2–3k token prompt (isolated jobs, or large documents)
 
 ### 2026-11-29 | claude-code | pass
 
@@ -47,3 +46,6 @@ for its own: braces we add are now tagged `tm-b=1`. Second, the pixel-parity har
 renders at different sub-pixel offsets: both now render into one integer-aligned stage. The
 generated legend now defers to the author's own "where …" sentence.
 
+### 2026-11-29 | claude-code@72049b9d | note
+
+done_when frozen as the random-walks example (now met; set to review after the two threads above). Dense-notation examples are a separate line: dense-notation-example.

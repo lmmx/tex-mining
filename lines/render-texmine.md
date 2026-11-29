@@ -1,9 +1,12 @@
 ---
-title: texmine render: \htmlData insertion, tooltip/margin/legend/nomenclature, postrender
+title: Renderer: insertion-only \htmlData, display modes, postrender
 status: open
-priority: 2
+priority: 3
+kind: build
 needs: shell, node
-needs_owner:
+needs_owner: 
+paths: src/texmine/render.py, src/texmine/assets/, src/texmine/marginalia.py
+done_when: postrender output is verified by a test that re-scans it and recovers the source TeX exactly, and a screen-reader pass of the keyboard model is recorded
 ---
 
 ## Question
@@ -22,15 +25,12 @@ pixel parity at scale, the MathJax backend, screen-reader behaviour.
 
 ## Threads
 
-- [x] `render.py`: interval nesting, brace bare macro args (`\frac ab`), empty leading equation marker
-- [x] template filling per occurrence (`{sub.0}` …), sense scoping by section
-- [x] `assets/texmine.{js,css}`: tooltip + breadcrumb, keyboard via equation container (KaTeX HTML is aria-hidden), margin, legend, nomenclature
-- [x] postrender mode for sites that pre-render KaTeX (re-render via Node, swap by annotation TeX)
-- [x] round-trip strip test
-- [x] postrender invariant test: re-scan output, strip annotation TeX, compare to source TeX (`tests/test_render_extras.py`)
-- [ ] a screen-reader pass (VoiceOver/NVDA) on the equation-container keyboard model
-- [x] `--data-file` / `--data-url` external JSON sidecar for sites that strip inline `<script>` in Markdown
-- [x] reconcile with tex_mining's `renderers/`: adopted `texmine`'s aria-hidden-aware container keyboard model, ported cross-document family highlighting (`.tm-same-fam`) into `texmine.{js,css}`, and ported insertion-only marginalia (`src/texmine/marginalia.py`, `texmine marginalia`, `skills/tex-marginalia`)
+
+- [x] insertion, templates, senses, assets, postrender, round-trip test
+- [x] external data sidecar (`--data-file`, antigravity)
+- [ ] postrender invariant test: re-scan output, strip annotation TeX, compare with the source TeX
+- [ ] screen-reader pass (VoiceOver/NVDA) on the equation-container keyboard model
+- [ ] margin layout: notes drift below their anchors when equation sidenotes and asides crowd the margin (JS alignment pass)
 
 ### 2026-11-29 | claude-code | pass
 
@@ -51,3 +51,6 @@ Added `--data-file` / `--data-url` external JSON sidecar support (`render.py`, `
 `skills/tex-marginalia/SKILL.md` onto the unified `texmine` CLI. Verified with `node --check`
 on `texmine.js`, postrender strip invariant test, `pytest -q`, and `ruff check .`.
 
+### 2026-11-29 | claude-code@72049b9d | note
+
+The tex_mining renderer reconciliation thread is moot (engine retired); trust-false-mode carries its distinct idea.

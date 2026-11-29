@@ -1,9 +1,12 @@
 ---
-title: Prove annotated TeX renders, and renders identically (Node KaTeX + pixel parity)
+title: Prove annotated TeX renders, and renders identically
 status: open
 priority: 3
+kind: eval
 needs: shell, node
-needs_owner:
+needs_owner: 
+paths: src/texmine/js/, src/texmine/verify.py, tests/test_katex_parity.py, .github/workflows/
+done_when: pixel parity runs in CI on every push, and parity is established (or the differences documented) for KaTeX 0.13 and 0.15 as well as 0.16
 ---
 
 ## Question
@@ -19,13 +22,12 @@ The only observable change is fewer inline line-break opportunities (KaTeX fuses
 
 ## Threads
 
-- [x] `js/katex_check.mjs`: batch-render JSON on stdin, report errors
-- [x] `js/pixel_parity.mjs`: Playwright screenshots of original vs annotated per span, pixel diff
-- [x] wire into `texmine verify` (`tests/test_pipeline.py::test_verify_katex` runs when Node is present)
-- [ ] wire pixel parity into CI (Playwright browser in Actions)
-- [x] settle the claim: wrapping operators/relations is pixel-safe in KaTeX 0.16.22 (`tests/test_katex_parity.py`); `katex-gotchas.md` §2 corrected
-- [x] `--operators` mode pixel-checked on the worked example: 50/50 identical, with 36 operator wrappers incl. `\sum_{v\in V}`, `\min_f`, `\le`, `\ge`, unary `-`
-- [ ] the same parity at other KaTeX versions the skill may meet (0.13–0.15) and in MathJax
+
+- [x] katex_check.mjs, pixel_parity.mjs, texmine verify
+- [x] settle the operator-wrapping claim (pixel-identical in 0.16.22)
+- [ ] Playwright Chromium in CI so tests/test_katex_parity.py runs there (it skips without it)
+- [ ] parity at KaTeX 0.13 / 0.15 (sites pin old versions)
+- [ ] MathJax: see mathjax-backend
 
 ### 2026-11-29 | claude-code | note
 
@@ -42,3 +44,7 @@ wrapper shapes (operators, relations, display limits, unary minus after the equa
 originals (`tests/test_katex_parity.py`). Whole-document runs (`texmine verify --pixels`) are
 50/50 with and without `--operators`. The only observable effect remains fewer inline line
 breaks around wrapped operators.
+
+### 2026-11-29 | claude-code@72049b9d | note
+
+Node helpers moved into the package (`src/texmine/js/`); `texmine setup-js` installs KaTeX into a cache, so an installed texmine verifies outside a checkout (checked from a clean venv).

@@ -1,9 +1,12 @@
 ---
-title: Two engines (texmine, tex_mining) → one, module by module, on evidence
-status: open
-priority: 1
+title: Two engines (texmine, tex_mining) → one, on evidence
+status: review
+priority: 2
+kind: build
 needs: shell
-needs_owner:
+needs_owner: 
+paths: src/texmine/, skills/, tests/
+done_when: one engine and one skill per purpose remain; every tex_mining capability absent from texmine is either ported or recorded as a line; the adversarial corpus and test suite pass
 ---
 
 ## Question
@@ -13,32 +16,23 @@ shared medium. Which module of each should survive, judged on shared fixtures, n
 
 ## Where it stands
 
-Empirical comparison completed across all 17 adversarial fixtures (`tests/test_adversarial_corpus.py`)
-plus `examples/random-walks/random-walks.md` (50/50 exact span match) and `tests/fixtures/sample_markov.md`
-(27/27 exact span match).
 
-**Decision (on evidence): `src/texmine/` is the single surviving core engine**, with `tex_mining`'s
-distinct wins folded directly into `texmine`:
-- **Adversarial scoreboard:** `texmine` **17/17** vs `tex_mining` **8/17** (see `tests/test_adversarial_corpus.py`).
-- **Token efficiency:** `texmine`'s family/builtin/bound collapse cuts stage-1 LLM targets by 24–29% (`random-walks.md`: 22 vs 31; `sample_markov.md`: 13 vs 17).
-- **Absorbed into `texmine` in this pass:**
-  - Bound dummy-variable tagging (`symbols.py`, `catalog.py`: `is_bound`, `only_bound`, `"bound-only"` flag; skips LLM for undefined dummy indices — closes `015-bound-dummy-variables` to reach 17/17).
-  - Readability-bottleneck & recall-gap anchor miner (`src/texmine/anchors.py` + `texmine anchors` CLI) for `tex-marginalia`.
-  - Co-occurrence graph community clustering (`anchors.cluster_cooccurring_families` wired into `plan.py --grouping cooccur|section`).
-  - Anti-tautology gloss warning (`merge.py`).
-- **Still worth folding from `tex_mining` before retiring `src/tex_mining/`:**
-  - `.tex` LaTeX preamble macro extraction (`\newcommand`, `\DeclareMathOperator`, `\def`) and math environments (`equation`/`align` outside `$$`).
-  - Zero-JS `<details>` inline keys + `trust: false` `?` trigger wrapper + Tufte/admonition marginalia renderers (`src/tex_mining/renderers/marginalia.py`) + IDE-style cross-page symbol highlighting from `tex-annotations.js`.
+Done, pending independent review. `src/tex_mining/`, `skills/tex-symbol-annotate/` and their tests
+were retired at the commit after `e78aeea` (their last state: `3deca6d`, plus Neon's later edits on
+the medium). Evidence: adversarial corpus texmine 17/17 vs tex_mining 8/17 (the removed xfail
+list in `tests/test_adversarial_corpus.py` history), and Neon's convergence pass above. tex_mining
+capabilities *not* ported are lines now: `latex-macros`, `tex-documents-and-environments`,
+`trust-false-mode` (its equation-level tooltip and zero-JS inline keys).
 
 ## Threads
 
-- [x] Run both scanners over every fixture (`tests/fixtures/**`, `examples/**`) and diff span sets; each disagreement becomes a fixture with the correct answer.
-- [x] Same for symbol identity: which engine gets `x_i ≡ x_{i}`, `p^{(t)}_{ij}` (sup = label), `u^{-1}` (sup = operation), `\mathcal{E}(f)` (application)? (`texmine` passes `011-superscript-roles`, `010-font-collisions`, and `015-bound-dummy-variables`.)
-- [x] Check one claim each way: settled in `lines/katex-verify.md` (`tests/test_katex_parity.py`). Wrapping operators is pixel-safe in KaTeX 0.16.22; `katex-gotchas.md` §2 corrected.
-- [ ] Decide the single CLI and package name (`texmine` recommended on evidence); keep `tex-mining` as a thin alias until `tex-marginalia` skill is updated to call `texmine`, then archive `src/tex_mining/`.
-- [x] Retarget `skills/tex-marginalia` onto texmine: stage 3 triage (`T001`) over `anchors.mine_anchors`, stage 4 isolated drafts (`D###`), validated by `merge`, rendered by `render --display asides [--aside-style …]` (marginalia.py's portable styles reused).
-- [ ] Unify the skills: `skills/tex-gloss` supersedes `skills/tex-symbol-annotate`; delete the latter together with `src/tex_mining/` (its tests in `tests/test_*` that import `tex_mining` go too, after checking each has a texmine counterpart).
-- [ ] Margin layout: floats stack correctly but drift below their anchors when the margin is crowded (equation sidenotes + asides). A small JS pass that aligns each note to its anchor's top and pushes down on collision would fix it.
+
+- [x] Run both scanners over every fixture and diff span sets
+- [x] Symbol identity comparison
+- [x] Settle the \htmlData spacing claim (lines/katex-verify.md)
+- [x] Single package and CLI: `texmine` (`tex-mining` is now an alias of the same CLI)
+- [x] Unify skills: `tex-gloss` + `tex-marginalia` on texmine; `tex-symbol-annotate` retired
+- [ ] Independent review: check that nothing worthwhile in `git show 3deca6d:src/tex_mining/` is neither ported nor recorded as a line
 
 ### 2026-11-29 | antigravity | pass
 
@@ -60,3 +54,9 @@ notes before their paragraph so the float sits level with it; inline/details aft
 example: triage picked 3 of 12 candidates and skipped 9 the prose already explains. Each draft
 came from a fresh worker; all are faithful. `verify --pixels` still 4/4 green with asides
 included. The planner now replaces only the planned stages' jobs (it used to wipe all).
+
+### 2026-11-29 | claude-code@72049b9d | pass
+
+Retired tex_mining and tex-symbol-annotate with the evidence above. Unported capabilities became
+lines (latex-macros, tex-documents-and-environments, trust-false-mode), so nothing is silently
+lost. Set to review: a different instance should confirm the inventory against `3deca6d`.

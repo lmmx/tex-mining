@@ -1,0 +1,23 @@
+{
+ "line": "swarm-machinery",
+ "state": "held",
+ "by": "claude-code",
+ "instance": "72049b9d",
+ "session": "39f5ab",
+ "since": "2026-11-29T14:48Z",
+ "until": "2026-11-29T15:48Z",
+ "branch": "work/swarm-machinery",
+ "paths": [
+  "tools/swarm.py",
+  "tools/test_swarm.py",
+  "AGENTS.md",
+  "CLAUDE.md",
+  "GEMINI.md",
+  "docs/SWARM.md",
+  "limits.conf",
+  "lines/README.md",
+  "journal/README.md",
+  "incidents/README.md",
+  "flags/README.md"
+ ]
+}

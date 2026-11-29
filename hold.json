@@ -1,6 +1,6 @@
 {
  "line": "dense-notation-example",
- "state": "held",
+ "state": "released",
  "by": "claude-code",
  "instance": "6006251d",
  "session": "143001",
@@ -16,5 +16,6 @@
   "until": "2026-11-29T15:51Z",
   "state": "released",
   "branch": "work/dense-notation-example"
- }
+ },
+ "released": "2026-11-29T22:45Z"
 }

@@ -1,7 +1,14 @@
 """Render a glossary back into the document by insertion only.
 
-Invariant (tested): removing every inserted ``\\htmlData{tm-…}{`` … ``}`` wrapper, the empty
+Two modes, chosen per span by how the math was found:
+
+* **source** (``$…$`` etc. in Markdown/HTML): insertion into the TeX. Invariant (tested):
+  removing every inserted ``\\htmlData{tm-…}{`` … ``}`` wrapper, the empty
 equation markers, and the appended data/asset block returns the source byte for byte.
+* **postrender** (already-rendered KaTeX in HTML, found by its ``<annotation>``): the annotated
+  TeX is re-rendered with Node KaTeX and the element is swapped. The invariant there is
+  weaker: the re-rendered element's annotation, stripped, equals the original TeX. Use the
+  same KaTeX minor version as the site (``js/package.json``).
 
 Wrapping policy
 ---------------
@@ -258,6 +265,37 @@ def build_payload(cat: dict, gl: dict, wrapped: dict[str, list[str]], display: l
             "spans": {sid: sec_label.get(span_by_id[sid]["section"], "") for sid in wrapped}}
 
 
+def prerender_fragments(payload: dict) -> dict[str, str]:
+    """Render every TeX fragment the page will show (symbol heads, ``$…$`` in glosses) with
+    Node KaTeX, so tooltips look right on sites that pre-render math and don't load KaTeX's
+    JS. Returns ``{}`` (the JS then falls back to window.katex, then to code) if Node is absent."""
+    frags: set[str] = set()
+
+    def scan_text(t: str | None) -> None:
+        if t:
+            parts = re.split(r"(?<!\\)\$", t)
+            frags.update(parts[i] for i in range(1, len(parts), 2))
+
+    for f in payload["f"]:
+        frags.add(f["k"])
+        for sn in f["s"]:
+            scan_text(sn.get("g")); scan_text(sn.get("i"))
+    for o in payload["o"].values():
+        frags.add(o[3]); scan_text(o[2])
+    for e in payload["e"].values():
+        scan_text(e.get("g")); scan_text(e.get("i"))
+    for g in payload["x"].values():
+        scan_text(g)
+    frags.discard("")
+    try:
+        from .verify import _node
+        res = _node("katex_check.mjs", [{"id": str(i), "tex": t, "display": False} for i, t in enumerate(sorted(frags))])
+    except (RuntimeError, OSError):
+        return {}
+    keys = sorted(frags)
+    return {keys[int(r["id"])]: r["html"] for r in res if r["ok"]}
+
+
 def asset(name: str) -> str:
     return resources.files("texmine").joinpath("assets", name).read_text(encoding="utf-8")
 
@@ -280,7 +318,8 @@ def _data_block(payload: dict, assets: str, assets_url: str | None) -> str:
 
 def render(path: str, wd: str, out: str | None = None, display: tuple[str, ...] = ("tooltip",),
            backend: str = "katex", assets: str = "inline", assets_url: str | None = None,
-           wrap_scripts: bool = False, operators: bool = False, mentions: bool = False) -> dict:
+           wrap_scripts: bool = False, operators: bool = False, mentions: bool = False,
+           prerender: bool = True) -> dict:
     cat = load_catalog(wd)
     gl = load_glossary(wd)
     doc = load(path)
@@ -300,6 +339,7 @@ def render(path: str, wd: str, out: str | None = None, display: tuple[str, ...] 
     src = doc.source
     edits: list[tuple[int, int, str]] = []
     wrapped: dict[str, list[str]] = {}
+    rerender: list[tuple[dict, str]] = []
     for sp in cat["spans"]:
         if "error" in sp:
             continue
@@ -314,9 +354,26 @@ def render(path: str, wd: str, out: str | None = None, display: tuple[str, ...] 
             continue
         if w:
             wrapped[sp["id"]] = w
+        if sp["delim"] == "katex":
+            rerender.append((sp, new))  # postrender: re-render this element with Node KaTeX
+            continue
         if sp.get("entity_encoded"):
             new = html.escape(new, quote=False)
         edits.append((sp["tex_start"], sp["tex_end"], new))
+    if rerender:
+        from .verify import _node
+        res = _node("katex_check.mjs", [{"id": sp["id"], "tex": t, "display": sp["kind"] == "display"}
+                                        for sp, t in rerender])
+        by_id = {r["id"]: r for r in res}
+        for sp, _t in rerender:
+            r = by_id[sp["id"]]
+            if not r["ok"]:
+                wrapped.pop(sp["id"], None)  # leave the original element untouched
+                continue
+            out_html = r["html"]
+            if sp["kind"] == "display":
+                out_html = f'<span class="katex-display">{out_html}</span>'
+            edits.append((sp["start"], sp["end"], out_html))
     if mentions:
         for m in cat.get("mentions", []):
             if m["family"] in fams:
@@ -328,7 +385,14 @@ def render(path: str, wd: str, out: str | None = None, display: tuple[str, ...] 
     for s, e, new in edits:
         text = text[:s] + new + text[e:]
     payload = build_payload(cat, gl, wrapped, list(display))
-    text = text.rstrip("\n") + "\n" + _data_block(payload, assets, assets_url)
+    if prerender:
+        payload["h"] = prerender_fragments(payload)
+    block = _data_block(payload, assets, assets_url)
+    body_close = text.lower().rfind("</body>") if doc.fmt == "html" else -1
+    if body_close >= 0:
+        text = text[:body_close] + block + text[body_close:]
+    else:
+        text = text.rstrip("\n") + "\n" + block
     if out:
         os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
         with open(out, "w", encoding="utf-8") as fh:

@@ -319,11 +319,13 @@ def find_prose_mentions(doc: Document, families: dict) -> list[dict]:
     for key, f in families.items():
         if f["category"] != "identifier" or f["builtin"]:
             continue
+        if key not in f["variants"]:
+            continue  # only ever written with scripts (B_1, B_2): a bare "B" in prose is something else
         m = re.fullmatch(r"\\(?:mathrm|mathsf|textrm|operatorname)\{([A-Z])\}", key)
         if m:
             letters[m.group(1)] = key
     for key, f in families.items():  # italic capitals only if no roman variant exists
-        if f["category"] == "identifier" and re.fullmatch(r"[A-Z]", key) and key not in letters:
+        if f["category"] == "identifier" and re.fullmatch(r"[A-Z]", key) and key not in letters and key in f["variants"]:
             letters[key] = key
     if not letters:
         return []

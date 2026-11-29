@@ -23,7 +23,9 @@
   function esc(s) {
     return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
   }
+  var H = D.h || {};
   function tex(s, display) {
+    if (!display && H[s]) return H[s];
     if (window.katex) {
       try { return window.katex.renderToString(s, { throwOnError: false, displayMode: !!display }); } catch (e) { /* fall through */ }
     }
@@ -86,7 +88,8 @@
       return g ? { kind: "sub-expression", head: "", gloss: g } : null;
     }
     var e = D.e[n.getAttribute("data-tm-eq")];
-    return e ? { kind: "equation", head: "", gloss: e.g, intent: e.i, sec: e.sec } : { kind: "equation", head: "", gloss: "" };
+    var kind = n.classList.contains("katex-display") ? "equation" : "expression";
+    return e ? { kind: kind, head: "", gloss: e.g, intent: e.i, sec: e.sec } : null;
   }
 
   // ---------------------------------------------------------------- tooltip
@@ -99,7 +102,8 @@
   var current = null, pinned = false, levels = [], li = 0;
 
   function show(node, lvls) {
-    levels = lvls || levelsOf(node);
+    levels = (lvls || levelsOf(node)).filter(function (n) { var d = describe(n); return d && (d.gloss || d.intent); });
+    if (levels.indexOf(node) < 0) { if (!pinned) hide(); return; }
     li = Math.max(0, levels.indexOf(node));
     var d = describe(node);
     if (!d || (!d.gloss && !d.intent)) { if (!pinned) hide(); return; }

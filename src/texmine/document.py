@@ -12,6 +12,8 @@ name           syntax                  kind
                                                  closing ``$`` not followed by a digit)
 ``paren``      ``\\(...\\)``             inline
 ``bracket``    ``\\[...\\]``             display
+``katex``      rendered KaTeX HTML     either   (HTML only: ``<span class="katex">`` with its
+                                                 ``<annotation encoding="application/x-tex">``)
 =============  ======================  ========
 
 Never scanned: fenced/inline code, HTML comments, the inside of ``<script>``, ``<style>``,
@@ -27,7 +29,7 @@ import html
 import re
 from dataclasses import asdict, dataclass, field
 
-ALL_DELIMS = ("gitlab", "mathfence", "dollars", "dollar", "paren", "bracket")
+ALL_DELIMS = ("gitlab", "mathfence", "dollars", "dollar", "paren", "bracket", "katex")
 SKIP_TAGS = ("script", "style", "pre", "code", "svg", "math", "textarea")
 
 
@@ -154,6 +156,17 @@ class _Scanner:
                     j = n if j < 0 else j + 3
                     self.masked.append((i, j)); i = j
                     continue
+                if self.fmt == "html" and "katex" in self.delims:
+                    km = _KATEX_OPEN.match(src, i)
+                    if km:
+                        end = _span_end(src, i)
+                        ann = _ANNOT.search(src, i, end)
+                        if ann:
+                            kind = "display" if km.group(1) else "inline"
+                            self.found.append((kind, "katex", i, end, ann.start(1), ann.end(1)))
+                            self.masked.append((i, end))
+                            i = end
+                            continue
                 m = re.match(r"<([A-Za-z][\w-]*)\b[^>]*>", src[i:i + 2000])
                 if m and m.group(1).lower() in SKIP_TAGS:
                     tag = m.group(1).lower()
@@ -269,6 +282,24 @@ class _Scanner:
                 return j
             j += 1
         return -1
+
+
+_KATEX_OPEN = re.compile(r'<span class="katex(-display)?"[^>]*>')
+_ANNOT = re.compile(r'<annotation encoding="application/x-tex">(.*?)</annotation>', re.S)
+_SPAN_TAG = re.compile(r"<span\b[^>]*>|</span\s*>", re.I)
+
+
+def _span_end(src: str, i: int) -> int:
+    """End offset of the <span> element opening at ``i`` (counts nested spans)."""
+    depth = 0
+    for m in _SPAN_TAG.finditer(src, i):
+        if m.group(0)[1] == "/":
+            depth -= 1
+            if depth == 0:
+                return m.end()
+        elif not m.group(0).endswith("/>"):
+            depth += 1
+    return len(src)
 
 
 _CURRENCY = re.compile(r"\d[\d.,]*(?:\s|[kKmMbB]\b|$)")

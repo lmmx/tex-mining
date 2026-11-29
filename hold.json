@@ -1,6 +1,6 @@
 {
  "line": "latex-macros",
- "state": "held",
+ "state": "released",
  "by": "claude-code",
  "instance": "7e02dddf",
  "session": "794969",
@@ -21,5 +21,6 @@
   "until": "2026-11-29T23:43Z",
   "state": "released",
   "branch": "work/latex-macros"
- }
+ },
+ "released": "2026-11-29T23:06Z"
 }

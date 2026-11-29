@@ -1,21 +1,20 @@
 {
  "line": "dense-notation-example",
- "state": "released",
+ "state": "held",
  "by": "claude-code",
- "instance": "6006251d",
- "session": "143001",
- "since": "2026-11-29T22:40Z",
- "until": "2026-11-29T23:40Z",
+ "instance": "7c23f12b",
+ "session": "bf88b8",
+ "since": "2026-11-29T23:00Z",
+ "until": "2026-11-30T00:00Z",
  "branch": "work/dense-notation-example",
  "paths": [
   "examples/dense/"
  ],
  "took_over": {
   "by": "claude-code",
-  "session": "5bdb6a",
-  "until": "2026-11-29T15:51Z",
+  "session": "143001",
+  "until": "2026-11-29T23:40Z",
   "state": "released",
   "branch": "work/dense-notation-example"
- },
- "released": "2026-11-29T22:45Z"
+ }
 }

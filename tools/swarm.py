@@ -520,22 +520,25 @@ def cmd_brief(a) -> int:
         why_not = takeable(x, H, can, fl)
         if why_not is None:
             rows.append(x)
-    rank = {"incident": 0, "stranded": 1, "resume": 2, "review": 3, "consolidate": 4, "finish": 5}
+    rank = {"incident": 0, "stranded": 1, "resume": 2, "review": 3, "consolidate": 4, "finish": 5, "review*": 8}
     pressure_of = {}
+    me = instance()
     for key in ("finish", "consolidate", "review", "resume"):
         for x in P[key]:
-            pressure_of[x["id"]] = key
+            pass_ = needs_review(x)
+            # a pass of yours needs *another* instance's review: shown, but not ranked or drawn for you
+            pressure_of[x["id"]] = "review*" if key == "review" and pass_ and pass_["inst"] == me else key
     for hid, _h in P["stranded"]:
         pressure_of[hid] = "stranded"
     rows.sort(key=lambda x: (rank.get(pressure_of.get(x["id"], ""), 9), x["priority"], -len(x["open_threads"])))
-    print("\nTakeable (pressure, priority, open threads, last mark):")
+    print("\nTakeable (pressure, priority, open threads, last mark; review* = your own pass, for another instance):")
     for x in rows[:20]:
         _, lm = last(x["marks"], MARK_KINDS)
         tag = pressure_of.get(x["id"], x["status"])
         print(f"  p{x['priority']} {x['id']:32} {tag:11} {len(x['open_threads']):2}  "
               f"{(lm['date'] + ' ' + lm['who'] + ' ' + lm['type']) if lm else '(no marks)'}")
     if st not in ("quiet", "drain") and (rows or P["incident"]):
-        print("\ndraw:", draw(rows, P))
+        print("\ndraw:", draw([x for x in rows if pressure_of.get(x["id"]) != "review*"], P))
     jfiles = sorted(p for p in ls(REMOTE_MED, "journal/") if not p.endswith("README.md"))[-4:]
     if jfiles:
         print("\nrecent journal:", *[os.path.basename(f) for f in jfiles], sep="\n  ")

@@ -260,3 +260,22 @@ def test_flag_blocks_line_until_resolved_by_another(origin):
     sh(a, "git", "commit", "-qam", "self-resolve")
     rc, out = tool(a, "check")
     assert rc == 1 and "resolved_by" in out
+
+
+def test_brief_does_not_draw_your_own_pass_for_review(origin):
+    a, b = clone(origin, "a"), clone(origin, "b")
+    inst = None
+    tool(a, "brief")  # mints a's instance
+    gd = sh(a, "git", "rev-parse", "--git-common-dir").stdout.strip()
+    inst = open(os.path.join(a, gd, "texmine-swarm", "instance")).read().strip()
+    for name in ("beta", "gamma", "delta"):
+        (a / "lines" / f"{name}.md").write_text(line(name, status="resting"))
+    marks = f"\n### 2026-01-02 | t@{inst} | pass\n\nmine\n"
+    (a / "lines" / "alpha.md").write_text(line("alpha", marks=marks))
+    sh(a, "git", "commit", "-qam", "pass")
+    sh(a, "git", "push", "-q", "origin", "master")
+    row = lambda out: next(ln for ln in out.splitlines() if ln.strip().startswith("p2 alpha"))  # noqa: E731
+    rc, out = tool(a, "brief")
+    assert "review*" in row(out) and "draw: alpha" not in out
+    rc, out = tool(b, "brief")
+    assert "review*" not in row(out) and "review" in row(out)

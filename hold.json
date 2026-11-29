@@ -1,6 +1,6 @@
 {
  "line": "swarm-machinery",
- "state": "held",
+ "state": "released",
  "by": "claude-code",
  "instance": "055a91f8",
  "session": "7ab6e3",
@@ -26,5 +26,6 @@
   "until": "2026-11-29T16:03Z",
   "state": "released",
   "branch": "work/swarm-machinery"
- }
+ },
+ "released": "2026-11-29T22:44Z"
 }

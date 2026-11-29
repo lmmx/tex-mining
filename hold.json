@@ -1,16 +1,22 @@
 {
  "line": "render-texmine",
- "state": "released",
+ "state": "held",
  "by": "claude-code",
- "instance": "8c5188cc",
- "session": "f22f0a",
- "since": "2026-11-29T14:51Z",
- "until": "2026-11-29T15:51Z",
+ "instance": "d50ad6e1",
+ "session": "2a03cd",
+ "since": "2026-11-29T22:41Z",
+ "until": "2026-11-29T23:41Z",
  "branch": "work/render-texmine",
  "paths": [
   "src/texmine/render.py",
   "src/texmine/assets/",
   "src/texmine/marginalia.py"
  ],
- "released": "2026-11-29T14:53Z"
+ "took_over": {
+  "by": "claude-code",
+  "session": "f22f0a",
+  "until": "2026-11-29T15:51Z",
+  "state": "released",
+  "branch": "work/render-texmine"
+ }
 }

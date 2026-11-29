@@ -1,0 +1,9 @@
+{
+  "job": "E002",
+  "items": [
+    {"span": "s10", "gloss": "the ground cost $c$ assigns a nonnegative price to every source–target pair", "intent": "introduces the pricing of mass movement; its values are collected into the cost matrix $C$ that the transport problem minimizes against", "subexpressions": {}},
+    {"span": "s14", "gloss": "entry $(i,j)$ of the cost matrix is the price of moving unit mass from $x_i$ to $y_j$", "intent": "packages the ground cost as a matrix so transport cost becomes the linear pairing $\\langle C, P \\rangle$; also feeds $M = \\max_{i,j} C_{ij}$", "subexpressions": {"x8": "price of moving one unit of mass from $x_i$ to $y_j$"}},
+    {"span": "s18", "gloss": "the couplings of $\\mu$ and $\\nu$ are the nonnegative $m \\times k$ matrices whose row sums are $a$ and column sums are $b$", "intent": "defines the transport polytope, the feasible set over which the Kantorovich problem (and later its entropic version) is optimized", "subexpressions": {"x9": "transport polytope of couplings of $\\mu$ and $\\nu$", "x10": "nonnegative plans with row sums $a$ and column sums $b$"}},
+    {"span": "s24", "gloss": "the optimal transport cost is the smallest total cost $\\sum_{i,j} C_{ij} P_{ij}$ over all couplings $P$ of $\\mu$ and $\\nu$", "intent": "states the Kantorovich problem, a linear program in $mk$ unknowns; this is the hard problem that adding entropy in §2 is meant to soften", "subexpressions": {"x11": "optimal transport cost between $\\mu$ and $\\nu$ under ground cost $c$"}}
+  ]
+}

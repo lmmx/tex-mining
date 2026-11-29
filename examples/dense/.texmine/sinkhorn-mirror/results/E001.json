@@ -1,0 +1,11 @@
+{
+  "job": "E001",
+  "items": [
+    {"span": "s1", "gloss": "the source set $\\mathcal{X}$ consists of the $m$ points $x_1$ through $x_m$", "intent": "fixes the finite set of sources; its size $m$ sets the dimension $m-1$ of the simplex $\\mathcal{P}(\\mathcal{X})$", "subexpressions": {}},
+    {"span": "s2", "gloss": "the target set $\\mathcal{Y}$ consists of the $k$ points $y_1$ through $y_k$", "intent": "fixes the finite set of targets; with $\\mathcal{X}$ it indexes the $m \\times k$ cost matrix and couplings", "subexpressions": {}},
+    {"span": "s6", "gloss": "$\\mu$ is a probability vector on the source points", "intent": "fixes the source marginal that every coupling's row sums must reproduce", "subexpressions": {"x4": "the simplex of probability vectors on $\\mathcal{X}$"}},
+    {"span": "s7", "gloss": "$\\nu$ is a probability vector on the target points", "intent": "fixes the target marginal that every coupling's column sums must reproduce", "subexpressions": {"x5": "the simplex of probability vectors on $\\mathcal{Y}$"}},
+    {"span": "s8", "gloss": "$a_i$ is the mass $\\mu$ places on source point $x_i$", "intent": "abbreviation: lets the source marginal be handled as a weight vector $a$ in the matrix formulas that follow", "subexpressions": {"x6": "mass of $\\mu$ at source point $x_i$"}},
+    {"span": "s9", "gloss": "$b_j$ is the mass $\\nu$ places on target point $y_j$", "intent": "abbreviation: lets the target marginal be handled as a weight vector $b$ in the matrix formulas that follow", "subexpressions": {"x7": "mass of $\\nu$ at target point $y_j$"}}
+  ]
+}

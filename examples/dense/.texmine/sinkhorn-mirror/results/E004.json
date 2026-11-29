@@ -1,0 +1,11 @@
+{
+  "job": "E004",
+  "items": [
+    {"span": "s46", "gloss": "scaling the rows of $K v$ by $u$ gives row sums equal to the source weights $a$", "intent": "the row-marginal constraint written in scaling coordinates; Sinkhorn solves it for $u$ with $v$ held fixed", "subexpressions": {}},
+    {"span": "s47", "gloss": "scaling the columns of $K^{\\top} u$ by $v$ gives column sums equal to the target weights $b$", "intent": "the column-marginal constraint in scaling coordinates; the alternate half of the pair Sinkhorn solves for $v$ with $u$ fixed", "subexpressions": {}},
+    {"span": "s52", "gloss": "update $u$ to make the rows match $a$ exactly given the current $v$, then update $v$ to make the columns match $b$ given the new $u$", "intent": "states Sinkhorn's iteration: alternately solving each marginal constraint exactly, each half-sweep an entrywise division", "subexpressions": {}},
+    {"span": "s55", "gloss": "the current plan is the Gibbs kernel with its rows rescaled by $u^{(\\ell)}$ and its columns by $v^{(\\ell)}$", "intent": "names the plan produced by the iterates so its marginal error can be measured; after a $v$-update only its rows are off", "subexpressions": {"x20": "rescales the rows of $K$ by $u^{(\\ell)}$", "x21": "rescales the columns of $K$ by $v^{(\\ell)}$"}},
+    {"span": "s57", "gloss": "the marginal error is the $\\ell_1$ distance between the current plan's row sums and the source weights $a$", "intent": "defines the stopping criterion: iterate until $\\delta_{\\ell} \\le \\tau$, which fixes the half-sweep count $L$", "subexpressions": {}},
+    {"span": "s62", "gloss": "the number of half-sweeps grows at most like $4R/\\tau$, where $R$ combines the scaled largest cost with the log of the smallest weight product", "intent": "quotes a standard iteration bound for Sinkhorn, with $R$ bounding the spread of the dual potentials; sets up the speed question", "subexpressions": {"x22": "dominant term: spread bound $R$ divided by the tolerance $\\tau$"}}
+  ]
+}

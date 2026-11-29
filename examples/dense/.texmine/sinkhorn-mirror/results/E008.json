@@ -1,0 +1,5 @@
+{"job":"E008","items":[
+{"span":"s116","gloss":"the Hilbert distance between two positive vectors is the log of the largest coordinate ratio minus the log of the smallest","intent":"defines the metric in which multiplication by $K$ is a contraction (Birkhoff), giving Sinkhorn's linear convergence rate","subexpressions":{"x45":"Hilbert projective distance between positive vectors $x$ and $x'$"}},
+{"span":"s124","gloss":"the projective diameter of the kernel is at most twice the inverse temperature times the largest price","intent":"bounds $\\Delta$, hence $\\kappa = \\tanh(\\Delta/4) < 1$, so the iteration converges linearly at rate $\\kappa^2$ per sweep; here $\\lambda$ is still $1/\\varepsilon$","subexpressions":{}},
+{"span":"s127","gloss":"the optimal plan rescaled on both sides by the inverse square roots of the marginal weights","intent":"defines the normalised kernel whose second singular value $\\lambda$ governs local convergence: $d_H$ shrinks by about $\\lambda^2$ per sweep","subexpressions":{}}
+]}

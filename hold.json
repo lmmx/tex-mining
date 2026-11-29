@@ -1,6 +1,6 @@
 {
  "line": "annotation-quality-eval",
- "state": "held",
+ "state": "released",
  "by": "claude-code",
  "instance": "080f9021",
  "session": "9214b4",
@@ -11,5 +11,6 @@
   "src/texmine/evaluate.py",
   "examples/*/gold.json",
   "tests/test_eval_quality.py"
- ]
+ ],
+ "released": "2026-11-29T14:53Z"
 }

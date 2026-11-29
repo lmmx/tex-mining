@@ -1,0 +1,12 @@
+{
+  "description": "Embedded $...$ inside \\text{...} within $$...$$ must not break the outer display span or TeX parser.",
+  "spans": [
+    "f(x) = 1 \\quad \\text{for all $x \\in S$}"
+  ],
+  "display_count": 1,
+  "parse_errors": 0,
+  "must_include_symbols": [
+    "f",
+    "x"
+  ]
+}

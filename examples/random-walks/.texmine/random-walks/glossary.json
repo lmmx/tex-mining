@@ -1,0 +1,916 @@
+{
+ "families": {
+  "\\pi": {
+   "id": "f15",
+   "hash": "acf7ba3804bd",
+   "senses": [
+    {
+     "gloss": "stationary distribution of the walk, a probability vector on $V$",
+     "intent": "the long-run distribution the walk converges to; mixing time measures distance to it (§3), reversibility is w.r.t. it (§4), and its smallest entry $\\pi_{\\min}$ enters the final bound (§5)",
+     "scope": "all",
+     "defined_at": "s17",
+     "template": "stationary probability of {sub}"
+    }
+   ],
+   "variants": {
+    "\\pi_{v}": "long-run fraction of time at $v$, equal to $d(v)/2|E|$",
+    "\\pi_{u}": "stationary probability of vertex $u$",
+    "\\pi_{\\min}": "smallest stationary mass, $\\min_v \\pi_v$; its log appears in the mixing-time bound"
+   },
+   "confidence": "high",
+   "source": "F003",
+   "agent": "claude worker"
+  },
+  "=": {
+   "id": "f2",
+   "hash": "8dbf2bf3101b",
+   "source": "builtin",
+   "confidence": "high",
+   "senses": [
+    {
+     "gloss": "equals",
+     "intent": "",
+     "scope": "all"
+    }
+   ],
+   "variants": {}
+  },
+  "|": {
+   "id": "f6",
+   "hash": "e9aebe7bf693",
+   "source": "builtin",
+   "confidence": "high",
+   "senses": [
+    {
+     "gloss": "absolute value / cardinality / norm",
+     "intent": "",
+     "scope": "all"
+    }
+   ],
+   "variants": {}
+  },
+  "\\in": {
+   "id": "f12",
+   "hash": "2976b9f42064",
+   "source": "builtin",
+   "confidence": "high",
+   "senses": [
+    {
+     "gloss": "is an element of",
+     "intent": "",
+     "scope": "all"
+    }
+   ],
+   "variants": {}
+  },
+  "\\sum": {
+   "id": "f16",
+   "hash": "8c41aeaf1681",
+   "source": "builtin",
+   "confidence": "high",
+   "senses": [
+    {
+     "gloss": "sum over",
+     "intent": "",
+     "scope": "all"
+    }
+   ],
+   "variants": {}
+  },
+  "\\min": {
+   "id": "f17",
+   "hash": "adb57435a455",
+   "source": "builtin",
+   "confidence": "high",
+   "senses": [
+    {
+     "gloss": "minimum",
+     "intent": "",
+     "scope": "all"
+    }
+   ],
+   "variants": {}
+  },
+  "\\|": {
+   "id": "f18",
+   "hash": "715dde18d409",
+   "source": "builtin",
+   "confidence": "high",
+   "senses": [
+    {
+     "gloss": "norm",
+     "intent": "",
+     "scope": "all"
+    }
+   ],
+   "variants": {}
+  },
+  "-": {
+   "id": "f20",
+   "hash": "d894d99a4edd",
+   "source": "builtin",
+   "confidence": "high",
+   "senses": [
+    {
+     "gloss": "minus",
+     "intent": "",
+     "scope": "all"
+    }
+   ],
+   "variants": {}
+  },
+  "\\max": {
+   "id": "f25",
+   "hash": "a7261bdb2bf3",
+   "source": "builtin",
+   "confidence": "high",
+   "senses": [
+    {
+     "gloss": "maximum",
+     "intent": "",
+     "scope": "all"
+    }
+   ],
+   "variants": {}
+  },
+  "\\cdot": {
+   "id": "f26",
+   "hash": "fdf5547b66c1",
+   "source": "builtin",
+   "confidence": "high",
+   "senses": [
+    {
+     "gloss": "times / inner product",
+     "intent": "",
+     "scope": "all"
+    }
+   ],
+   "variants": {}
+  },
+  "\\le": {
+   "id": "f27",
+   "hash": "1961dc23ad0d",
+   "source": "builtin",
+   "confidence": "high",
+   "senses": [
+    {
+     "gloss": "is less than or equal to",
+     "intent": "",
+     "scope": "all"
+    }
+   ],
+   "variants": {}
+  },
+  ">": {
+   "id": "f29",
+   "hash": "7a230e309d1d",
+   "source": "builtin",
+   "confidence": "high",
+   "senses": [
+    {
+     "gloss": "is greater than",
+     "intent": "",
+     "scope": "all"
+    }
+   ],
+   "variants": {}
+  },
+  "\\ge": {
+   "id": "f30",
+   "hash": "7d24efd3ec5b",
+   "source": "builtin",
+   "confidence": "high",
+   "senses": [
+    {
+     "gloss": "is greater than or equal to",
+     "intent": "",
+     "scope": "all"
+    }
+   ],
+   "variants": {}
+  },
+  "\\cdots": {
+   "id": "f31",
+   "hash": "a1ced8300d7b",
+   "source": "builtin",
+   "confidence": "high",
+   "senses": [
+    {
+     "gloss": "and so on",
+     "intent": "",
+     "scope": "all"
+    }
+   ],
+   "variants": {}
+  },
+  "\\to": {
+   "id": "f34",
+   "hash": "2ab55828e5a3",
+   "source": "builtin",
+   "confidence": "high",
+   "senses": [
+    {
+     "gloss": "maps to / tends to",
+     "intent": "",
+     "scope": "all"
+    }
+   ],
+   "variants": {}
+  },
+  "\\mathbb{R}": {
+   "id": "f35",
+   "hash": "dffe5b97c12a",
+   "source": "builtin",
+   "confidence": "high",
+   "senses": [
+    {
+     "gloss": "the real numbers",
+     "intent": "",
+     "scope": "all"
+    }
+   ],
+   "variants": {}
+  },
+  "\\log": {
+   "id": "f38",
+   "hash": "c1c764335de4",
+   "source": "builtin",
+   "confidence": "high",
+   "senses": [
+    {
+     "gloss": "logarithm",
+     "intent": "",
+     "scope": "all"
+    }
+   ],
+   "variants": {}
+  },
+  "+": {
+   "id": "f39",
+   "hash": "7a063f23dfa1",
+   "source": "builtin",
+   "confidence": "high",
+   "senses": [
+    {
+     "gloss": "plus",
+     "intent": "",
+     "scope": "all"
+    }
+   ],
+   "variants": {}
+  },
+  "\\mu": {
+   "id": "f19",
+   "hash": "8fa25363ad75",
+   "senses": [
+    {
+     "gloss": "first probability distribution on $V$ in the total variation distance",
+     "intent": "placeholder argument of the distance formula; instantiated with the walk's law $p^{(t)}_{u\\cdot}$ to measure how far it is from $\\pi$ (§3, §5)",
+     "scope": "all",
+     "defined_at": "s26",
+     "template": null
+    }
+   ],
+   "variants": {},
+   "confidence": "high",
+   "source": "F004",
+   "agent": "claude worker"
+  },
+  "\\nu": {
+   "id": "f21",
+   "hash": "0c6c8f014274",
+   "senses": [
+    {
+     "gloss": "second probability distribution on $V$ in the total variation distance",
+     "intent": "placeholder argument of the distance formula; instantiated with the stationary distribution $\\pi$ to measure distance from equilibrium (§3, §5)",
+     "scope": "all",
+     "defined_at": "s27",
+     "template": null
+    }
+   ],
+   "variants": {},
+   "confidence": "high",
+   "source": "F004",
+   "agent": "claude worker"
+  },
+  "\\mathrm{TV}": {
+   "id": "f22",
+   "hash": "9e237b3853f1",
+   "senses": [
+    {
+     "gloss": "total variation distance between two distributions on $V$",
+     "intent": "the measure of distance from equilibrium used to define the mixing time, and so the quantity the final bound controls (§3, §5)",
+     "scope": "all",
+     "defined_at": "s25",
+     "template": null
+    }
+   ],
+   "variants": {},
+   "confidence": "medium",
+   "source": "F004",
+   "agent": "claude worker"
+  },
+  "\\varepsilon": {
+   "id": "f23",
+   "hash": "ae2f7cd750f2",
+   "senses": [
+    {
+     "gloss": "tolerance: target total variation distance from $\\pi$",
+     "intent": "sets how close to stationarity counts as mixed; enters the definition of $t_{\\mathrm{mix}}(\\varepsilon)$ and the $\\log(1/\\varepsilon)$ term of the bound (§3, §5)",
+     "scope": "all",
+     "defined_at": "s29",
+     "template": null
+    }
+   ],
+   "variants": {},
+   "confidence": "high",
+   "source": "F004",
+   "agent": "claude worker"
+  },
+  "\\mathrm{mix}": {
+   "id": "f24",
+   "hash": "12ad8329da45",
+   "senses": [
+    {
+     "gloss": "label marking the mixing time $t_{\\mathrm{mix}}(\\varepsilon)$",
+     "intent": "text subscript naming the mixing time, the number of steps until the walk forgets its start, which the spectral-gap bound estimates (§3, §5)",
+     "scope": "all",
+     "defined_at": "s31",
+     "template": null
+    }
+   ],
+   "variants": {},
+   "confidence": "medium",
+   "source": "F004",
+   "agent": "claude worker"
+  },
+  "u": {
+   "id": "f11",
+   "hash": "79d26ae15850",
+   "senses": [
+    {
+     "gloss": "vertex of $G$, used as the starting vertex or as a summation/maximisation index",
+     "intent": "names the walk's starting point (first index of $P_{uv}$, $p^{(t)}_{uv}$); the mixing time takes the worst case $\\max_u$ over starts, and $u$ is summed over in the Dirichlet energy (§3–4)",
+     "scope": "all",
+     "defined_at": "s10",
+     "template": null
+    }
+   ],
+   "variants": {},
+   "confidence": "high",
+   "source": "F002",
+   "agent": "claude worker"
+  },
+  "p": {
+   "id": "f13",
+   "hash": "b68d08faf270",
+   "senses": [
+    {
+     "gloss": "t-step transition probability of the walk",
+     "intent": "equals the matrix entry $(P^t)_{uv}$; its row $p^{(t)}_{u\\cdot}$ is the walk's law after $t$ steps, whose distance to $\\pi$ defines the mixing time (§3)",
+     "scope": "all",
+     "defined_at": "s12",
+     "template": "probability of going from {sub.0} to {sub.1} in {sup.0} steps"
+    }
+   ],
+   "variants": {
+    "p_{u\\cdot}^{(t)}": "distribution of the walk's position after $t$ steps when started at $u$"
+   },
+   "confidence": "high",
+   "source": "F002",
+   "agent": "claude worker"
+  },
+  "t": {
+   "id": "f14",
+   "hash": "685134ba2daa",
+   "senses": [
+    {
+     "gloss": "number of steps of the walk (time)",
+     "intent": "counts steps in $p^{(t)}_{uv}$ and is the quantity minimised in the mixing time $t_{\\mathrm{mix}}(\\varepsilon)$, which the spectral-gap bound controls (§5)",
+     "scope": "all",
+     "defined_at": "s12",
+     "template": null
+    }
+   ],
+   "variants": {
+    "t_{\\mathrm{mix}}": "mixing time: first time every start is within $\\varepsilon$ of $\\pi$ in total variation"
+   },
+   "confidence": "high",
+   "source": "F002",
+   "agent": "claude worker"
+  },
+  "\\lambda": {
+   "id": "f28",
+   "hash": "dac536569044",
+   "senses": [
+    {
+     "gloss": "eigenvalue of the transition matrix $P$, indexed in decreasing order",
+     "intent": "its second-largest eigenvalue $\\lambda_2$ defines the spectral gap $\\gamma = 1-\\lambda_2$, which controls the mixing-time bound in §5",
+     "scope": "all",
+     "defined_at": "s34",
+     "template": "{sub}-th largest eigenvalue of $P$"
+    }
+   ],
+   "variants": {
+    "\\lambda_{1}": "largest eigenvalue of $P$, equal to 1",
+    "\\lambda_{2}": "second-largest eigenvalue of $P$; the spectral gap is $1-\\lambda_2$",
+    "\\lambda_{n}": "smallest eigenvalue of $P$, at least $-1$"
+   },
+   "confidence": "high",
+   "source": "F005",
+   "agent": "claude worker"
+  },
+  "\\gamma": {
+   "id": "f32",
+   "hash": "2d2f413ba254",
+   "senses": [
+    {
+     "gloss": "spectral gap of the walk, $1-\\lambda_2$",
+     "intent": "the single number attached to the network that governs forgetting: large gap means fast mixing, a bottleneck makes it small; appears as $1/\\gamma$ in the mixing-time bound (§5)",
+     "scope": "all",
+     "defined_at": "s36",
+     "template": null
+    }
+   ],
+   "variants": {},
+   "confidence": "high",
+   "source": "F005",
+   "agent": "claude worker"
+  },
+  "f": {
+   "id": "f33",
+   "hash": "c04c82f23e56",
+   "senses": [
+    {
+     "gloss": "real-valued function on the vertices, $f : V \\to \\mathbb{R}$",
+     "intent": "test function in the variational characterisation of $\\gamma$: minimising Dirichlet energy over non-constant $f$ gives the gap, and small energy signals a bottleneck",
+     "scope": "all",
+     "defined_at": "s37",
+     "template": null
+    }
+   ],
+   "variants": {},
+   "confidence": "high",
+   "source": "F005",
+   "agent": "claude worker"
+  },
+  "\\mathcal{E}": {
+   "id": "f36",
+   "hash": "6c6694525afd",
+   "senses": [
+    {
+     "gloss": "Dirichlet energy of a function on $V$",
+     "intent": "measures how much $f$ varies across edges, weighted by $\\pi_u P_{uv}$; its ratio to $\\operatorname{Var}_\\pi(f)$, minimised, equals the spectral gap $\\gamma$ (§4)",
+     "scope": "all",
+     "defined_at": "s38",
+     "template": null
+    }
+   ],
+   "variants": {},
+   "confidence": "high",
+   "source": "F005",
+   "agent": "claude worker"
+  },
+  "\\operatorname{Var}": {
+   "id": "f37",
+   "hash": "ec2c05b860d9",
+   "senses": [
+    {
+     "gloss": "variance of a function under the stationary distribution $\\pi$",
+     "intent": "normalises the Dirichlet energy in the variational formula $\\gamma = \\min_f \\mathcal{E}(f)/\\operatorname{Var}_\\pi(f)$; the text does not define it explicitly",
+     "scope": "all",
+     "defined_at": null,
+     "template": null
+    }
+   ],
+   "variants": {
+    "\\operatorname{Var}_{\\pi}": "variance of $f$ with respect to the stationary distribution $\\pi$"
+   },
+   "confidence": "medium",
+   "source": "F005",
+   "agent": "claude worker"
+  },
+  "G": {
+   "id": "f1",
+   "hash": "d34dc5fb4d1d",
+   "senses": [
+    {
+     "gloss": "finite connected undirected graph the walk lives on",
+     "intent": "the network being walked on; its structure (degrees, spectral gap) governs how fast the walk forgets its start",
+     "scope": "all",
+     "defined_at": "s1",
+     "template": null
+    }
+   ],
+   "variants": {},
+   "confidence": "high",
+   "source": "F001",
+   "agent": "claude worker"
+  },
+  "V": {
+   "id": "f3",
+   "hash": "3c365926b9fa",
+   "senses": [
+    {
+     "gloss": "vertex set of $G$, with $n = |V|$ vertices",
+     "intent": "state space of the walk; stationary distributions, total variation sums and functions $f : V \\to \\mathbb{R}$ are all taken over it",
+     "scope": "all",
+     "defined_at": "s1",
+     "template": null
+    }
+   ],
+   "variants": {},
+   "confidence": "high",
+   "source": "F001",
+   "agent": "claude worker"
+  },
+  "E": {
+   "id": "f4",
+   "hash": "e1ed86d4ec85",
+   "senses": [
+    {
+     "gloss": "edge set of $G$; $|E|$ is the number of edges",
+     "intent": "defines which steps are allowed in $P$; $2|E|$ normalizes the degree-proportional stationary distribution (§2). Distinct from the Dirichlet energy $\\mathcal{E}$",
+     "scope": [
+      1,
+      2
+     ],
+     "defined_at": "s1",
+     "template": null
+    }
+   ],
+   "variants": {},
+   "confidence": "high",
+   "source": "F001",
+   "agent": "claude worker"
+  },
+  "n": {
+   "id": "f5",
+   "hash": "5e6c04d1be81",
+   "senses": [
+    {
+     "gloss": "number of vertices $|V|$ of $G$ (also the number of eigenvalues of $P$)",
+     "intent": "size of the graph; the eigenvalues $\\lambda_1,\\dots,\\lambda_n$ of $P$ are indexed up to $n$, one per vertex",
+     "scope": [
+      1,
+      4
+     ],
+     "defined_at": "s2",
+     "template": null
+    },
+    {
+     "gloss": "number of steps the walk has taken so far",
+     "intent": "time index in the final bound: after $n \\ge t_{\\mathrm{mix}}(\\varepsilon)$ steps the walk is within $\\varepsilon$ of $\\pi$ (§5)",
+     "scope": [
+      5
+     ],
+     "defined_at": "s44",
+     "template": null
+    }
+   ],
+   "variants": {},
+   "confidence": "high",
+   "source": "F001",
+   "agent": "claude worker"
+  },
+  "v": {
+   "id": "f7",
+   "hash": "2998e711fe6a",
+   "senses": [
+    {
+     "gloss": "a vertex of $G$",
+     "intent": "generic vertex; used as target of a step, argument of $d(v)$, $\\pi_v$, and summation index over $V$ in total variation and Dirichlet energy",
+     "scope": "all",
+     "defined_at": "s3",
+     "template": null
+    }
+   ],
+   "variants": {},
+   "confidence": "high",
+   "source": "F001",
+   "agent": "claude worker"
+  },
+  "d": {
+   "id": "f8",
+   "hash": "10be11d02d88",
+   "senses": [
+    {
+     "gloss": "degree of a vertex: number of edges incident to it",
+     "intent": "sets the step probabilities $1/d(u)$ in $P$ and makes the stationary distribution proportional to degree, $\\pi_v = d(v)/2|E|$",
+     "scope": [
+      1,
+      2
+     ],
+     "defined_at": "s4",
+     "template": "degree of vertex {arg}"
+    }
+   ],
+   "variants": {},
+   "confidence": "high",
+   "source": "F001",
+   "agent": "claude worker"
+  },
+  "X": {
+   "id": "f9",
+   "hash": "b6cb8dfbd629",
+   "senses": [
+    {
+     "gloss": "position of the random walk after the indicated number of steps",
+     "intent": "the walk itself: $X_0$ is its starting vertex, and the final bound says the law of $X_n$ is close to $\\pi$ whatever $X_0$ was",
+     "scope": "all",
+     "defined_at": "s6",
+     "template": "position of the walk after {sub} steps"
+    }
+   ],
+   "variants": {
+    "X_{0}": "starting vertex of the walk",
+    "X_{n}": "position of the walk after $n$ steps"
+   },
+   "confidence": "high",
+   "source": "F001",
+   "agent": "claude worker"
+  },
+  "P": {
+   "id": "f10",
+   "hash": "46763cf27108",
+   "senses": [
+    {
+     "gloss": "transition matrix of the simple random walk",
+     "intent": "its powers give where the walk is after $t$ steps; stationarity is $\\pi P = \\pi$, and its second eigenvalue sets the mixing rate (§4-5)",
+     "scope": "all",
+     "defined_at": "s7",
+     "template": null
+    }
+   ],
+   "variants": {
+    "P_{uv}": "probability of stepping from $u$ to $v$ ($1/d(u)$ if $\\{u,v\\}\\in E$, else 0)"
+   },
+   "confidence": "high",
+   "source": "F001",
+   "agent": "claude worker"
+  }
+ },
+ "equations": {
+  "s1": {
+   "tex_hash": "a31abd21485a",
+   "gloss": "the graph $G$ is given as a pair: a vertex set $V$ together with an edge set $E$.",
+   "intent": "fixes the setting of the whole note: a finite connected graph on which the random walk runs and whose size $n = |V|$ enters later.",
+   "source": "E001",
+   "agent": "claude worker",
+   "subexpressions": {
+    "x1": {
+     "gloss": "the pair of vertex set and edge set that specifies the graph",
+     "tex": "(V, E)"
+    }
+   }
+  },
+  "s8": {
+   "tex_hash": "a871646f33e0",
+   "gloss": "from $u$ the walk steps to each neighbour $v$ with probability $1/d(u)$, and to a non-neighbour with probability $0$.",
+   "intent": "makes the verbal rule \"move to a uniformly random neighbour\" precise as the transition matrix $P$, which later sections use for $p^{(t)}_{uv}$, stationarity and the spectral gap.",
+   "source": "E001",
+   "agent": "claude worker",
+   "subexpressions": {
+    "x3": {
+     "gloss": "case split: uniform weight on neighbours, zero elsewhere",
+     "tex": "\\begin{cases} \\dfrac{1}{d(u)} & \\text{if } \\{u, v\\} \\in E, \\\\ 0 & \\text{otherwise,} \\end{cases}"
+    },
+    "x4": {
+     "gloss": "uniform probability over the $d(u)$ neighbours of $u$",
+     "tex": "\\dfrac{1}{d(u)}"
+    },
+    "x6": {
+     "gloss": "the unordered edge between $u$ and $v$, i.e. $u$ and $v$ are adjacent",
+     "tex": "\\{u, v\\}"
+    }
+   }
+  },
+  "s19": {
+   "tex_hash": "b4c76f5c3ac2",
+   "gloss": "one step of the walk leaves $\\pi$ unchanged: $\\pi$ is a left fixed vector of $P$.",
+   "intent": "defines stationarity; the next display solves it explicitly for the simple random walk.",
+   "source": "E002",
+   "agent": "claude worker",
+   "subexpressions": {}
+  },
+  "s22": {
+   "tex_hash": "539a3109a728",
+   "gloss": "the stationary mass of $v$ is its degree divided by $2|E|$, so it is proportional to degree.",
+   "intent": "gives the explicit stationary distribution of simple random walk; the walk's long-run behaviour is the target that later distance bounds measure against.",
+   "source": "E002",
+   "agent": "claude worker",
+   "subexpressions": {
+    "x7": {
+     "gloss": "degree of $v$ normalised by the total degree $2|E|$",
+     "tex": "\\frac{d(v)}{2|E|}"
+    }
+   }
+  },
+  "s23": {
+   "tex_hash": "79ef83f80d70",
+   "gloss": "the degrees over all vertices add up to twice the number of edges, since each edge has two endpoints.",
+   "intent": "shows the masses $d(v)/2|E|$ sum to $1$, so $\\pi$ really is a probability vector.",
+   "source": "E002",
+   "agent": "claude worker",
+   "subexpressions": {}
+  },
+  "s25": {
+   "tex_hash": "52b1120d4c8f",
+   "gloss": "the total variation distance between $\\mu$ and $\\nu$ is half the sum, over all vertices, of the absolute difference of their probabilities.",
+   "intent": "defines the distance used in §3 to measure how far the walk's distribution is from equilibrium; it is the metric inside the mixing time.",
+   "source": "E003",
+   "agent": "claude worker",
+   "subexpressions": {
+    "x10": {
+     "gloss": "normalising factor so the distance lies between 0 and 1",
+     "tex": "\\frac{1}{2}"
+    },
+    "x11": {
+     "gloss": "probability $\\mu$ assigns to vertex $v$",
+     "tex": "\\mu(v)"
+    },
+    "x12": {
+     "gloss": "probability $\\nu$ assigns to vertex $v$",
+     "tex": "\\nu(v)"
+    }
+   }
+  },
+  "s31": {
+   "tex_hash": "0639240061b3",
+   "gloss": "the mixing time $t_{\\mathrm{mix}}(\\varepsilon)$ is the least $t$ such that from every starting vertex the walk is within $\\varepsilon$ of $\\pi$ in total variation.",
+   "intent": "makes precise the question of how many steps until the walk forgets its start; the bound in §5 is stated for this quantity.",
+   "source": "E003",
+   "agent": "claude worker",
+   "subexpressions": {
+    "x13": {
+     "gloss": "the mixing time at tolerance $\\varepsilon$",
+     "tex": "t_{\\mathrm{mix}}(\\varepsilon)"
+    },
+    "x14": {
+     "gloss": "the set of times $t$ at which the worst-case start is within $\\varepsilon$ of $\\pi$",
+     "tex": "\\{ t : \\max_{u} \\| p^{(t)}_{u \\cdot} - \\pi \\|_{\\mathrm{TV}} \\le \\varepsilon \\}"
+    }
+   }
+  },
+  "s38": {
+   "tex_hash": "7241e540ed42",
+   "gloss": "the Dirichlet energy of $f$ is half the sum over pairs of vertices of the stationary-weighted transition probability times the squared difference of $f$ across the pair.",
+   "intent": "defines the energy that measures how much $f$ varies across edges; it is the numerator in the variational characterisation of the spectral gap $\\gamma$.",
+   "source": "E004",
+   "agent": "claude worker",
+   "subexpressions": {
+    "x15": {
+     "gloss": "Dirichlet energy of the function $f$",
+     "tex": "\\mathcal{E}(f)"
+    },
+    "x16": {
+     "gloss": "factor $1/2$ since each pair of vertices is counted twice in the sum",
+     "tex": "\\frac{1}{2}"
+    }
+   }
+  },
+  "s39": {
+   "tex_hash": "886df53ea2c9",
+   "gloss": "the spectral gap is the smallest value, over non-constant $f$, of the ratio of Dirichlet energy to variance under $\\pi$.",
+   "intent": "gives a variational description of $\\gamma$: a small ratio means some $f$ barely varies across edges, i.e. a bottleneck, which is why a small gap means slow mixing.",
+   "source": "E004",
+   "agent": "claude worker",
+   "subexpressions": {
+    "x19": {
+     "gloss": "Dirichlet energy of $f$, how much $f$ varies across edges",
+     "tex": "\\mathcal{E}(f)"
+    },
+    "x20": {
+     "gloss": "variance of $f$ under the stationary distribution $\\pi$",
+     "tex": "\\operatorname{Var}_\\pi(f)"
+    }
+   }
+  },
+  "s43": {
+   "tex_hash": "55c0554121e0",
+   "gloss": "the mixing time is at most $1/\\gamma$ times the log of $1/(\\varepsilon \\pi_{\\min})$, which equals $1/(1-\\lambda_2)$ times the sum of $\\log(1/\\varepsilon)$ and $\\log(1/\\pi_{\\min})$.",
+   "intent": "the note's main result: it bounds the mixing time by the spectral gap, so a large gap means fast forgetting; the second line rewrites $\\gamma$ as $1-\\lambda_2$ and splits the logarithm.",
+   "source": "E005",
+   "agent": "claude worker",
+   "subexpressions": {
+    "x21": {
+     "gloss": "mixing time at tolerance $\\varepsilon$, the quantity being bounded",
+     "tex": "t_{\\mathrm{mix}}(\\varepsilon)"
+    },
+    "x22": {
+     "gloss": "inverse of the spectral gap, the relaxation scale",
+     "tex": "\\frac{1}{\\gamma}"
+    },
+    "x23": {
+     "gloss": "inverse of tolerance times the smallest stationary probability",
+     "tex": "\\frac{1}{\\varepsilon \\, \\pi_{\\min}}"
+    },
+    "x24": {
+     "gloss": "inverse spectral gap written as $1/(1-\\lambda_2)$",
+     "tex": "\\frac{1}{1 - \\lambda_2}"
+    },
+    "x25": {
+     "gloss": "sum of the tolerance term and the smallest-stationary-probability term",
+     "tex": "\\left( \\log \\frac{1}{\\varepsilon} + \\log \\frac{1}{\\pi_{\\min}} \\right)"
+    },
+    "x26": {
+     "gloss": "inverse tolerance; its log is the cost of a finer accuracy",
+     "tex": "\\frac{1}{\\varepsilon}"
+    },
+    "x27": {
+     "gloss": "inverse of the smallest stationary probability; its log is a graph-dependent offset",
+     "tex": "\\frac{1}{\\pi_{\\min}}"
+    }
+   }
+  },
+  "s45": {
+   "tex_hash": "9a7ff0e92dfa",
+   "gloss": "the number of steps $n$ taken so far is at least the mixing time $t_{\\mathrm{mix}}(\\varepsilon)$.",
+   "intent": "turns the bound into a guarantee: once $n$ reaches the mixing time, the law of $X_n$ is within $\\varepsilon$ of $\\pi$ whatever the starting vertex.",
+   "source": "E005",
+   "agent": "claude worker",
+   "subexpressions": {
+    "x28": {
+     "gloss": "mixing time at tolerance $\\varepsilon$, the threshold for the number of steps",
+     "tex": "t_{\\mathrm{mix}}(\\varepsilon)"
+    }
+   }
+  }
+ },
+ "subexprs": {},
+ "version": 1,
+ "doc_sha": "1d27455d67b3",
+ "updated": "2026-11-29T13:50:34+00:00",
+ "asides": {
+  "anc_b16": {
+   "anchor": "anc_b16",
+   "block": 16,
+   "kind": "formal-unpack",
+   "placement": "margin",
+   "title": "Reading the mixing-time definition",
+   "body": "Here $p^{(t)}_{u\\cdot}$ is row $u$ of $P^t$: the distribution of the walk after $t$ steps from $u$. The TV distance $\\|p^{(t)}_{u\\cdot}-\\pi\\|_{\\mathrm{TV}}$ says how far that distribution still is from equilibrium. Taking $\\max_u$ makes the worst starting vertex the one that counts, so $t_{\\mathrm{mix}}(\\varepsilon)$ is the first $t$ at which every start is within $\\varepsilon$ of $\\pi$.",
+   "anchor_text": "",
+   "source": "D001",
+   "agent": "claude worker"
+  },
+  "anc_b24": {
+   "anchor": "anc_b24",
+   "block": 24,
+   "kind": "bridge",
+   "placement": "margin",
+   "title": "The goal of the note, in one display",
+   "body": "This is the answer to the opening question. The first line says the number of steps to get within $\\varepsilon$ of $\\pi$ scales like $1/\\gamma$ times a logarithm. The second line only substitutes $\\gamma = 1-\\lambda_2$ and splits the log, so the cost separates: $\\log(1/\\varepsilon)$ is the price of accuracy, and $\\log(1/\\pi_{\\min})$ is the price of the least likely vertex. A larger gap means faster forgetting.",
+   "anchor_text": "",
+   "source": "D003",
+   "agent": "claude worker"
+  },
+  "anc_b20": {
+   "anchor": "anc_b20",
+   "block": 20,
+   "kind": "intuition",
+   "placement": "margin",
+   "title": "Energy as traffic-weighted roughness",
+   "body": "In stationarity, $\\pi_u P_{uv}$ is the long-run rate at which the walk crosses the edge from $u$ to $v$. So the sum adds up the squared jump $(f(u)-f(v))^2$ across each edge, weighted by how much traffic uses it. $\\mathcal{E}(f)$ is small exactly when $f$ barely changes where the walk actually goes, so a non-constant $f$ with small energy signals a bottleneck: it varies only across rarely used edges.",
+   "anchor_text": "",
+   "source": "D002",
+   "agent": "claude worker"
+  }
+ },
+ "triage": {
+  "selected": [
+   {
+    "anchor": "anc_b16",
+    "kind": "formal-unpack",
+    "placement": "margin",
+    "focus": "Unpack the mixing-time definition piece by piece: p^{(t)}_{u.} is the row of the t-step matrix (the distribution after t steps from u), the TV distance to pi measures how far it is from equilibrium, and the max over u means the worst starting vertex must be within epsilon."
+   },
+   {
+    "anchor": "anc_b20",
+    "kind": "intuition",
+    "placement": "margin",
+    "focus": "Give the picture behind the Dirichlet energy: pi_u P_uv is the long-run rate of traversing edge u to v, so the sum adds up squared differences of f across edges weighted by traffic. Energy is small exactly when f changes little where the walk actually goes, which is why it detects a bottleneck."
+   },
+   {
+    "anchor": "anc_b24",
+    "kind": "bridge",
+    "placement": "margin",
+    "focus": "Read the two lines of the bound as the goal of the note: the first line says mixing time grows like 1/gap times log(1/(eps*pi_min)); the second just substitutes gamma = 1 - lambda_2 and splits the log, showing the cost separates into accuracy (log 1/eps) and the smallest stationary mass (log 1/pi_min)."
+   }
+  ],
+  "blocks": {
+   "anc_b20": 20,
+   "anc_b24": 24,
+   "anc_b2": 2,
+   "anc_b25": 25,
+   "anc_b18": 18,
+   "anc_b10": 10,
+   "anc_b4": 4,
+   "anc_b21": 21,
+   "anc_b16": 16,
+   "anc_b5": 5,
+   "anc_b14": 14,
+   "anc_b11": 11
+  },
+  "rationale": "Left out anc_b2, anc_b4, anc_b5, anc_b10, anc_b11, anc_b14 and anc_b18 because the author's prose already explains them (including the overloaded n in b18 and b25), and anc_b21 because it already states the bottleneck meaning. Kept the three bare displayed equations that carry the argument and are spread apart."
+ }
+}

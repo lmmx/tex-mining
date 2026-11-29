@@ -1,0 +1,50 @@
+{
+ "id": "F003",
+ "stage": 1,
+ "kind": "families",
+ "isolated": false,
+ "section": 2,
+ "items": [
+  {
+   "key": "\\pi",
+   "category": "identifier",
+   "occurrences": 15,
+   "variants": [
+    "\\pi",
+    "\\pi_{v}",
+    "\\pi_{\\min}",
+    "\\pi_{u}"
+   ],
+   "sections": [
+    "§2 2. The stationary distribution",
+    "§3 3. Distance to stationarity",
+    "§4 4. The spectral gap",
+    "§5 5. The bound"
+   ],
+   "definitions": [
+    "[s20 · §2 2. The stationary distribution · where-is] For simple random walk the stationary distribution is proportional to degree, where $\\pi_v$ is the long-run fraction of time spent at $v$:",
+    "[s24 · §2 2. The stationary distribution · math=] We write $\\pi_{\\min} = \\min_{v} \\pi_v$ for the smallest stationary mass.",
+    "[s22 · §2 2. The stationary distribution · math=] For simple random walk the stationary distribution is proportional to degree, where $\\pi_v$ is the long-run fraction of time spent at $v$: $\\pi_v = \\frac{d(v)}{2|E|}.$"
+   ],
+   "contexts": [
+    "[s17 · §2 2. The stationary distribution] A probability vector $\\pi$ on $V$ is stationary if one step of the walk leaves it unchanged:",
+    "[s30 · §3 3. Distance to stationarity] The mixing time is the first time at which every starting point is within $\\varepsilon$ of $\\pi$:",
+    "[s33 · §4 4. The spectral gap] The matrix $P$ is reversible with respect to $\\pi$, so its eigenvalues are real and can be ordered $1 = \\lambda_1 > \\lambda_2 \\ge \\cdots \\ge \\lambda_n \\ge -1$.",
+    "[s43 · §5 5. The bound] Combining the spectral decomposition of $P$ with Cauchy–Schwarz gives the standard estimate $\\begin{aligned} t_{\\mathrm{mix}}(\\varepsilon) &\\le \\frac{1}{\\gamma} \\log \\frac{1}{\\varepsilon \\, \\pi_{\\min}} \\\\ &= \\frac{1}{1 - \\lambda_2} \\left( \\log \\frac{1}{\\varepsilon} + \\log \\frac{1}{\\pi_{\\min}} \\right). \\end{aligned}$"
+   ],
+   "appears_with": [
+    "v",
+    "P",
+    "t",
+    "u",
+    "\\varepsilon",
+    "\\mathrm{mix}"
+   ],
+   "flags": [
+    "used-before-defined"
+   ]
+  }
+ ],
+ "prompt_version": "1",
+ "hash": "18dce70e170d"
+}

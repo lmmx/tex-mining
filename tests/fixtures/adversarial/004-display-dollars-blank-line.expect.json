@@ -1,0 +1,9 @@
+{
+  "description": "Blank line inside $$...$$ must not desync closing $$ onto following prose.",
+  "spans_must_include": [
+    "c = 3"
+  ],
+  "spans_must_not_contain_text": [
+    "Some prose"
+  ]
+}

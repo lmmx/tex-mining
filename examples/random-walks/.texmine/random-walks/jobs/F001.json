@@ -1,0 +1,250 @@
+{
+ "id": "F001",
+ "stage": 1,
+ "kind": "families",
+ "isolated": false,
+ "section": 1,
+ "items": [
+  {
+   "key": "G",
+   "category": "identifier",
+   "occurrences": 1,
+   "variants": [
+    "G"
+   ],
+   "sections": [
+    "§1 1. Walks on graphs"
+   ],
+   "definitions": [
+    "[s1 · §1 1. Walks on graphs · math=] Let $G = (V, E)$ be a finite connected graph, with $n = |V|$ vertices."
+   ],
+   "contexts": [],
+   "appears_with": [
+    "E",
+    "V"
+   ]
+  },
+  {
+   "key": "V",
+   "category": "identifier",
+   "occurrences": 7,
+   "variants": [
+    "V"
+   ],
+   "sections": [
+    "§1 1. Walks on graphs",
+    "§2 2. The stationary distribution",
+    "§3 3. Distance to stationarity",
+    "§4 4. The spectral gap"
+   ],
+   "definitions": [
+    "[s1 · §1 1. Walks on graphs · component-of:G] Let $G = (V, E)$ be a finite connected graph, with $n = |V|$ vertices."
+   ],
+   "contexts": [
+    "[s18 · §2 2. The stationary distribution] A probability vector $\\pi$ on $V$ is stationary if one step of the walk leaves it unchanged:",
+    "[s25 · §3 3. Distance to stationarity] To measure how far the walk is from equilibrium we use total variation distance, $\\| \\mu - \\nu \\|_{\\mathrm{TV}} = \\frac{1}{2} \\sum_{v \\in V} | \\mu(v) - \\nu(v) |,$",
+    "[s37 · §4 4. The spectral gap] The Dirichlet energy of a function $f : V \\to \\mathbb{R}$ is",
+    "[s23 · §2 2. The stationary distribution] Since $\\sum_{v \\in V} d(v) = 2|E|$, this is indeed a probability vector."
+   ],
+   "appears_with": [
+    "E",
+    "v",
+    "G",
+    "n",
+    "d",
+    "\\mathrm{TV}"
+   ]
+  },
+  {
+   "key": "E",
+   "category": "identifier",
+   "occurrences": 4,
+   "variants": [
+    "E"
+   ],
+   "sections": [
+    "§1 1. Walks on graphs",
+    "§2 2. The stationary distribution"
+   ],
+   "definitions": [
+    "[s1 · §1 1. Walks on graphs · component-of:G] Let $G = (V, E)$ be a finite connected graph, with $n = |V|$ vertices."
+   ],
+   "contexts": [
+    "[s8 · §1 1. Walks on graphs] Its transition matrix $P$ has entries $P_{uv} = \\begin{cases} \\dfrac{1}{d(u)} & \\text{if } \\{u, v\\} \\in E, \\\\ 0 & \\text{otherwise,} \\end{cases}$",
+    "[s22 · §2 2. The stationary distribution] For simple random walk the stationary distribution is proportional to degree, where $\\pi_v$ is the long-run fraction of time spent at $v$: $\\pi_v = \\frac{d(v)}{2|E|}.$",
+    "[s23 · §2 2. The stationary distribution] Since $\\sum_{v \\in V} d(v) = 2|E|$, this is indeed a probability vector."
+   ],
+   "appears_with": [
+    "d",
+    "v",
+    "V",
+    "G",
+    "u",
+    "P"
+   ],
+   "same_letter_other_fonts": [
+    "\\mathcal{E}"
+   ],
+   "flags": [
+    "font-collision"
+   ]
+  },
+  {
+   "key": "n",
+   "category": "identifier",
+   "occurrences": 6,
+   "variants": [
+    "n"
+   ],
+   "sections": [
+    "§1 1. Walks on graphs",
+    "§4 4. The spectral gap",
+    "§5 5. The bound"
+   ],
+   "definitions": [
+    "[s44 · §5 5. The bound · let-be] Now let $n$ denote the number of steps taken so far.",
+    "[s2 · §1 1. Walks on graphs · math=] Let $G = (V, E)$ be a finite connected graph, with $n = |V|$ vertices.",
+    "[s35 · §4 4. The spectral gap · appositive-before] Here the index runs up to $n$ because there is one eigenvalue per vertex."
+   ],
+   "contexts": [
+    "[s34 · §4 4. The spectral gap] The matrix $P$ is reversible with respect to $\\pi$, so its eigenvalues are real and can be ordered $1 = \\lambda_1 > \\lambda_2 \\ge \\cdots \\ge \\lambda_n \\ge -1$.",
+    "[s45 · §5 5. The bound] After $n \\ge t_{\\mathrm{mix}}(\\varepsilon)$ steps, the law of $X_n$ is within $\\varepsilon$ of $\\pi$ no matter where the walk started."
+   ],
+   "appears_with": [
+    "V",
+    "\\lambda",
+    "t",
+    "\\mathrm{mix}",
+    "\\varepsilon",
+    "X"
+   ],
+   "flags": [
+    "used-before-defined"
+   ]
+  },
+  {
+   "key": "v",
+   "category": "identifier",
+   "occurrences": 25,
+   "variants": [
+    "v"
+   ],
+   "sections": [
+    "§1 1. Walks on graphs",
+    "§2 2. The stationary distribution",
+    "§3 3. Distance to stationarity",
+    "§4 4. The spectral gap"
+   ],
+   "definitions": [
+    "[s3 · §1 1. Walks on graphs · appositive-before] For a vertex $v$ we write $d(v)$ for its degree, the number of edges incident to $v$.",
+    "[s21 · §2 2. The stationary distribution · appositive-before] For simple random walk the stationary distribution is proportional to degree, where $\\pi_v$ is the long-run fraction of time spent at $v$:"
+   ],
+   "contexts": [
+    "[s8 · §1 1. Walks on graphs] Its transition matrix $P$ has entries $P_{uv} = \\begin{cases} \\dfrac{1}{d(u)} & \\text{if } \\{u, v\\} \\in E, \\\\ 0 & \\text{otherwise,} \\end{cases}$",
+    "[s22 · §2 2. The stationary distribution] For simple random walk the stationary distribution is proportional to degree, where $\\pi_v$ is the long-run fraction of time spent at $v$: $\\pi_v = \\frac{d(v)}{2|E|}.$",
+    "[s25 · §3 3. Distance to stationarity] To measure how far the walk is from equilibrium we use total variation distance, $\\| \\mu - \\nu \\|_{\\mathrm{TV}} = \\frac{1}{2} \\sum_{v \\in V} | \\mu(v) - \\nu(v) |,$",
+    "[s38 · §4 4. The spectral gap] The Dirichlet energy of a function $f : V \\to \\mathbb{R}$ is $\\mathcal{E}(f) = \\frac{1}{2} \\sum_{u, v} \\pi_u P_{uv} \\bigl( f(u) - f(v) \\bigr)^2 ,$"
+   ],
+   "appears_with": [
+    "u",
+    "d",
+    "P",
+    "\\pi",
+    "E",
+    "t"
+   ]
+  },
+  {
+   "key": "d",
+   "category": "identifier",
+   "occurrences": 4,
+   "variants": [
+    "d"
+   ],
+   "sections": [
+    "§1 1. Walks on graphs",
+    "§2 2. The stationary distribution"
+   ],
+   "definitions": [
+    "[s4 · §1 1. Walks on graphs · write-for] For a vertex $v$ we write $d(v)$ for its degree, the number of edges incident to $v$.",
+    "[s23 · §2 2. The stationary distribution · math=] Since $\\sum_{v \\in V} d(v) = 2|E|$, this is indeed a probability vector."
+   ],
+   "contexts": [
+    "[s8 · §1 1. Walks on graphs] Its transition matrix $P$ has entries $P_{uv} = \\begin{cases} \\dfrac{1}{d(u)} & \\text{if } \\{u, v\\} \\in E, \\\\ 0 & \\text{otherwise,} \\end{cases}$",
+    "[s22 · §2 2. The stationary distribution] For simple random walk the stationary distribution is proportional to degree, where $\\pi_v$ is the long-run fraction of time spent at $v$: $\\pi_v = \\frac{d(v)}{2|E|}.$"
+   ],
+   "appears_with": [
+    "v",
+    "E",
+    "u",
+    "P",
+    "\\pi",
+    "V"
+   ]
+  },
+  {
+   "key": "X",
+   "category": "identifier",
+   "occurrences": 2,
+   "variants": [
+    "X_{0}",
+    "X_{n}"
+   ],
+   "sections": [
+    "§1 1. Walks on graphs",
+    "§5 5. The bound"
+   ],
+   "definitions": [
+    "[s6 · §1 1. Walks on graphs · appositive-before] A simple random walk starts at some vertex $X_0$ and, at every step, moves to a neighbour chosen uniformly at random.",
+    "[s46 · §5 5. The bound · appositive-before] After $n \\ge t_{\\mathrm{mix}}(\\varepsilon)$ steps, the law of $X_n$ is within $\\varepsilon$ of $\\pi$ no matter where the walk started."
+   ],
+   "contexts": [],
+   "appears_with": [
+    "n"
+   ]
+  },
+  {
+   "key": "P",
+   "category": "identifier",
+   "occurrences": 8,
+   "variants": [
+    "P",
+    "P_{uv}"
+   ],
+   "sections": [
+    "§1 1. Walks on graphs",
+    "§2 2. The stationary distribution",
+    "§4 4. The spectral gap",
+    "§5 5. The bound"
+   ],
+   "definitions": [
+    "[s9 · §1 1. Walks on graphs · x-is-the] so that $P_{uv}$ is the probability of stepping from $u$ to $v$.",
+    "[s8 · §1 1. Walks on graphs · math=] Its transition matrix $P$ has entries $P_{uv} = \\begin{cases} \\dfrac{1}{d(u)} & \\text{if } \\{u, v\\} \\in E, \\\\ 0 & \\text{otherwise,} \\end{cases}$",
+    "[s16 · §1 1. Walks on graphs · component-of:p] Iterating, we denote by $p^{(t)}_{uv}$ the probability that the walk started at $u$ is at $v$ after $t$ steps; in matrix terms $p^{(t)}_{uv} = (P^t)_{uv}$."
+   ],
+   "contexts": [
+    "[s7 · §1 1. Walks on graphs] Its transition matrix $P$ has entries",
+    "[s19 · §2 2. The stationary distribution] A probability vector $\\pi$ on $V$ is stationary if one step of the walk leaves it unchanged: $\\pi P = \\pi .$",
+    "[s32 · §4 4. The spectral gap] The matrix $P$ is reversible with respect to $\\pi$, so its eigenvalues are real and can be ordered $1 = \\lambda_1 > \\lambda_2 \\ge \\cdots \\ge \\lambda_n \\ge -1$.",
+    "[s42 · §5 5. The bound] Combining the spectral decomposition of $P$ with Cauchy–Schwarz gives the standard estimate"
+   ],
+   "appears_with": [
+    "u",
+    "v",
+    "\\pi",
+    "d",
+    "E",
+    "t"
+   ],
+   "superscript_roles": {
+    "power?": 1
+   },
+   "flags": [
+    "used-before-defined",
+    "ambiguous-superscript"
+   ]
+  }
+ ],
+ "prompt_version": "1",
+ "hash": "2940bb7bbe2f"
+}

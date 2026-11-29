@@ -1,0 +1,15 @@
+{
+  "description": "Math inside fenced code, inline code, HTML comments, <pre>, and tag attributes must be ignored.",
+  "spans": [
+    "u + v"
+  ],
+  "parse_errors": 0,
+  "must_include_symbols": [
+    "u",
+    "v"
+  ],
+  "must_exclude_symbols": [
+    "fake1",
+    "HOME"
+  ]
+}

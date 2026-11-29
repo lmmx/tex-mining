@@ -1,0 +1,10 @@
+{
+  "description": "TOML +++ frontmatter containing dollar signs must be stripped cleanly.",
+  "spans": [
+    "x = 1"
+  ],
+  "parse_errors": 0,
+  "must_include_symbols": [
+    "x"
+  ]
+}

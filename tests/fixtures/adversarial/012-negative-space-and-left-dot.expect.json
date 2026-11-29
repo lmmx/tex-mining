@@ -1,0 +1,8 @@
+{
+  "description": "Negative-space TeX art and asymmetric \\left. ... \\right| delimiters parse without error.",
+  "spans": [
+    "\\bullet\\!\\!-\\!\\!\\!-\\!\\!\\otimes",
+    "\\left. \\frac{df}{dx} \\right|_{x=0}"
+  ],
+  "parse_errors": 0
+}

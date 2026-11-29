@@ -1,0 +1,26 @@
+{
+ "id": "D001",
+ "stage": 4,
+ "kind": "aside",
+ "isolated": true,
+ "section": 0,
+ "items": [
+  {
+   "anchor": "anc_b16",
+   "block": 16,
+   "kind": "formal-unpack",
+   "placement": "margin",
+   "focus": "Unpack the mixing-time definition piece by piece: p^{(t)}_{u.} is the row of the t-step matrix (the distribution after t steps from u), the TV distance to pi measures how far it is from equilibrium, and the max over u means the worst starting vertex must be within epsilon.",
+   "paragraph": "$t_{\\mathrm{mix}}(\\varepsilon) = \\min \\{ t : \\max_{u} \\| p^{(t)}_{u \\cdot} - \\pi \\|_{\\mathrm{TV}} \\le \\varepsilon \\}.$",
+   "previous": "where $\\mu$ and $\\nu$ are probability distributions on $V$. The mixing time is the first time at which every starting point is within $\\varepsilon$ of $\\pi$:",
+   "symbol_glosses": {
+    "t": "number of steps of the walk (time)",
+    "\\varepsilon": "tolerance: target total variation distance from $\\pi$",
+    "p": "t-step transition probability of the walk",
+    "\\pi": "stationary distribution of the walk, a probability vector on $V$"
+   }
+  }
+ ],
+ "prompt_version": "1",
+ "hash": "fcba8b1cfd1f"
+}

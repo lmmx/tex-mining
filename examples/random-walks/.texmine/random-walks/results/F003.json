@@ -1,0 +1,24 @@
+{
+  "job": "F003",
+  "agent": "claude worker",
+  "items": [
+    {
+      "key": "\\pi",
+      "senses": [
+        {
+          "gloss": "stationary distribution of the walk, a probability vector on $V$",
+          "intent": "the long-run distribution the walk converges to; mixing time measures distance to it (§3), reversibility is w.r.t. it (§4), and its smallest entry $\\pi_{\\min}$ enters the final bound (§5)",
+          "scope": "all",
+          "defined_at": "s17",
+          "template": "stationary probability of {sub}"
+        }
+      ],
+      "variants": {
+        "\\pi_{v}": "long-run fraction of time at $v$, equal to $d(v)/2|E|$",
+        "\\pi_{u}": "stationary probability of vertex $u$",
+        "\\pi_{\\min}": "smallest stationary mass, $\\min_v \\pi_v$; its log appears in the mixing-time bound"
+      },
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+ "id": "E003",
+ "stage": 2,
+ "kind": "equations",
+ "isolated": false,
+ "section": 3,
+ "items": [
+  {
+   "span": "s25",
+   "tex": "\\| \\mu - \\nu \\|_{\\mathrm{TV}} = \\frac{1}{2} \\sum_{v \\in V} | \\mu(v) - \\nu(v) |,",
+   "kind": "display",
+   "section": "§3 3. Distance to stationarity",
+   "symbols": [
+    "\\mu",
+    "\\nu",
+    "v"
+   ],
+   "subexpressions": [
+    {
+     "id": "x10",
+     "kind": "fraction",
+     "tex": "\\frac{1}{2}"
+    },
+    {
+     "id": "x11",
+     "kind": "apply",
+     "tex": "\\mu(v)"
+    },
+    {
+     "id": "x12",
+     "kind": "apply",
+     "tex": "\\nu(v)"
+    }
+   ],
+   "context": "To measure how far the walk is from equilibrium we use total variation distance, $\\| \\mu - \\nu \\|_{\\mathrm{TV}} = \\frac{1}{2} \\sum_{v \\in V} | \\mu(v) - \\nu(v) |,$ where $\\mu$ and $\\nu$ are probability distributions on $V$."
+  },
+  {
+   "span": "s31",
+   "tex": "t_{\\mathrm{mix}}(\\varepsilon) = \\min \\{ t : \\max_{u} \\| p^{(t)}_{u \\cdot} - \\pi \\|_{\\mathrm{TV}} \\le \\varepsilon \\}.",
+   "kind": "display",
+   "section": "§3 3. Distance to stationarity",
+   "symbols": [
+    "t",
+    "\\varepsilon",
+    "p",
+    "\\pi"
+   ],
+   "subexpressions": [
+    {
+     "id": "x13",
+     "kind": "apply",
+     "tex": "t_{\\mathrm{mix}}(\\varepsilon)"
+    },
+    {
+     "id": "x14",
+     "kind": "set",
+     "tex": "\\{ t : \\max_{u} \\| p^{(t)}_{u \\cdot} - \\pi \\|_{\\mathrm{TV}} \\le \\varepsilon \\}"
+    }
+   ],
+   "context": "The mixing time is the first time at which every starting point is within $\\varepsilon$ of $\\pi$: $t_{\\mathrm{mix}}(\\varepsilon) = \\min \\{ t : \\max_{u} \\| p^{(t)}_{u \\cdot} - \\pi \\|_{\\mathrm{TV}} \\le \\varepsilon \\}.$"
+  }
+ ],
+ "depends_on": "stage 1 merged",
+ "prompt_version": "1",
+ "hash": "24f84fbe6c5c"
+}

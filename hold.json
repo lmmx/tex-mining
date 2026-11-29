@@ -1,0 +1,15 @@
+{
+ "line": "latex-macros",
+ "state": "held",
+ "by": "claude-code",
+ "instance": "04427038",
+ "session": "5ab99e",
+ "since": "2026-11-29T14:51Z",
+ "until": "2026-11-29T15:51Z",
+ "branch": "work/latex-macros",
+ "paths": [
+  "src/texmine/macros.py",
+  "src/texmine/symbols.py",
+  "src/texmine/document.py"
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "line": "worked-example",
+ "state": "held",
+ "by": "claude-code",
+ "instance": "e63a3739",
+ "session": "5793f0",
+ "since": "2026-11-29T14:51Z",
+ "until": "2026-11-29T15:51Z",
+ "branch": "work/worked-example",
+ "paths": [
+  "examples/random-walks/"
+ ]
+}

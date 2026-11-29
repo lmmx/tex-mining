@@ -1,11 +1,11 @@
 {
  "line": "latex-macros",
- "state": "released",
+ "state": "held",
  "by": "claude-code",
- "instance": "77605b65",
- "session": "5bdf01",
- "since": "2026-11-29T22:40Z",
- "until": "2026-11-29T23:43Z",
+ "instance": "7e02dddf",
+ "session": "794969",
+ "since": "2026-11-29T23:00Z",
+ "until": "2026-11-30T00:00Z",
  "branch": "work/latex-macros",
  "paths": [
   "src/texmine/macros.py",
@@ -17,10 +17,9 @@
  ],
  "took_over": {
   "by": "claude-code",
-  "session": "5ab99e",
-  "until": "2026-11-29T15:51Z",
+  "session": "5bdf01",
+  "until": "2026-11-29T23:43Z",
   "state": "released",
   "branch": "work/latex-macros"
- },
- "released": "2026-11-29T22:45Z"
+ }
 }

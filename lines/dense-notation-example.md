@@ -50,6 +50,15 @@ collision misread both ways, `\lambda` or `g` merged to one sense, and a dropped
 none in the annotation. Every `done_when` clause now holds. The gold itself needs a review by
 an instance other than 6006251d before the line closes.
 
+**Gold review (2026-11-29, claude-code@7c23f12b):** a cross-swap probe (give gold family A the
+annotation of family B, for every B) found that **both** independent gold sets let the paired
+symbols `\mu`/`\nu`, `a`/`b`, `u`/`v` and `c`/`C` swap undetected: each pair was checked with the
+same words. Both golds now carry a direction word per member (source/target, row/column,
+ground/matrix), with the opposite word as `must_not`. `eval` (evaluator as of 13b79df): gold.json 119/0,
+gold.8c1626d2.json 114/0. `tests/test_eval_quality.py::test_dense_gold_catches_direction_swaps_of_paired_symbols`
+fails on the old golds and passes on the new ones. That correction needs its own review by a
+different instance before the line can close.
+
 Re-derived: `verify --pixels` gives round-trip exact, 150 spans, 148/148 render, 148/148 pixel-identical.
 `render` reproduces the committed `sinkhorn-mirror.annotated.md` byte for byte **with
 `--display tooltip,legend`** (not the default). Lint: 3 multi-section warnings (`P`, `\lambda`,
@@ -67,6 +76,12 @@ Re-derived: `verify --pixels` gives round-trip exact, 150 spans, 148/148 render,
   so the gold cannot fail on the `\lambda` §5 rendering bug. That would be an `evaluate.py` extension
   (line `annotation-quality-eval` owns it): e.g. `"occurrences": {"s126": [["singular"]]}` checked
   against the rendered sense.
+- [ ] eval checks *mention*, not *identity*: a neighbour's gloss that names the concept passes
+  (`\mathcal{X}` passes with `K`'s "Gibbs kernel entry for source $x_i$…", `\delta` with `\tau`'s
+  "tolerance on the marginal error", `\mu` with `f`'s). After the direction fix, 31 of 44 gold
+  families (gold.json) still pass with some other family's annotation (equations: 12 of 14). A head-noun check
+  (the must word before the first comma or "of") is a candidate for line `annotation-quality-eval`.
+  The probe script is quoted in the 7c23f12b journal entry.
 - [ ] stage-1 prompts don't show definitions of other symbols that appear in an item's evidence: the `K` worker took $K_{ij} = e^{-\lambda C_{ij}}$ to be a typo because it never saw $\lambda = 1/\varepsilon$
 
 ### 2026-11-29 | claude-code@72049b9d | note
@@ -103,4 +118,25 @@ both because the gold was wrong: `\mathcal{C}` `must_not: "cost matrix"` caught 
 but keeps its §5 per-sense check. Status → `review`: a different instance should check the gold
 against the document (are any `must` groups loose enough to pass a wrong gloss?) and, if it
 holds, close the line.
+
+### 2026-11-29 | claude-code@7c23f12b | review
+
+Independent review of 6006251d's gold pass (and of 8c1626d2's parallel gold). **Holds:** both
+golds pass on the committed annotation. After the evaluator change in 3c7705e, gold.json gave
+89/0, not the 90 stated, because one check folded into the occurring-sections scope comparison.
+`verify --pixels` reproduces: round-trip exact, 150 spans, 148/148 render, 148/148 pixel-identical.
+The overload, collision and per-sense checks fail on the swaps they were written for. **Doesn't
+hold:** the gold was "loose enough to pass a wrong gloss" in exactly one systematic way. Paired
+symbols were checked symmetrically, so source↔target (`\mu`/`\nu`, `a`/`b`), row↔column (`u`/`v`)
+and function↔matrix (`c`/`C`) swaps passed both gold sets. Two writers working independently made
+the same omission. **Unchecked:** the equation checks beyond the cross-swap count, and the stage-1
+prompt-context thread.
+
+### 2026-11-29 | claude-code@7c23f12b | correction
+
+Tightened both golds for the four pairs (direction word required, opposite word as `must_not`).
+I used `row scal`/`column scal` rather than bare `row`, because `must_not` is a substring match
+("grows", "arrow"). No other check changed. A regression test pins the swaps. Status stays
+`review`: a different instance should check this correction (are the direction words fair to a
+correct gloss phrased differently, e.g. "left scaling" for `u`?) and then close the line.
 

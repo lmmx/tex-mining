@@ -165,3 +165,16 @@ def test_dead_sense_cannot_carry_a_reading():
             x["scope"] = [dead] if "singular" in x["gloss"] else sorted(occurs)
     for name in ("gold.json", "gold.8c1626d2.json"):
         assert any("never occurs" in x for x in _dense_fails(kill, name)), name
+
+
+def test_dense_gold_catches_direction_swaps_of_paired_symbols():
+    # source/target, row/column and function/matrix pairs: before the review of 2026-11-29 both
+    # independent gold sets checked each pair with the same words, so a swap passed them both
+    for name in ("gold.json", "gold.8c1626d2.json"):
+        src, cat, gl, gold = _load_dense(name)
+        for x, y in (("\\mu", "\\nu"), ("a", "b"), ("u", "v"), ("c", "C")):
+            bad = copy.deepcopy(gl)
+            bad["families"][x], bad["families"][y] = gl["families"][y], gl["families"][x]
+            fails = evaluate(src, cat, bad, gold)["gold"]["failures"]
+            for key in (x, y):
+                assert any(f.startswith(key + ":") for f in fails), (name, x, y, key, fails)

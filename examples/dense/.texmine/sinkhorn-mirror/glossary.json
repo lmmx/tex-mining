@@ -1564,10 +1564,537 @@
    "variants": {}
   }
  },
- "equations": {},
+ "equations": {
+  "s1": {
+   "tex_hash": "fc3eb91a8a59",
+   "gloss": "the source set $\\mathcal{X}$ consists of the $m$ points $x_1$ through $x_m$",
+   "intent": "fixes the finite set of sources; its size $m$ sets the dimension $m-1$ of the simplex $\\mathcal{P}(\\mathcal{X})$",
+   "source": "E001",
+   "agent": null,
+   "subexpressions": {}
+  },
+  "s2": {
+   "tex_hash": "bc346630fade",
+   "gloss": "the target set $\\mathcal{Y}$ consists of the $k$ points $y_1$ through $y_k$",
+   "intent": "fixes the finite set of targets; with $\\mathcal{X}$ it indexes the $m \\times k$ cost matrix and couplings",
+   "source": "E001",
+   "agent": null,
+   "subexpressions": {}
+  },
+  "s6": {
+   "tex_hash": "6919386d2015",
+   "gloss": "$\\mu$ is a probability vector on the source points",
+   "intent": "fixes the source marginal that every coupling's row sums must reproduce",
+   "source": "E001",
+   "agent": null,
+   "subexpressions": {
+    "x4": {
+     "gloss": "the simplex of probability vectors on $\\mathcal{X}$",
+     "tex": "\\mathcal{P}(\\mathcal{X})"
+    }
+   }
+  },
+  "s7": {
+   "tex_hash": "6f022bc46ade",
+   "gloss": "$\\nu$ is a probability vector on the target points",
+   "intent": "fixes the target marginal that every coupling's column sums must reproduce",
+   "source": "E001",
+   "agent": null,
+   "subexpressions": {
+    "x5": {
+     "gloss": "the simplex of probability vectors on $\\mathcal{Y}$",
+     "tex": "\\mathcal{P}(\\mathcal{Y})"
+    }
+   }
+  },
+  "s8": {
+   "tex_hash": "2780521b2550",
+   "gloss": "$a_i$ is the mass $\\mu$ places on source point $x_i$",
+   "intent": "abbreviation: lets the source marginal be handled as a weight vector $a$ in the matrix formulas that follow",
+   "source": "E001",
+   "agent": null,
+   "subexpressions": {
+    "x6": {
+     "gloss": "mass of $\\mu$ at source point $x_i$",
+     "tex": "\\mu(x_i)"
+    }
+   }
+  },
+  "s9": {
+   "tex_hash": "f1e3f0b570e4",
+   "gloss": "$b_j$ is the mass $\\nu$ places on target point $y_j$",
+   "intent": "abbreviation: lets the target marginal be handled as a weight vector $b$ in the matrix formulas that follow",
+   "source": "E001",
+   "agent": null,
+   "subexpressions": {
+    "x7": {
+     "gloss": "mass of $\\nu$ at target point $y_j$",
+     "tex": "\\nu(y_j)"
+    }
+   }
+  },
+  "s10": {
+   "tex_hash": "c277c072351d",
+   "gloss": "the ground cost $c$ assigns a nonnegative price to every source–target pair",
+   "intent": "introduces the pricing of mass movement; its values are collected into the cost matrix $C$ that the transport problem minimizes against",
+   "source": "E002",
+   "agent": null,
+   "subexpressions": {}
+  },
+  "s14": {
+   "tex_hash": "c11428696e4f",
+   "gloss": "entry $(i,j)$ of the cost matrix is the price of moving unit mass from $x_i$ to $y_j$",
+   "intent": "packages the ground cost as a matrix so transport cost becomes the linear pairing $\\langle C, P \\rangle$; also feeds $M = \\max_{i,j} C_{ij}$",
+   "source": "E002",
+   "agent": null,
+   "subexpressions": {
+    "x8": {
+     "gloss": "price of moving one unit of mass from $x_i$ to $y_j$",
+     "tex": "c(x_i, y_j)"
+    }
+   }
+  },
+  "s18": {
+   "tex_hash": "6ef3a572eb91",
+   "gloss": "the couplings of $\\mu$ and $\\nu$ are the nonnegative $m \\times k$ matrices whose row sums are $a$ and column sums are $b$",
+   "intent": "defines the transport polytope, the feasible set over which the Kantorovich problem (and later its entropic version) is optimized",
+   "source": "E002",
+   "agent": null,
+   "subexpressions": {
+    "x9": {
+     "gloss": "transport polytope of couplings of $\\mu$ and $\\nu$",
+     "tex": "\\Pi(\\mu, \\nu)"
+    },
+    "x10": {
+     "gloss": "nonnegative plans with row sums $a$ and column sums $b$",
+     "tex": "\\{ P \\in \\mathbb{R}_{\\ge 0}^{m \\times k} : P \\mathbf{1}_k = a, \\; P^{\\top} \\mathbf{1}_m = b \\}"
+    }
+   }
+  },
+  "s24": {
+   "tex_hash": "4b1f456479af",
+   "gloss": "the optimal transport cost is the smallest total cost $\\sum_{i,j} C_{ij} P_{ij}$ over all couplings $P$ of $\\mu$ and $\\nu$",
+   "intent": "states the Kantorovich problem, a linear program in $mk$ unknowns; this is the hard problem that adding entropy in §2 is meant to soften",
+   "source": "E002",
+   "agent": null,
+   "subexpressions": {
+    "x11": {
+     "gloss": "optimal transport cost between $\\mu$ and $\\nu$ under ground cost $c$",
+     "tex": "W_c(\\mu, \\nu)"
+    }
+   }
+  },
+  "s27": {
+   "tex_hash": "4d4bb6e4bdf5",
+   "gloss": "the entropy of a plan is minus the sum over entries of $P_{ij}(\\log P_{ij} - 1)$",
+   "intent": "defines the entropy that is subtracted, weighted by $\\varepsilon$, from the transport cost to form the entropic problem",
+   "source": "E003",
+   "agent": null,
+   "subexpressions": {
+    "x13": {
+     "gloss": "contribution of entry $(i,j)$ to the negative entropy",
+     "tex": "P_{ij} (\\log P_{ij} - 1)"
+    }
+   }
+  },
+  "s29": {
+   "tex_hash": "58110aa47a31",
+   "gloss": "the entropic cost is the minimum over couplings of transport cost $\\langle C, P \\rangle$ minus $\\varepsilon$ times the plan's entropy",
+   "intent": "states the entropy-regularised transport problem; as $\\lambda = 1/\\varepsilon \\to \\infty$ it approaches $W_c$, and its solution structure yields Sinkhorn's scalings",
+   "source": "E003",
+   "agent": null,
+   "subexpressions": {
+    "x14": {
+     "gloss": "entropic optimal transport cost at regularisation strength $\\varepsilon$",
+     "tex": "W_{\\varepsilon}(\\mu, \\nu)"
+    }
+   }
+  },
+  "s36": {
+   "tex_hash": "5298d22e0638",
+   "gloss": "the Lagrangian adds to the entropic objective the row-sum constraint weighted by $f$ and the column-sum constraint weighted by $g$",
+   "intent": "sets up the dual problem; differentiating it in $P_{ij}$ gives the first-order condition that makes the optimal plan a rescaled Gibbs kernel",
+   "source": "E003",
+   "agent": null,
+   "subexpressions": {
+    "x16": {
+     "gloss": "Lagrangian of the entropic problem",
+     "tex": "\\mathcal{L}(P, f, g)"
+    }
+   }
+  },
+  "s38": {
+   "tex_hash": "dc21806e922a",
+   "gloss": "at the optimum, $\\varepsilon$ times the log of each plan entry equals $f_i + g_j - C_{ij}$",
+   "intent": "first-order optimality condition; exponentiating it gives the factorisation $P^{\\star}_{ij} = u_i K_{ij} v_j$ via the Gibbs kernel and scalings",
+   "source": "E003",
+   "agent": null,
+   "subexpressions": {}
+  },
+  "s43": {
+   "tex_hash": "8bbfeff19ca8",
+   "gloss": "the optimal plan is the Gibbs kernel with its rows rescaled by $u$ and its columns rescaled by $v$",
+   "intent": "reduces the problem to finding two positive vectors, $m + k$ numbers instead of $mk$; Sinkhorn's iteration in §3 computes them",
+   "source": "E003",
+   "agent": null,
+   "subexpressions": {
+    "x18": {
+     "gloss": "rescales row $i$ by $u_i$",
+     "tex": "\\operatorname{diag}(u)"
+    },
+    "x19": {
+     "gloss": "rescales column $j$ by $v_j$",
+     "tex": "\\operatorname{diag}(v)"
+    }
+   }
+  },
+  "s46": {
+   "tex_hash": "b42169e86c0c",
+   "gloss": "scaling the rows of $K v$ by $u$ gives row sums equal to the source weights $a$",
+   "intent": "the row-marginal constraint written in scaling coordinates; Sinkhorn solves it for $u$ with $v$ held fixed",
+   "source": "E004",
+   "agent": null,
+   "subexpressions": {}
+  },
+  "s47": {
+   "tex_hash": "15db10b8e05e",
+   "gloss": "scaling the columns of $K^{\\top} u$ by $v$ gives column sums equal to the target weights $b$",
+   "intent": "the column-marginal constraint in scaling coordinates; the alternate half of the pair Sinkhorn solves for $v$ with $u$ fixed",
+   "source": "E004",
+   "agent": null,
+   "subexpressions": {}
+  },
+  "s52": {
+   "tex_hash": "760f10e2dbd6",
+   "gloss": "update $u$ to make the rows match $a$ exactly given the current $v$, then update $v$ to make the columns match $b$ given the new $u$",
+   "intent": "states Sinkhorn's iteration: alternately solving each marginal constraint exactly, each half-sweep an entrywise division",
+   "source": "E004",
+   "agent": null,
+   "subexpressions": {}
+  },
+  "s55": {
+   "tex_hash": "9b55d428ea7f",
+   "gloss": "the current plan is the Gibbs kernel with its rows rescaled by $u^{(\\ell)}$ and its columns by $v^{(\\ell)}$",
+   "intent": "names the plan produced by the iterates so its marginal error can be measured; after a $v$-update only its rows are off",
+   "source": "E004",
+   "agent": null,
+   "subexpressions": {
+    "x20": {
+     "gloss": "rescales the rows of $K$ by $u^{(\\ell)}$",
+     "tex": "\\operatorname{diag}(u^{(\\ell)})"
+    },
+    "x21": {
+     "gloss": "rescales the columns of $K$ by $v^{(\\ell)}$",
+     "tex": "\\operatorname{diag}(v^{(\\ell)})"
+    }
+   }
+  },
+  "s57": {
+   "tex_hash": "25d0c0f27d3a",
+   "gloss": "the marginal error is the $\\ell_1$ distance between the current plan's row sums and the source weights $a$",
+   "intent": "defines the stopping criterion: iterate until $\\delta_{\\ell} \\le \\tau$, which fixes the half-sweep count $L$",
+   "source": "E004",
+   "agent": null,
+   "subexpressions": {}
+  },
+  "s62": {
+   "tex_hash": "9ea47c19a8c7",
+   "gloss": "the number of half-sweeps grows at most like $4R/\\tau$, where $R$ combines the scaled largest cost with the log of the smallest weight product",
+   "intent": "quotes a standard iteration bound for Sinkhorn, with $R$ bounding the spread of the dual potentials; sets up the speed question",
+   "source": "E004",
+   "agent": null,
+   "subexpressions": {
+    "x22": {
+     "gloss": "dominant term: spread bound $R$ divided by the tolerance $\\tau$",
+     "tex": "\\frac{4 R}{\\tau}"
+    }
+   }
+  },
+  "s67": {
+   "tex_hash": "f1e2821b3e75",
+   "gloss": "the density at $z$ is the exponential of the pairing of $\\theta$ with the statistic $T(z)$, normalised by subtracting $\\psi(\\theta)$",
+   "intent": "introduces the exponential family whose geometry §4 develops; §5 reads Sinkhorn's scalings in these coordinates",
+   "source": "E005",
+   "agent": null,
+   "subexpressions": {
+    "x23": {
+     "gloss": "probability of outcome $z$ under natural parameter $\\theta$",
+     "tex": "p_{\\theta}(z)"
+    },
+    "x25": {
+     "gloss": "log-normaliser making $p_{\\theta}$ sum to one",
+     "tex": "\\psi(\\theta)"
+    }
+   }
+  },
+  "s72": {
+   "tex_hash": "a67972518048",
+   "gloss": "the model is the set of all exponential-family distributions obtained as $\\theta$ ranges over $\\Theta$",
+   "intent": "names the statistical manifold on which the two coordinate systems, the Fisher metric and the Bregman divergence are defined",
+   "source": "E005",
+   "agent": null,
+   "subexpressions": {
+    "x26": {
+     "gloss": "all family members, one per admissible natural parameter",
+     "tex": "\\{ p_{\\theta} : \\theta \\in \\Theta \\}"
+    }
+   }
+  },
+  "s76": {
+   "tex_hash": "d1ce270db506",
+   "gloss": "the expectation parameters are the gradient of the log-partition function, which equals the mean of the sufficient statistic",
+   "intent": "defines the second (dual) coordinate system on $\\mathcal{M}$; $\\theta \\mapsto \\eta$ is a bijection inverted by $\\nabla \\psi^{*}$",
+   "source": "E005",
+   "agent": null,
+   "subexpressions": {
+    "x27": {
+     "gloss": "log-partition function at $\\theta$, whose gradient gives $\\eta$",
+     "tex": "\\psi(\\theta)"
+    }
+   }
+  },
+  "s84": {
+   "tex_hash": "9d8562cd5efc",
+   "gloss": "the Fisher inner product of two tangent vectors is their quadratic form under the Hessian of $\\psi$ at $\\theta$",
+   "intent": "defines the Fisher metric in natural coordinates, the curvature that later controls Sinkhorn's speed",
+   "source": "E005",
+   "agent": null,
+   "subexpressions": {
+    "x28": {
+     "gloss": "Fisher inner product of tangent vectors $\\xi$, $\\zeta$ at $\\theta$",
+     "tex": "g_{\\theta}(\\xi, \\zeta)"
+    },
+    "x29": {
+     "gloss": "log-partition function, whose Hessian is the metric matrix",
+     "tex": "\\psi(\\theta)"
+    }
+   }
+  },
+  "s88": {
+   "tex_hash": "4ac554b0fd19",
+   "gloss": "the Bregman divergence is the gap between $\\psi(\\theta')$ and the tangent-line approximation of $\\psi$ taken at $\\theta$",
+   "intent": "defines the divergence matching the Fisher geometry, the proximity term that mirror descent uses in §5",
+   "source": "E005",
+   "agent": null,
+   "subexpressions": {
+    "x30": {
+     "gloss": "Bregman divergence from $\\theta$ to $\\theta'$",
+     "tex": "D_{\\psi}(\\theta', \\theta)"
+    },
+    "x31": {
+     "gloss": "log-partition function at the new point $\\theta'$",
+     "tex": "\\psi(\\theta')"
+    }
+   }
+  },
+  "s89": {
+   "tex_hash": "53dcfee170e8",
+   "gloss": "for an exponential family the Bregman divergence of $\\psi$ is a KL divergence, with the arguments swapped",
+   "intent": "links the Bregman divergence to KL, so mirror descent with $\\psi$ is KL-proximal; to second order it is half the squared Fisher length",
+   "source": "E005",
+   "agent": null,
+   "subexpressions": {
+    "x35": {
+     "gloss": "KL divergence of $p_{\\theta}$ from $p_{\\theta'}$, note the reversed order",
+     "tex": "\\mathrm{KL}(p_{\\theta} \\,\\|\\, p_{\\theta'})"
+    }
+   }
+  },
+  "s93": {
+   "tex_hash": "e80b7b744ec0",
+   "gloss": "an outcome is a source–target index pair, i.e. one cell of the transport plan",
+   "intent": "casts couplings as an exponential family on cells $(i,j)$, so the information geometry of §4 applies to transport plans",
+   "source": "E006",
+   "agent": null,
+   "subexpressions": {
+    "x36": {
+     "gloss": "a cell of the plan: source index $i$, target index $j$",
+     "tex": "(i, j)"
+    }
+   }
+  },
+  "s97": {
+   "tex_hash": "a14b20961777",
+   "gloss": "the natural parameter is the pair of dual potentials scaled by $1/\\varepsilon$",
+   "intent": "identifies the dual potentials with natural coordinates, so Sinkhorn's updates of $f, g$ become moves in $\\theta$-coordinates for §5",
+   "source": "E006",
+   "agent": null,
+   "subexpressions": {
+    "x37": {
+     "gloss": "the source and target dual potentials together",
+     "tex": "(f, g)"
+    }
+   }
+  },
+  "s99": {
+   "tex_hash": "3032f60ce781",
+   "gloss": "the Gibbs kernel with rows rescaled by $u$ and columns by $v$: the plan whose total mass $\\psi$ takes the log of",
+   "intent": "names the scaled plan so the log-partition function $\\psi$ is the log of its total mass, tying §3's iterates to the exponential family",
+   "source": "E006",
+   "agent": null,
+   "subexpressions": {
+    "x38": {
+     "gloss": "rescales the rows of $K$ by $u = e^{f/\\varepsilon}$",
+     "tex": "\\operatorname{diag}(u)"
+    },
+    "x39": {
+     "gloss": "rescales the columns of $K$ by $v = e^{g/\\varepsilon}$",
+     "tex": "\\operatorname{diag}(v)"
+    }
+   }
+  },
+  "s102": {
+   "tex_hash": "99a6761d7291",
+   "gloss": "the negative entropy of a plan: sum each entry's mass times its logarithm",
+   "intent": "names the mirror map whose gradient supplies the coordinates in which the mirror descent step below is taken",
+   "source": "E007",
+   "agent": null,
+   "subexpressions": {
+    "x40": {
+     "gloss": "negative entropy of the plan $P$",
+     "tex": "\\phi(P)"
+    }
+   }
+  },
+  "s103": {
+   "tex_hash": "7ed13d673870",
+   "gloss": "in mirror coordinates $\\nabla \\phi$, the next plan is the current one moved a step $\\eta$ against the gradient of $F$",
+   "intent": "states the generic mirror descent update, so that the Sinkhorn projections can next be identified as instances of it",
+   "source": "E007",
+   "agent": null,
+   "subexpressions": {}
+  },
+  "s107": {
+   "tex_hash": "8e3c0e9a4123",
+   "gloss": "$\\mathcal{C}_1$ is the set of plans whose row sums equal the source weights $a$",
+   "intent": "names the first affine constraint set; the $u$-update of §3 is the KL projection onto it",
+   "source": "E007",
+   "agent": null,
+   "subexpressions": {
+    "x41": {
+     "gloss": "plans whose row sums match the source weights $a$",
+     "tex": "\\{ P : P \\mathbf{1}_k = a \\}"
+    }
+   }
+  },
+  "s108": {
+   "tex_hash": "9a606f1788fa",
+   "gloss": "$\\mathcal{C}_2$ is the set of plans whose column sums equal the target weights $b$",
+   "intent": "names the second affine constraint set; the $v$-update of §3 is the KL projection onto it",
+   "source": "E007",
+   "agent": null,
+   "subexpressions": {
+    "x42": {
+     "gloss": "plans whose column sums match the target weights $b$",
+     "tex": "\\{ P : P^{\\top} \\mathbf{1}_m = b \\}"
+    }
+   }
+  },
+  "s110": {
+   "tex_hash": "dd043fa1a4c7",
+   "gloss": "the next iterate is the plan with correct row sums that is closest in KL divergence to the current one",
+   "intent": "recasts Sinkhorn's $u$-update as a KL (Bregman) projection onto $\\mathcal{C}_1$; the $v$-update is the same onto $\\mathcal{C}_2$",
+   "source": "E007",
+   "agent": null,
+   "subexpressions": {}
+  },
+  "s113": {
+   "tex_hash": "3f7aa2e9e9f1",
+   "gloss": "the objective is the KL divergence from a plan to the Gibbs kernel $K$",
+   "intent": "identifies the function that alternating projections minimise by mirror descent with $\\eta = 1$, over the intersection of $\\mathcal{C}_1$ and $\\mathcal{C}_2$",
+   "source": "E007",
+   "agent": null,
+   "subexpressions": {
+    "x44": {
+     "gloss": "KL divergence of the plan $P$ from the Gibbs kernel $K$",
+     "tex": "\\mathrm{KL}(P \\,\\|\\, K)"
+    }
+   }
+  },
+  "s116": {
+   "tex_hash": "f90800bd0fac",
+   "gloss": "the Hilbert distance between two positive vectors is the log of the largest coordinate ratio minus the log of the smallest",
+   "intent": "defines the metric in which multiplication by $K$ is a contraction (Birkhoff), giving Sinkhorn's linear convergence rate",
+   "source": "E008",
+   "agent": null,
+   "subexpressions": {
+    "x45": {
+     "gloss": "Hilbert projective distance between positive vectors $x$ and $x'$",
+     "tex": "d_H(x, x')"
+    }
+   }
+  },
+  "s124": {
+   "tex_hash": "e333c772003e",
+   "gloss": "the projective diameter of the kernel is at most twice the inverse temperature times the largest price",
+   "intent": "bounds $\\Delta$, hence $\\kappa = \\tanh(\\Delta/4) < 1$, so the iteration converges linearly at rate $\\kappa^2$ per sweep; here $\\lambda$ is still $1/\\varepsilon$",
+   "source": "E008",
+   "agent": null,
+   "subexpressions": {}
+  },
+  "s127": {
+   "tex_hash": "968bed87f176",
+   "gloss": "the optimal plan rescaled on both sides by the inverse square roots of the marginal weights",
+   "intent": "defines the normalised kernel whose second singular value $\\lambda$ governs local convergence: $d_H$ shrinks by about $\\lambda^2$ per sweep",
+   "source": "E008",
+   "agent": null,
+   "subexpressions": {}
+  },
+  "s134": {
+   "tex_hash": "e405110f9bce",
+   "gloss": "the density evolves by a continuity equation: mass flows along minus the spatial gradient of the first variation of $F$",
+   "intent": "gives the Wasserstein gradient flow of $F$, which moves mass through space, to contrast with the Fisher–Rao flow that follows",
+   "source": "E009",
+   "agent": null,
+   "subexpressions": {
+    "x47": {
+     "gloss": "first variation of the energy $F$ with respect to the density",
+     "tex": "\\frac{\\delta F}{\\delta \\rho}"
+    }
+   }
+  },
+  "s135": {
+   "tex_hash": "628c64099b03",
+   "gloss": "the density grows where the first variation of $F$ is below its $\\rho_t$-average and shrinks where above, conserving total mass",
+   "intent": "gives the Fisher–Rao gradient flow, which reweights mass in place; its implicit discretisation for $F = \\mathrm{KL}(\\cdot\\,\\|\\,K)$ is a Sinkhorn half-sweep",
+   "source": "E009",
+   "agent": null,
+   "subexpressions": {
+    "x48": {
+     "gloss": "first variation of $F$ evaluated at $\\rho_t$",
+     "tex": "\\frac{\\delta F}{\\delta \\rho}"
+    },
+    "x49": {
+     "gloss": "first variation of $F$, averaged here against $\\rho_t$",
+     "tex": "\\frac{\\delta F}{\\delta \\rho}"
+    }
+   }
+  },
+  "s136": {
+   "tex_hash": "bfc0a2c4d62a",
+   "gloss": "the first variation of $F$: how $F$ changes to first order under a perturbation of the density",
+   "intent": "names the driving term shared by both gradient flows, the Wasserstein and the Fisher–Rao",
+   "source": "E009",
+   "agent": null,
+   "subexpressions": {}
+  },
+  "s141": {
+   "tex_hash": "0a8a5b841f55",
+   "gloss": "the energy is the KL divergence to the Gibbs kernel $K$",
+   "intent": "specialises the flows to the Sinkhorn objective, for which an implicit Fisher–Rao step is a Sinkhorn half-sweep and a Wasserstein step is an entropic transport problem",
+   "source": "E009",
+   "agent": null,
+   "subexpressions": {
+    "x51": {
+     "gloss": "KL divergence from the argument to the Gibbs kernel $K$",
+     "tex": "\\mathrm{KL}(\\cdot \\,\\|\\, K)"
+    }
+   }
+  }
+ },
  "subexprs": {},
  "asides": {},
  "version": 1,
  "doc_sha": "46628252f41e",
- "updated": "2026-11-29T14:55:43+00:00"
+ "updated": "2026-11-29T14:56:56+00:00"
 }

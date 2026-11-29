@@ -27,7 +27,7 @@ singular value", and every §4 `g` renders as a dual potential, including $g_\th
 
 ## Where it stands
 
-Observed on 2026-11-29 (dense-notation-example); nothing has been built yet.
+Observed on 2026-11-29 (dense-notation-example) and confirmed in the rendered data: occurrence `o632` (the singular-value λ, §5) carries "inverse temperature", and no `g` occurrence carries the Fisher-metric gloss. Nothing has been built yet.
 
 ## Threads
 

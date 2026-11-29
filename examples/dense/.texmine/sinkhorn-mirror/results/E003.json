@@ -1,0 +1,10 @@
+{
+  "job": "E003",
+  "items": [
+    {"span": "s27", "gloss": "the entropy of a plan is minus the sum over entries of $P_{ij}(\\log P_{ij} - 1)$", "intent": "defines the entropy that is subtracted, weighted by $\\varepsilon$, from the transport cost to form the entropic problem", "subexpressions": {"x13": "contribution of entry $(i,j)$ to the negative entropy"}},
+    {"span": "s29", "gloss": "the entropic cost is the minimum over couplings of transport cost $\\langle C, P \\rangle$ minus $\\varepsilon$ times the plan's entropy", "intent": "states the entropy-regularised transport problem; as $\\lambda = 1/\\varepsilon \\to \\infty$ it approaches $W_c$, and its solution structure yields Sinkhorn's scalings", "subexpressions": {"x14": "entropic optimal transport cost at regularisation strength $\\varepsilon$"}},
+    {"span": "s36", "gloss": "the Lagrangian adds to the entropic objective the row-sum constraint weighted by $f$ and the column-sum constraint weighted by $g$", "intent": "sets up the dual problem; differentiating it in $P_{ij}$ gives the first-order condition that makes the optimal plan a rescaled Gibbs kernel", "subexpressions": {"x16": "Lagrangian of the entropic problem"}},
+    {"span": "s38", "gloss": "at the optimum, $\\varepsilon$ times the log of each plan entry equals $f_i + g_j - C_{ij}$", "intent": "first-order optimality condition; exponentiating it gives the factorisation $P^{\\star}_{ij} = u_i K_{ij} v_j$ via the Gibbs kernel and scalings", "subexpressions": {}},
+    {"span": "s43", "gloss": "the optimal plan is the Gibbs kernel with its rows rescaled by $u$ and its columns rescaled by $v$", "intent": "reduces the problem to finding two positive vectors, $m + k$ numbers instead of $mk$; Sinkhorn's iteration in §3 computes them", "subexpressions": {"x18": "rescales row $i$ by $u_i$", "x19": "rescales column $j$ by $v_j$"}}
+  ]
+}

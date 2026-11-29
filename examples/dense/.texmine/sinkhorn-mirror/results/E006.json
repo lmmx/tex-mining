@@ -1,0 +1,8 @@
+{
+  "job": "E006",
+  "items": [
+    {"span": "s93", "gloss": "an outcome is a source–target index pair, i.e. one cell of the transport plan", "intent": "casts couplings as an exponential family on cells $(i,j)$, so the information geometry of §4 applies to transport plans", "subexpressions": {"x36": "a cell of the plan: source index $i$, target index $j$"}},
+    {"span": "s97", "gloss": "the natural parameter is the pair of dual potentials scaled by $1/\\varepsilon$", "intent": "identifies the dual potentials with natural coordinates, so Sinkhorn's updates of $f, g$ become moves in $\\theta$-coordinates for §5", "subexpressions": {"x37": "the source and target dual potentials together"}},
+    {"span": "s99", "gloss": "the Gibbs kernel with rows rescaled by $u$ and columns by $v$: the plan whose total mass $\\psi$ takes the log of", "intent": "names the scaled plan so the log-partition function $\\psi$ is the log of its total mass, tying §3's iterates to the exponential family", "subexpressions": {"x38": "rescales the rows of $K$ by $u = e^{f/\\varepsilon}$", "x39": "rescales the columns of $K$ by $v = e^{g/\\varepsilon}$"}}
+  ]
+}

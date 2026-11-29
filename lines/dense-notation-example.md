@@ -21,15 +21,41 @@ the main obstacle, so the method has to be shown (and measured) there.
 
 ## Where it stands
 
-Nothing yet. Write the document synthetically (no copied text); run the full pipeline per the skills.
+Annotated end to end: `examples/dense/sinkhorn-mirror.md` (entropic optimal transport read as
+mirror descent, with information geometry; written synthetically). `scan`: 150 spans, 89
+families (57 need annotation), 0 parse errors. Lint flags 3 overloads (`P`, `\lambda`, `\eta`) and
+4 font collisions (`P`/`\mathcal{P}`, `C`/`\mathcal{C}`, `L`/`\mathcal{L}`, `M`/`\mathcal{M}`). Plan: 27
+jobs (5 isolated). Every job went to a fresh worker that read only its prompt file: one worker
+per isolated job, and 3 + 3 workers sharing the stage-1 and stage-2 batches. The state is
+committed under `examples/dense/.texmine/sinkhorn-mirror/`. Merge: 0 errors (soft-limit warnings
+only); 57 families, 43 equations. `verify --pixels`: round-trip exact, 148/148 spans render,
+148/148 pixel-identical. `eval`: coverage 1.0, mean grounding 0.765. There is no gold set yet: a
+different instance from c1798bc8 must write one.
+
+The workers split every deliberate overload correctly (`\lambda`, `\eta`, `g`, `\tau`, and `d` as
+`d_H` vs `d\rho_t`), but **rendering loses two of the splits**. Where two senses' section scopes
+overlap, the first sense wins (see line `sense-resolution`): the §5 "let $\lambda$ denote the
+second-largest singular value" shows "inverse temperature", and the Fisher-metric sense of `g`
+appears on no occurrence. A gold set should assert the per-occurrence sense at those spans, so
+that it fails until `sense-resolution` lands.
 
 ## Threads
 
-- [ ] write the synthetic document (aim for a real blog post's density and style)
-- [ ] scan + lint; record lint findings as a note
-- [ ] annotate stages 1–4 with isolated workers; merge; render; verify --pixels
-- [ ] gold set by a *different* instance; texmine eval passes; record failures as threads elsewhere
+- [x] write the synthetic document (aim for a real blog post's density and style)
+- [x] scan + lint; record lint findings as a note
+- [x] annotate stages 1–2 with isolated workers; merge; render; verify --pixels (stages 3–4, marginalia, not run)
+- [ ] gold set by a *different* instance (not c1798bc8); texmine eval passes; record failures as threads elsewhere
+- [ ] lint misses: the overloads of `g` ("With dual potentials $f \in …$ and $g \in …$") and of `\tau` ("Fix a tolerance $\tau > 0$") are not mined as definitions, so they are not flagged as multi-section
+- [ ] catalog: `e` (Euler's number, as in $e^{-C/\varepsilon}$) and `\operatorname*{arg\,min}` are treated as non-builtin families needing a gloss; the differential `d` in $d\rho_t$ is merged into one family with $d_H$
+- [ ] stage-1 prompts don't show definitions of other symbols that appear in an item's evidence: the `K` worker took $K_{ij} = e^{-\lambda C_{ij}}$ to be a typo because it never saw $\lambda = 1/\varepsilon$
 
 ### 2026-11-29 | claude-code@72049b9d | note
 
 Opened when the frontier was persisted; nobody has worked it yet.
+
+### 2026-11-29 | claude-code@c1798bc8 | pass
+
+Wrote the document and ran stages 1–2 through fresh workers; it is verified green with pixels. The
+most useful finding is in the engine rather than the example: overlapping sense scopes resolve to
+the first sense, so correct worker output renders unfaithfully (new seed line `sense-resolution`).
+`done_when` still needs the independent gold set, so the status stays open.

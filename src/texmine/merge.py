@@ -215,7 +215,7 @@ def validate_equation_result(cat: dict, job: dict, res: dict, rep: Report) -> li
 
 def job_status(wd: str) -> list[dict]:
     rows = []
-    for p in sorted(glob.glob(os.path.join(wd, "jobs", "[FEA]*.json"))):
+    for p in sorted(glob.glob(os.path.join(wd, "jobs", "[FETD]*.json"))):
         with open(p, encoding="utf-8") as fh:
             job = json.load(fh)
         rp = os.path.join(wd, "results", f"{job['id']}.json")
@@ -231,7 +231,8 @@ def merge(cat: dict, wd: str, strict: bool = False) -> tuple[dict, Report]:
     gl.setdefault("equations", {})
     gl.setdefault("subexprs", {})
     fams = cat["families"]
-    for p in sorted(glob.glob(os.path.join(wd, "jobs", "[FE]*.json"))):
+    gl.setdefault("asides", {})
+    for p in sorted(glob.glob(os.path.join(wd, "jobs", "[FETD]*.json"))):
         with open(p, encoding="utf-8") as fh:
             job = json.load(fh)
         rp = os.path.join(wd, "results", f"{job['id']}.json")
@@ -246,6 +247,20 @@ def merge(cat: dict, wd: str, strict: bool = False) -> tuple[dict, Report]:
             continue
         if res.get("job") not in (None, job["id"]):
             rep.warn(job["id"], "*", "job", f"result claims job {res.get('job')!r}")
+        if job["kind"] == "triage":
+            from .asides import validate_triage
+            t = validate_triage(job, res, rep)
+            if t is not None:
+                gl["triage"] = t
+            continue
+        if job["kind"] == "aside":
+            from .asides import validate_aside
+            a = validate_aside(cat, job, res, rep, _check_tex)
+            if a is not None:
+                a["source"] = job["id"]
+                a["agent"] = res.get("agent")
+                gl["asides"][a["anchor"]] = a
+            continue
         if job["kind"] == "families":
             items = validate_family_result(cat, job, res, rep)
             for it in items:

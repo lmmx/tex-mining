@@ -183,6 +183,9 @@ _STRIP = re.compile(r"(?:(?<!\\)\{(?=\\(?:htmlData|data)\{tm-[^{}]*tm-b=1\}))?\\
 def strip_annotations(text: str) -> str:
     """Inverse of :func:`render` for the TeX layer (used by tests and ``texmine strip``)."""
     text = re.sub(r"\n?<!-- " + MARK + r":begin -->.*?<!-- " + MARK + r":end -->\n?", "", text, flags=re.S)
+    text = re.sub(re.escape(ASIDE_OPEN) + r".*?" + re.escape(ASIDE_CLOSE) + r"\n\n", "", text, flags=re.S)
+    text = re.sub(r"\n\n" + re.escape(ASIDE_OPEN) + r".*?" + re.escape(ASIDE_CLOSE), "", text, flags=re.S)
+    text = re.sub(r'<span class="tm-(?:anchor|mention)" data-tm-[af]="[^"]*">(.*?)</span>', r"\1", text, flags=re.S)
     text = re.sub(r"\\(?:htmlData|data)\{tm-e=[^{}]*\}\{\}", "", text)
     out = []
     i = 0
@@ -301,6 +304,65 @@ def prerender_fragments(payload: dict) -> dict[str, str]:
     return {keys[int(r["id"])]: r["html"] for r in res if r["ok"]}
 
 
+ASIDE_OPEN, ASIDE_CLOSE = "<!-- texmine:aside -->", "<!-- /texmine:aside -->"
+
+
+def _rich_html(text: str, frag_html: dict[str, str]) -> str:
+    parts = re.split(r"(?<!\\)\$", text)
+    out = []
+    for i, p in enumerate(parts):
+        if i % 2:
+            out.append(frag_html.get(p) or html.escape(f"${p}$", quote=False))
+        else:
+            out.append(html.escape(p, quote=False))
+    return "".join(out)
+
+
+def _aside_edits(doc, cat: dict, asides: dict) -> list[tuple[int, int, str]]:
+    frags = sorted({p for a in asides.values() for t in (a.get("title", ""), a["body"])
+                    for i, p in enumerate(re.split(r"(?<!\\)\$", t)) if i % 2})
+    frag_html: dict[str, str] = {}
+    if frags:
+        try:
+            from .verify import _node
+            res = _node("katex_check.mjs", [{"id": str(i), "tex": t, "display": False} for i, t in enumerate(frags)])
+            frag_html = {frags[int(r["id"])]: r["html"] for r in res if r["ok"]}
+        except (RuntimeError, OSError):
+            pass
+    math = [(sp.start, sp.end) for sp in doc.spans]
+    edits = []
+    for a in sorted(asides.values(), key=lambda a: a["block"]):
+        if a["block"] >= len(doc.blocks):
+            continue
+        b0, b1 = doc.blocks[a["block"]]
+        aid = html.escape(a["anchor"], quote=True)
+        kind = html.escape(a["kind"], quote=True)
+        title = _rich_html(a.get("title") or "", frag_html)
+        body = _rich_html(a["body"], frag_html)
+        if a.get("placement") == "details":
+            el = (f'<details class="tm-aside tm-aside-{kind}" data-tm-a="{aid}"><summary>{title or kind}</summary>'
+                  f"<p>{body}</p></details>")
+        else:
+            cls = "tm-aside-inline" if a.get("placement") == "inline" else "tm-aside-margin"
+            head = f'<strong class="tm-aside-title">{title}</strong> ' if title else ""
+            el = f'<aside class="tm-aside {cls} tm-aside-{kind}" data-tm-a="{aid}" aria-label="{kind} note">{head}{body}</aside>'
+        # keep it a separate HTML block (blank lines around it) so Markdown leaves it alone.
+        # Margin notes float right, so they go *before* their paragraph to sit level with it.
+        if a.get("placement", "margin") == "margin":
+            edits.append((b0, b0, f"{ASIDE_OPEN}\n{el}\n{ASIDE_CLOSE}\n\n"))
+        else:
+            edits.append((b1, b1, f"\n\n{ASIDE_OPEN}\n{el}\n{ASIDE_CLOSE}"))
+        t = a.get("anchor_text") or ""
+        if t:
+            src = doc.source[b0:b1]
+            hits = [m.start() for m in re.finditer(re.escape(t), src)
+                    if not any(s0 <= b0 + m.start() < s1 for s0, s1 in math)]
+            if len(hits) == 1:
+                s0 = b0 + hits[0]
+                edits.append((s0, s0 + len(t), f'<span class="tm-anchor" data-tm-a="{aid}">{t}</span>'))
+    return edits
+
+
 def _author_wrote_where(cat: dict, sp: dict) -> bool:
     """True if the prose right after a display equation starts with "where"/"here"."""
     nxt = next((r for r in cat["sentences"] if r["block"] > sp["block"]), None)
@@ -396,6 +458,8 @@ def render(path: str, wd: str, out: str | None = None, display: tuple[str, ...] 
             if sp["kind"] == "display":
                 out_html = f'<span class="katex-display">{out_html}</span>'
             edits.append((sp["start"], sp["end"], out_html))
+    if "asides" in display and gl.get("asides"):
+        edits.extend(_aside_edits(doc, cat, gl["asides"]))
     if mentions:
         for m in cat.get("mentions", []):
             if m["family"] in fams:

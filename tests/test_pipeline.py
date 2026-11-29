@@ -147,3 +147,44 @@ def test_strip_roundtrip_group_shapes(tex):
                           glossed_subs={q.id for q in x})
     parse(new)
     assert strip_annotations(new) == tex
+
+
+def test_asides_triage_draft_render_roundtrip(wd):
+    path, w, cat = wd
+    jobs = plan(cat, w, stages=(3,))
+    t = next(j for j in jobs if j["kind"] == "triage")
+    pick = t["items"][0]["anchor"]
+    _write(w, "T001", {"job": "T001", "selected": [
+        {"anchor": pick, "kind": "intuition", "placement": "margin", "focus": "say why"},
+        {"anchor": "nope", "kind": "intuition", "placement": "margin", "focus": "x"}]})
+    gl, rep = merge(cat, w)
+    assert any(e["item"] == "nope" for e in rep.errors)
+    assert [s["anchor"] for s in gl["triage"]["selected"]] == [pick]
+    _write(w, "T001", {"job": "T001", "selected": [
+        {"anchor": pick, "kind": "intuition", "placement": "margin", "focus": "say why"}]})
+    gl, rep = merge(cat, w)
+    assert rep.ok(), rep.errors
+    jobs = plan(cat, w, stages=(4,))
+    d = next(j for j in jobs if j["kind"] == "aside")
+    assert plan(cat, w, stages=(4,)) and os.path.exists(os.path.join(w, "jobs", "T001.json"))  # stage 3 kept
+    para = d["items"][0]["paragraph"]
+    words = [x for x in para.split() if "$" not in x][:3]
+    _write(w, d["id"], {"job": d["id"], "kind": "intuition", "title": "Why", "body": "Because $x$ is.",
+                        "anchor_text": " ".join(words) if para.count(" ".join(words)) == 1 else ""})
+    gl, rep = merge(cat, w)
+    assert rep.ok(), rep.errors
+    assert gl["asides"]
+    r = render(path, w, out=path + ".a.md", display=("tooltip", "asides"))
+    assert "<aside class=\"tm-aside" in r["text"]
+    assert strip_annotations(r["text"]).rstrip("\n") == DOC.rstrip("\n")
+
+
+def test_aside_anchor_must_be_unique(wd):
+    path, w, cat = wd
+    from texmine.asides import validate_aside
+    from texmine.merge import Report, _check_tex
+    job = {"id": "D001", "items": [{"anchor": "anc", "block": cat["spans"][0]["block"], "kind": "recall",
+                                    "placement": "margin"}]}
+    rep = Report()
+    assert validate_aside(cat, job, {"body": "ok", "anchor_text": "zebra crossing"}, rep, _check_tex) is None
+    assert any(e["field"] == "anchor_text" for e in rep.errors)

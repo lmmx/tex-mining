@@ -252,6 +252,19 @@
     }
   });
 
+  // ---------------------------------------------------------------- marginalia links
+  function lit(id, on) {
+    document.querySelectorAll('[data-tm-a="' + id + '"]').forEach(function (n) { n.classList.toggle("tm-lit", on); });
+  }
+  document.addEventListener("pointerover", function (ev) {
+    var n = ev.target.closest && ev.target.closest("[data-tm-a]");
+    if (n) lit(n.getAttribute("data-tm-a"), true);
+  });
+  document.addEventListener("pointerout", function (ev) {
+    var n = ev.target.closest && ev.target.closest("[data-tm-a]");
+    if (n) lit(n.getAttribute("data-tm-a"), false);
+  });
+
   // ---------------------------------------------------------------- nomenclature
   if (has("nomenclature")) {
     var host = document.getElementById("texmine-nomenclature");

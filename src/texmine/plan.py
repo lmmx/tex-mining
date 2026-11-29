@@ -21,6 +21,7 @@ from importlib import resources
 from .document import render_placeholders
 
 PROMPT_VERSION = "1"
+STAGE_PREFIX = {1: "F", 2: "E", 3: "T", 4: "D"}
 GLOSS_MAX = 90
 INTENT_MAX = 220
 EQ_GLOSS_MAX = 180
@@ -157,7 +158,7 @@ def load_glossary(wd: str) -> dict:
 
 def plan(cat: dict, wd: str, batch_size: int = 8, budget: int = 9000, isolate_at: int = 2,
          eq_batch_size: int = 6, stages: tuple[int, ...] = (1, 2), force: bool = False,
-         grouping: str = "cooccur") -> list[dict]:
+         grouping: str = "cooccur", aside_budget: int | None = None) -> list[dict]:
     from .anchors import cluster_cooccurring_families
 
     gl = load_glossary(wd)
@@ -228,6 +229,15 @@ def plan(cat: dict, wd: str, batch_size: int = 8, budget: int = 9000, isolate_at
                 jobs.append({"id": f"E{n:03d}", "stage": 2, "kind": "equations", "isolated": False,
                              "section": sec, "items": items, "depends_on": "stage 1 merged"})
 
+    if 3 in stages:  # marginalia triage (one holistic pass over ranked anchors)
+        from .asides import triage_job
+        t = triage_job(cat, budget=aside_budget)
+        if t:
+            jobs.append(t)
+    if 4 in stages:  # one isolated draft per triaged anchor (needs stage 3 merged)
+        from .asides import draft_jobs
+        jobs.extend(draft_jobs(cat, gl))
+
     for j in jobs:
         j["prompt_version"] = PROMPT_VERSION
         j["hash"] = _hash([j["kind"], j["items"], PROMPT_VERSION])
@@ -235,14 +245,19 @@ def plan(cat: dict, wd: str, batch_size: int = 8, budget: int = 9000, isolate_at
     jd = os.path.join(wd, "jobs")
     os.makedirs(jd, exist_ok=True)
     os.makedirs(os.path.join(wd, "results"), exist_ok=True)
-    for old in glob.glob(os.path.join(jd, "*.json")):
-        os.remove(old)
+    for st in stages:  # replace only the planned stages' jobs; other stages' jobs stay
+        for old in glob.glob(os.path.join(jd, f"{STAGE_PREFIX[st]}*.json")):
+            os.remove(old)
     for j in jobs:
         with open(os.path.join(jd, f"{j['id']}.json"), "w", encoding="utf-8") as fh:
             json.dump(j, fh, ensure_ascii=False, indent=1)
+    every = []
+    for p in sorted(glob.glob(os.path.join(jd, "[FETD]*.json"))):
+        with open(p, encoding="utf-8") as fh:
+            every.append(json.load(fh))
     index = [{"id": j["id"], "stage": j["stage"], "kind": j["kind"], "isolated": j["isolated"],
               "items": len(j["items"]), "hash": j["hash"],
-              "approx_prompt_tokens": len(render_prompt(cat, j, gl)) // 4} for j in jobs]
+              "approx_prompt_tokens": len(render_prompt(cat, j, gl)) // 4} for j in every]
     with open(os.path.join(jd, "index.json"), "w", encoding="utf-8") as fh:
         json.dump(index, fh, indent=1)
     return jobs
@@ -266,6 +281,13 @@ def render_prompt(cat: dict, job: dict, glossary: dict | None = None) -> str:
     if job["kind"] == "families":
         t = _template("families.md")
         items = job["items"]
+    elif job["kind"] == "triage":
+        t = _template("triage.md").replace("{{BUDGET}}", str(job["budget"])).replace(
+            "{{SPACING}}", str(job["min_block_spacing"]))
+        items = job["items"]
+    elif job["kind"] == "aside":
+        t = _template("aside.md")
+        items = job["items"][0]
     else:
         t = _template("equations.md")
         fam_gl = (glossary or {}).get("families", {})

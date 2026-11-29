@@ -115,7 +115,7 @@ def holds() -> dict[str, dict]:
 
 def checkpoint() -> None:
     br = medium()
-    r = git("pull", "--rebase", "--quiet", "origin", br, check=False)
+    r = git("pull", "--rebase", "--autostash", "--quiet", "origin", br, check=False)
     if r.returncode:
         print(f"checkpoint: pull failed ({r.stderr.strip()[:200]}); resolve before going on", file=sys.stderr)
     lim = limits()
@@ -196,8 +196,7 @@ def cmd_renew(a) -> None:
     with open(p, "w", encoding="utf-8") as fh:
         fh.write(text)
     git("commit", "-q", "-m", f"renew: {a.line}", "--", p)
-    git("push", "-q", "origin", f"HEAD:{medium()}")
-    print(f"renewed {a.line} until {until.strftime(FMT)}")
+    _push_or_explain(f"renewed {a.line} until {until.strftime(FMT)}")
 
 
 def cmd_release(a) -> None:
@@ -205,8 +204,14 @@ def cmd_release(a) -> None:
     p = _own(a)
     git("rm", "-q", p)
     git("commit", "-q", "-m", f"release: {a.line}", "--", p)
-    git("push", "-q", "origin", f"HEAD:{medium()}")
-    print(f"released {a.line}")
+    _push_or_explain(f"released {a.line}")
+
+
+def _push_or_explain(ok_msg: str) -> None:
+    r = git("push", "-q", "origin", f"HEAD:{medium()}", check=False)
+    if r.returncode:
+        sys.exit(f"committed locally but the push was refused ({r.stderr.strip()[:200]}); run `sync`")
+    print(ok_msg)
 
 
 def cmd_sync(a) -> None:

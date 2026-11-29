@@ -101,7 +101,8 @@ def cmd_plan(a) -> int:
     cat = load_catalog(wd)
     stages = tuple(int(s) for s in a.stages.split(","))
     jobs = plan(cat, wd, batch_size=a.batch_size, budget=a.budget, isolate_at=a.isolate_at,
-                eq_batch_size=a.eq_batch_size, stages=stages, force=a.force, grouping=a.grouping)
+                eq_batch_size=a.eq_batch_size, stages=stages, force=a.force, grouping=a.grouping,
+                aside_budget=a.aside_budget)
     with open(os.path.join(wd, "jobs", "index.json"), encoding="utf-8") as fh:
         idx = json.load(fh)
     tot = sum(r["approx_prompt_tokens"] for r in idx)
@@ -261,7 +262,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--budget", type=int, default=9000, help="max evidence chars per batch job")
     p.add_argument("--isolate-at", type=int, default=2, help="ambiguity score at which a family gets its own job")
     p.add_argument("--eq-batch-size", type=int, default=6)
-    p.add_argument("--stages", default="1,2")
+    p.add_argument("--stages", default="1,2",
+                   help="1 symbols, 2 equations (after 1 merged), 3 aside triage, 4 aside drafts (after 3 merged)")
+    p.add_argument("--aside-budget", type=int, help="max asides (default: ~1 per 350 words)")
     p.add_argument("--grouping", choices=["cooccur", "section"], default="cooccur", help="stage-1 batch grouping")
     p.add_argument("--force", action="store_true", help="ignore cached glossary entries")
     p.add_argument("--rescan", action="store_true")

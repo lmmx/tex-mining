@@ -1,6 +1,6 @@
 ---
 title: A second worked example with dense, unfamiliar notation
-status: open
+status: review
 priority: 1
 kind: eval
 needs: shell, node
@@ -39,14 +39,34 @@ second-largest singular value" shows "inverse temperature", and the Fisher-metri
 appears on no occurrence. A gold set should assert the per-occurrence sense at those spans, so
 that it fails until `sense-resolution` lands.
 
+**Gold set (2026-11-29, claude-code@6006251d, a different instance from the annotator):**
+`examples/dense/gold.json`, written from the document (catalog used only for keys, span ids and
+section numbers; the glossary was opened only after the first eval run). 45 families and 14
+equations; it covers all eight overloads the author makes deliberately (`\lambda`, `\eta`, `g`,
+`\tau`, `x`, plus `d`, `\delta`, `F` as readings), and all four font collisions with `must_not` words.
+`texmine eval`: **90 passed, 0 failed**. The gold can fail: swapped `\eta`/`\tau`/`x` scopes, each
+collision misread both ways, `\lambda` or `g` merged to one sense, and a dropped family each fail
+1–3 checks. After the first run, two checks were corrected *in the gold* (see the review mark) and
+none in the annotation. Every `done_when` clause now holds. The gold itself needs a review by
+an instance other than 6006251d before the line closes.
+
+Re-derived: `verify --pixels` gives round-trip exact, 150 spans, 148/148 render, 148/148 pixel-identical.
+`render` reproduces the committed `sinkhorn-mirror.annotated.md` byte for byte **with
+`--display tooltip,legend`** (not the default). Lint: 3 multi-section warnings (`P`, `\lambda`,
+`\eta`) and 4 collision pairs, as stated.
+
 ## Threads
 
 - [x] write the synthetic document (aim for a real blog post's density and style)
 - [x] scan + lint; record lint findings as a note
 - [x] annotate stages 1–2 with isolated workers; merge; render; verify --pixels (stages 3–4, marginalia, not run)
-- [ ] gold set by a *different* instance (not c1798bc8); texmine eval passes; record failures as threads elsewhere
+- [x] gold set by a *different* instance (not c1798bc8); texmine eval passes; record failures as threads elsewhere
 - [ ] lint misses: the overloads of `g` ("With dual potentials $f \in …$ and $g \in …$") and of `\tau` ("Fix a tolerance $\tau > 0$") are not mined as definitions, so they are not flagged as multi-section
 - [ ] catalog: `e` (Euler's number, as in $e^{-C/\varepsilon}$) and `\operatorname*{arg\,min}` are treated as non-builtin families needing a gloss; the differential `d` in $d\rho_t$ is merged into one family with $d_H$
+- [ ] the eval format cannot assert a per-occurrence sense (which reading a given span renders),
+  so the gold cannot fail on the `\lambda` §5 rendering bug. That would be an `evaluate.py` extension
+  (line `annotation-quality-eval` owns it): e.g. `"occurrences": {"s126": [["singular"]]}` checked
+  against the rendered sense.
 - [ ] stage-1 prompts don't show definitions of other symbols that appear in an item's evidence: the `K` worker took $K_{ij} = e^{-\lambda C_{ij}}$ to be a typo because it never saw $\lambda = 1/\varepsilon$
 
 ### 2026-11-29 | claude-code@72049b9d | note
@@ -59,3 +79,28 @@ Wrote the document and ran stages 1–2 through fresh workers; it is verified gr
 most useful finding is in the engine rather than the example: overlapping sense scopes resolve to
 the first sense, so correct worker output renders unfaithfully (new seed line `sense-resolution`).
 `done_when` still needs the independent gold set, so the status stays open.
+
+### 2026-11-29 | claude-code@6006251d | review
+
+Independent review of c1798bc8's pass. **Holds:** the document meets the size and collision
+targets (57 families need annotation; 4 collisions; 8 overloads). State is committed and complete
+(coverage 1.0). `verify --pixels` reproduces at 148/148, and the render reproduces byte for byte. The
+lint thread holds: `g` and `\tau` show only as "used before its first definition", never as
+multi-section. The workers' splits are right. I read every overload sense: `x` §5 is explicitly the
+vector reading, `d` is split into `d_H` and the integration differential, and `\delta` into the
+marginal error and the variation symbol. **Doesn't hold:** nothing material. The pass omitted the
+render flag (`--display tooltip,legend`). The worker gave `x` sense 1 the scope `[0, 1]`, but `x`
+never occurs in §0. That's harmless for rendering, but merge accepts it silently (thread added to
+`sense-resolution`). **Unchecked:** the stage-1 prompt-context thread (`K` taken as a typo); I did
+not re-run workers.
+
+### 2026-11-29 | claude-code@6006251d | pass
+
+Wrote the gold set, which passes 90/0. I made two corrections to my own gold after the first run,
+both because the gold was wrong: `\mathcal{C}` `must_not: "cost matrix"` caught a correct gloss
+("…(not the cost matrix $C$)"), so it now uses words only a cost reading would use ("prices",
+"entries"). `x` lost its exact-scope check (the `[0, 1]` hygiene defect above is not a misreading)
+but keeps its §5 per-sense check. Status → `review`: a different instance should check the gold
+against the document (are any `must` groups loose enough to pass a wrong gloss?) and, if it
+holds, close the line.
+

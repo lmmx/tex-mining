@@ -20,7 +20,8 @@ import re
 from dataclasses import dataclass, field
 
 from . import builtin
-from .texparse import ACCENT_CMDS, FONT_CMDS, TEXT_CMDS, Node, canon
+from .macros import MAX_DEPTH, Macro
+from .texparse import ACCENT_CMDS, FONT_CMDS, TEXT_CMDS, Node, TexParseError, canon, parse
 
 ARROW_X = {"\\xrightarrow", "\\xleftarrow", "\\xleftrightarrow", "\\xRightarrow", "\\xLeftarrow",
            "\\xLeftrightarrow", "\\xmapsto", "\\xlongequal", "\\xhookrightarrow", "\\xhookleftarrow",
@@ -55,6 +56,7 @@ class Occurrence:
     decorates: str | None = None  # for accents: the underlying family
     bare_arg: bool = False  # an unbraced macro argument (\frac ab): wrapping needs braces
     is_bound: bool = False  # bound dummy variable (e.g. i in \sum_{i=1}^n, x in \forall x)
+    macro: str | None = None  # the user macro written in the source (\R), when family is its expansion
 
 
 @dataclass
@@ -144,8 +146,49 @@ def _builtin_category(key: str) -> str:
     return "constant" if cat in ("set", "dots") else "operator"
 
 
-def ident_key(node: Node) -> tuple[str, str, str | None] | None:
-    """Return ``(family_key, category, decorates)`` if ``node`` is a symbol-like atom."""
+def expansion(node: Node, macros: dict[str, Macro] | None) -> Node | None:
+    """The single node a user-macro invocation expands to, or ``None``.
+
+    For identity only: ``\\R`` → ``\\mathbb{R}``; ``\\vect{x}`` → ``\\mathbf{x}``. An expansion
+    that is not one node (``\\abs{x}`` → ``\\left|x\\right|`` is one; ``\\RR`` → ``\\mathbb{R}^2``
+    is a scripts node) is returned as parsed; callers decide what it denotes.
+    """
+    if not macros or node.kind not in ("atom", "cmd"):
+        return None
+    m = macros.get(node.name or node.text)
+    if m is None or not m.supported:
+        return None
+    # TeX strips one pair of braces from a delimited argument: \vect{v} passes v, not {v}
+    args = [canon(a)[1:-1] if a.kind == "group" else canon(a) for a in node.args]
+    if m.default is not None:
+        args.insert(0, _join_opt(node.opt) if node.opt is not None else m.default)
+    try:
+        tree = parse(m.expand(args), macros)
+    except (TexParseError, RecursionError):
+        return None
+    items = [c for c in tree.children if c.kind != "space"]
+    return items[0] if len(items) == 1 else None
+
+
+def _join_opt(opt: Node) -> str:
+    return "".join(canon(c) for c in opt.children)
+
+
+def ident_key(node: Node, macros: dict[str, Macro] | None = None, depth: int = 0
+              ) -> tuple[str, str, str | None] | None:
+    """Return ``(family_key, category, decorates)`` if ``node`` is a symbol-like atom.
+
+    A user macro denotes whatever its expansion denotes, so ``\\R`` and ``\\mathbb{R}`` share
+    the family key ``\\mathbb{R}``.
+    """
+    if macros and depth < MAX_DEPTH:
+        e = expansion(node, macros)
+        if e is not None:
+            if e.kind == "scripts" and e.base is not None:
+                e = e.base  # \Rn -> \mathbb{R}^n: an occurrence of the family \mathbb{R}
+            return ident_key(e, macros, depth + 1)
+        if node.kind in ("atom", "cmd") and (node.name or node.text) in macros:
+            return None  # a user macro that expands to several nodes: never a builtin's identity
     k = node.kind
     if k == "atom":
         t = node.text
@@ -178,7 +221,7 @@ def ident_key(node: Node) -> tuple[str, str, str | None] | None:
                 [x for x in arg.children if x.kind != "space"]) == 1 else arg
             if sub is not None and sub.kind == "group":
                 sub = next((x for x in sub.children if x.kind != "space"), None)
-            base = ident_key(sub) if sub is not None else None
+            base = ident_key(sub, macros, depth + 1) if sub is not None else None
             if base and base[1] == "identifier":
                 return c, "identifier", base[0]
             return None
@@ -189,8 +232,15 @@ def ident_key(node: Node) -> tuple[str, str, str | None] | None:
     return None
 
 
+def _macro_name(node: Node, macros: dict[str, Macro]) -> str | None:
+    name = node.name or node.text
+    return name if node.kind in ("atom", "cmd") and name in macros else None
+
+
 class _Miner:
-    def __init__(self, span_id: str, src: str, occ_counter: list[int], sub_counter: list[int]):
+    def __init__(self, span_id: str, src: str, occ_counter: list[int], sub_counter: list[int],
+                 macros: dict[str, Macro] | None = None):
+        self.macros = macros or {}
         self.span = span_id
         self.src = src
         self.occs: list[Occurrence] = []
@@ -297,10 +347,11 @@ class _Miner:
             return None
         if k == "scripts":
             return self.visit_scripts(n, in_script)
-        idk = ident_key(n)
+        idk = ident_key(n, self.macros)
         if idk is not None:
             fam, cat, dec = idk
-            occ = Occurrence(self._oid(), self.span, fam, fam, cat, n.start, n.end, in_script, decorates=dec)
+            occ = Occurrence(self._oid(), self.span, fam, fam, cat, n.start, n.end, in_script, decorates=dec,
+                             macro=_macro_name(n, self.macros))
             self.occs.append(occ)
             if k == "cmd" and n.name in ARROW_X:
                 for a in n.args:
@@ -327,7 +378,7 @@ class _Miner:
     def visit_scripts(self, n: Node, in_script: bool) -> Occurrence | None:
         base = n.base
         assert base is not None
-        idk = ident_key(base)
+        idk = ident_key(base, self.macros)
         sub_c = _strip_braces(canon(n.sub)) if n.sub is not None else None
         sup_c = _strip_braces(canon(n.sup)) if n.sup is not None else None
         occ = None
@@ -343,7 +394,7 @@ class _Miner:
                              sub=sub_c, sup=sup_c, sup_role=role, primes=n.primes,
                              sub_parts=split_top_commas(sub_c) if sub_c else [],
                              sup_parts=split_top_commas(_strip_braces(sup_c.strip("()"))) if sup_c and role == "index" else [],
-                             decorates=dec)
+                             decorates=dec, macro=_macro_name(base, self.macros))
             self.occs.append(occ)
             if base.kind == "cmd" and base.name in ARROW_X:
                 for a in base.args:
@@ -380,26 +431,26 @@ def _has_integral(node: Node) -> bool:
     return any(_has_integral(c) for c in node.children) or any(_has_integral(a) for a in node.args)
 
 
-def _first_ident_in(node: Node | None) -> str | None:
+def _first_ident_in(node: Node | None, macros: dict[str, Macro] | None = None) -> str | None:
     if node is None:
         return None
-    idk = ident_key(node)
+    idk = ident_key(node, macros)
     if idk is not None and idk[1] == "identifier":
         return idk[0]
     for c in node.children:
-        res = _first_ident_in(c)
+        res = _first_ident_in(c, macros)
         if res:
             return res
     for a in node.args:
-        res = _first_ident_in(a)
+        res = _first_ident_in(a, macros)
         if res:
             return res
     if node.base is not None:
-        return _first_ident_in(node.base)
+        return _first_ident_in(node.base, macros)
     return None
 
 
-def _extract_bound_families(tree: Node) -> set[str]:
+def _extract_bound_families(tree: Node, macros: dict[str, Macro] | None = None) -> set[str]:
     """Identify variable families locally bound inside a single math span AST."""
     bound: set[str] = set()
     has_int = _has_integral(tree)
@@ -410,18 +461,18 @@ def _extract_bound_families(tree: Node) -> set[str]:
             if btxt in _BIG_BINDERS:
                 sub_items = [c for c in (node.sub.children if node.sub.kind == "group" else [node.sub]) if c.kind != "space"]
                 if sub_items:
-                    first = _first_ident_in(sub_items[0])
+                    first = _first_ident_in(sub_items[0], macros)
                     if first:
                         bound.add(first)
 
         items = [c for c in node.children if c.kind != "space"]
         for idx, ch in enumerate(items):
             if ch.kind == "atom" and ch.text in _QUANTIFIERS and idx + 1 < len(items):
-                v = _first_ident_in(items[idx + 1])
+                v = _first_ident_in(items[idx + 1], macros)
                 if v:
                     bound.add(v)
             if has_int and idx + 1 < len(items) and canon(ch) in ("d", "\\mathrm{d}"):
-                v = _first_ident_in(items[idx + 1])
+                v = _first_ident_in(items[idx + 1], macros)
                 if v:
                     bound.add(v)
             if ch.kind == "atom" and ch.text == "\\{" and idx + 2 < len(items):
@@ -429,14 +480,14 @@ def _extract_bound_families(tree: Node) -> set[str]:
                 if close is not None:
                     inner = items[idx + 1 : close]
                     if any(x.kind == "atom" and x.text in ("|", ":", "\\mid") for x in inner):
-                        v = _first_ident_in(inner[0])
+                        v = _first_ident_in(inner[0], macros)
                         if v:
                             bound.add(v)
             _walk(ch)
 
         if node.kind == "leftright" and node.name.startswith("\\{"):
             if any(x.kind == "atom" and x.text in ("|", ":", "\\mid") for x in items):
-                v = _first_ident_in(items[0]) if items else None
+                v = _first_ident_in(items[0], macros) if items else None
                 if v:
                     bound.add(v)
 
@@ -450,11 +501,12 @@ def _extract_bound_families(tree: Node) -> set[str]:
     return bound
 
 
-def mine(span_id: str, tex: str, tree: Node, occ_counter: list[int], sub_counter: list[int]
-         ) -> tuple[list[Occurrence], list[Subexpr]]:
-    m = _Miner(span_id, tex, occ_counter, sub_counter)
+def mine(span_id: str, tex: str, tree: Node, occ_counter: list[int], sub_counter: list[int],
+         macros: dict[str, Macro] | None = None) -> tuple[list[Occurrence], list[Subexpr]]:
+    """``tree`` must have been parsed with the same ``macros`` (for argument arity)."""
+    m = _Miner(span_id, tex, occ_counter, sub_counter, macros)
     m.visit(tree, False)
-    bound_fams = _extract_bound_families(tree)
+    bound_fams = _extract_bound_families(tree, macros)
     if bound_fams:
         for o in m.occs:
             if o.category == "identifier" and o.family in bound_fams:

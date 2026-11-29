@@ -20,7 +20,9 @@ from __future__ import annotations
 from collections.abc import Iterator
 from dataclasses import dataclass, field
 
-__all__ = ["Node", "TexParseError", "parse", "canon", "walk"]
+from .macros import DEF_CMDS, Macro, from_definition
+
+__all__ = ["Node", "TexParseError", "parse", "canon", "walk", "definitions"]
 
 
 class TexParseError(ValueError):
@@ -193,10 +195,12 @@ def _lex(src: str) -> list[Tok]:
 # --------------------------------------------------------------------------- parser
 
 class _Parser:
-    def __init__(self, src: str):
+    def __init__(self, src: str, macros: dict[str, Macro] | None = None):
         self.src = src
         self.toks = _lex(src)
         self.i = 0
+        # user macros (document and site): only their arity matters to the parser
+        self.macros: dict[str, Macro] = dict(macros or {})
 
     # -- token helpers
     def peek(self, skip_ws: bool = False) -> Tok:
@@ -282,6 +286,21 @@ class _Parser:
             return Node("leftright", t.start, rd.end, children=body, name=f"{ld.text}|{rd.text}")
         if name == "\\right":
             raise TexParseError("unmatched \\right", t.start)
+        if name in DEF_CMDS:
+            return self.parse_definition(t)
+        m = self.macros.get(name)
+        if m is not None and m.supported:
+            if m.nargs == 0:
+                return Node("atom", t.start, t.end, text=name, name=name)
+            opt = None
+            if m.default is not None:
+                p = self.peek(skip_ws=True)
+                if p.kind == "char" and p.text == "[":
+                    self.skip_ws()
+                    opt = self.read_bracket_opt()
+            args = [self.parse_arg(name) for _ in range(m.nargs - (m.default is not None))]
+            end = args[-1].end if args else (opt.end if opt is not None else t.end)
+            return Node("cmd", t.start, end, name=name, args=args, opt=opt)
         if name in DELIM_SIZERS or name == "\\middle":
             d = self.read_delim()
             return Node("atom", t.start, d.end, text=f"{name}{d.text}", name=name)
@@ -303,6 +322,65 @@ class _Parser:
             end = args[-1].end if args else t.end
             return Node("cmd", t.start, end, name=name, args=args, opt=opt)
         return Node("atom", t.start, t.end, text=name, name=name)
+
+    def parse_definition(self, t: Tok) -> Node:
+        """``\\newcommand{\\R}[n][default]{body}``, ``\\def\\R#1{body}``, ``\\let\\a=\\b`` …
+
+        The name and body become *raw* argument nodes, so nothing inside a definition is mined
+        or wrapped; ``text`` holds the raw parameter spec between them. The macro is registered
+        for the rest of this span (later spans get it from the catalogue's macro table).
+        """
+        cmd = t.text
+        self.skip_ws()
+        star = False
+        p = self.peek()
+        if p.kind == "char" and p.text == "*":
+            self.next()
+            star = True
+            self.skip_ws()
+        p = self.peek()
+        if p.kind == "lbrace":
+            name_node = self.read_raw_group(as_node=True)
+        elif p.kind == "cmd":
+            self.next()
+            name_node = Node("group", p.start, p.end, text=p.text, name="raw")
+        else:
+            raise TexParseError(f"{cmd} without a macro name", p.start)
+        if cmd == "\\let":
+            self.skip_ws()
+            p = self.peek()
+            if p.kind == "char" and p.text == "=":
+                self.next()
+                self.skip_ws()
+            v = self.next()
+            if v.kind not in ("cmd", "char"):
+                raise TexParseError("\\let without a target", v.start)
+            body = Node("group", v.start, v.end, text=v.text, name="raw")
+            spec = ""
+        else:
+            spec_start = self.peek().start
+            while True:
+                p = self.peek()
+                if p.kind == "lbrace":
+                    break
+                if p.kind in ("eof", "rbrace"):
+                    raise TexParseError(f"{cmd} without a body", p.start)
+                self.next()
+                if p.kind == "char" and p.text == "[":
+                    depth = 0
+                    while True:
+                        u = self.next()
+                        if u.kind == "eof":
+                            raise TexParseError("unclosed [", p.start)
+                        depth += (u.kind == "lbrace") - (u.kind == "rbrace")
+                        if depth == 0 and u.kind == "char" and u.text == "]":
+                            break
+            spec = ("*" if star else "") + self.src[spec_start:self.peek().start]
+            body = self.read_raw_group(as_node=True)
+        mac = from_definition(cmd, name_node.text, spec, body.text)
+        if mac is not None:
+            self.macros[mac.name] = mac
+        return Node("cmd", t.start, body.end, name=cmd, args=[name_node, body], text=spec)
 
     def parse_env_body(self, env: str, start: int) -> Node:
         # Environments accepting an optional [t|b|c|l|r] alignment spec
@@ -424,9 +502,24 @@ class _Parser:
         return Node("scripts", base.start, end, base=base, sub=sub, sup=sup, primes=primes)
 
 
-def parse(src: str) -> Node:
-    """Parse TeX math source into a :class:`Node` tree (kind ``seq``)."""
-    return _Parser(src).parse()
+def parse(src: str, macros: dict[str, Macro] | None = None) -> Node:
+    """Parse TeX math source into a :class:`Node` tree (kind ``seq``).
+
+    ``macros`` (see :mod:`texmine.macros`) gives user macros their arity, so ``\\abs{x}`` is
+    a command with one math argument rather than an opaque atom followed by a group.
+    """
+    return _Parser(src, macros).parse()
+
+
+def definitions(tree: Node) -> list[Macro]:
+    """Macros defined anywhere in ``tree``, in source order."""
+    out = []
+    for n, _ in walk(tree):
+        if n.kind == "cmd" and n.name in DEF_CMDS and len(n.args) == 2:
+            m = from_definition(n.name, n.args[0].text, n.text, n.args[1].text)
+            if m is not None:
+                out.append(m)
+    return out
 
 
 # --------------------------------------------------------------------------- utilities

@@ -33,7 +33,7 @@ def _job(wd: str, jid: str) -> dict:
 # ------------------------------------------------------------------ commands
 
 def cmd_scan(a) -> int:
-    cat, wd = scan(a.doc, out_dir=a.workdir)
+    cat, wd = scan(a.doc, out_dir=a.workdir, macros=a.macros)
     st = cat["stats"]
     print(f"{a.doc}: {st['spans']} spans ({st['display']} display), {st['families']} symbol families "
           f"({st['families_needing_llm']} need annotation), {st['occurrences']} occurrences, "
@@ -60,7 +60,7 @@ def _confusables(keys: list[str]) -> list[tuple[str, str]]:
 def cmd_lint(a) -> int:
     wd = _wd(a)
     if a.rescan or not os.path.exists(os.path.join(wd, "catalog.json")):
-        scan(a.doc, out_dir=a.workdir)
+        scan(a.doc, out_dir=a.workdir, macros=a.macros)
     cat = load_catalog(wd)
     issues = []
     for e in cat["errors"]:
@@ -97,7 +97,7 @@ def cmd_lint(a) -> int:
 def cmd_plan(a) -> int:
     wd = _wd(a)
     if not os.path.exists(os.path.join(wd, "catalog.json")) or a.rescan:
-        scan(a.doc, out_dir=a.workdir)
+        scan(a.doc, out_dir=a.workdir, macros=a.macros)
     cat = load_catalog(wd)
     stages = tuple(int(s) for s in a.stages.split(","))
     jobs = plan(cat, wd, batch_size=a.batch_size, budget=a.budget, isolate_at=a.isolate_at,
@@ -118,7 +118,7 @@ def cmd_anchors(a) -> int:
     from .anchors import mine_anchors
     wd = _wd(a)
     if not os.path.exists(os.path.join(wd, "catalog.json")) or a.rescan:
-        scan(a.doc, out_dir=a.workdir)
+        scan(a.doc, out_dir=a.workdir, macros=a.macros)
     cat = load_catalog(wd)
     report = mine_anchors(cat, recall_gap_blocks=a.recall_gap, words_per_aside=a.words_per_aside)
     if a.output:
@@ -275,6 +275,8 @@ def main(argv: list[str] | None = None) -> int:
         p = sp.add_parser(name, help=help_)
         p.add_argument("doc")
         p.add_argument("--workdir")
+        p.add_argument("--macros", metavar="JSON",
+                       help="site-wide KaTeX macros (the `macros` option as JSON), for symbol identity only")
         p.set_defaults(fn=fn)
         return p
 

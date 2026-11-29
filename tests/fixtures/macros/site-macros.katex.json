@@ -1,0 +1,6 @@
+{
+  "\\RR": "\\mathbb{R}",
+  "\\EE": "\\mathbb{E}",
+  "\\norm": "\\left\\|#1\\right\\|",
+  "\\ip": "\\langle #1, #2 \\rangle"
+}

@@ -69,6 +69,9 @@ class Document:
     sections: list[Section] = field(default_factory=list)
     blocks: list[tuple[int, int]] = field(default_factory=list)  # (start, end) of paragraphs/blocks
     front_matter_end: int = 0
+    #: site-wide user macros (KaTeX's ``macros`` option); document definitions are read from
+    #: the spans themselves when the catalogue is built (see :mod:`texmine.macros`)
+    macros: dict = field(default_factory=dict)
 
     # ----------------------------------------------------------- derived helpers
     def section_label(self, idx: int) -> str:
@@ -381,7 +384,8 @@ def _blocks(src: str, start: int, masked: list[tuple[int, int]]) -> list[tuple[i
 
 
 def load(path: str, text: str | None = None, fmt: str | None = None,
-         delims: tuple[str, ...] = ALL_DELIMS) -> Document:
+         delims: tuple[str, ...] = ALL_DELIMS, macros: str | dict | None = None) -> Document:
+    """``macros``: a site's KaTeX macros (a JSON path or dict), used for symbol identity only."""
     if text is None:
         with open(path, encoding="utf-8") as fh:
             text = fh.read()
@@ -391,6 +395,9 @@ def load(path: str, text: str | None = None, fmt: str | None = None,
     sc = _Scanner(text, fmt, delims)
     sc.run(fm_end)
     doc = Document(path=path, fmt=fmt, source=text, title=fm_title, front_matter_end=fm_end)
+    if macros:
+        from .macros import load_site
+        doc.macros = load_site(macros)
 
     # sections
     heads: list[tuple[int, int, str]] = []

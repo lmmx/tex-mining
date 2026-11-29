@@ -135,7 +135,7 @@ def equation_item(cat: dict, sp: dict) -> dict:
 
 
 def _wants_equation_gloss(sp: dict) -> bool:
-    if "error" in sp:
+    if "error" in sp or sp.get("defines_only"):
         return False
     if sp["kind"] == "display":
         return True

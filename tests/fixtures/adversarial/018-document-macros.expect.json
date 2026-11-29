@@ -1,0 +1,8 @@
+{
+  "description": "Macros defined in a display preamble are resolved for identity: \\R and \\mathbb{R} are one family, \\vect{v} and \\mathbf{v} are one family, \\abs takes its argument as math, and nothing inside a definition body (the unused \\mathcal{L}) is mined. A macro expanding to a font-styled letter still collides with the plain letter.",
+  "parse_errors": 0,
+  "display_count": 1,
+  "must_include_symbols": ["\\mathbb{R}", "\\mathbb{E}", "\\operatorname{Var}", "\\mathbf{v}", "\\mathbf{E}", "x", "y", "u", "w"],
+  "must_exclude_symbols": ["\\R", "\\E", "\\vect", "\\abs", "\\Var", "\\mathcal{L}", "\\mathbf{{v}}", "#"],
+  "font_collision_symbols": ["\\mathbf{E}", "E"]
+}

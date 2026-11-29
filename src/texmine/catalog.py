@@ -15,8 +15,9 @@ from dataclasses import asdict
 
 from . import builtin, defmine
 from .document import Document, load, prose_with_placeholders, render_placeholders, sentences
+from .macros import table_summary
 from .symbols import mine
-from .texparse import TexParseError, canon, parse
+from .texparse import TexParseError, canon, definitions, parse
 
 CATALOG_VERSION = 1
 
@@ -68,17 +69,28 @@ def build(doc: Document) -> dict:
                 span_sentence.setdefault(m.group(1), idx)
 
     # ------------------------------------------------------------ per-span mining
+    # user macros: site macros first, then document definitions in reading order, which persist
+    # for the rest of the page (MathJax's reading, and KaTeX's with a shared macros object)
+    table = dict(doc.macros)
+    defined_in: dict[str, str] = {k: "site" for k in table}
     for sp in doc.spans:
         row = asdict(sp)
         row["sentence"] = span_sentence.get(sp.id)
         try:
-            tree = parse(sp.tex)
+            tree = parse(sp.tex, table)
         except TexParseError as e:
             row["error"] = str(e)
             errors.append({"span": sp.id, "line": sp.line, "message": str(e), "tex": sp.tex})
             spans_out.append(row)
             continue
-        o, x = mine(sp.id, sp.tex, tree, occ_counter, sub_counter)
+        defs = definitions(tree)
+        if defs:
+            table = {**table, **{m.name: m for m in defs}}
+            defined_in.update({m.name: sp.id for m in defs})
+            row["defines"] = [m.name for m in defs]
+        o, x = mine(sp.id, sp.tex, tree, occ_counter, sub_counter, table)
+        if defs and not o:
+            row["defines_only"] = True  # a macro preamble: nothing to annotate or gloss
         row["occurrences"] = [q.id for q in o]
         row["subexprs"] = [q.id for q in x]
         top = [c for c in tree.children if c.kind != "space"]
@@ -143,6 +155,7 @@ def build(doc: Document) -> dict:
             "first_span": fspans[0],
             "sections": sections,
             "decorates": lst[0].get("decorates"),
+            "macros": sorted({q["macro"] for q in lst if q.get("macro")}),
             "definitions": [],
             "cooccurs": [],
             "collisions": [],
@@ -157,7 +170,7 @@ def build(doc: Document) -> dict:
     for key, f in families.items():
         c = Counter()
         for s in f["spans"]:
-            for g in span_fams[s]:
+            for g in sorted(span_fams[s]):  # sorted: ties must not depend on PYTHONHASHSEED
                 if g != key:
                     c[g] += 1
         f["cooccurs"] = [g for g, _ in c.most_common(8)]
@@ -256,6 +269,7 @@ def build(doc: Document) -> dict:
         "subexprs": subs,
         "families": families,
         "mentions": mentions,
+        "macros": {k: {**v, "defined_in": defined_in.get(k)} for k, v in table_summary(table).items()},
         "errors": errors,
         "stats": {
             "spans": len(spans_out),

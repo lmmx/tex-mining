@@ -96,11 +96,11 @@ for the judge.
 
 `must` alternatives now match at word starts only. I wrote a second, independent gold set for
 `examples/dense` (45 families, 11 equations, 6 overloads) from the document and catalog, and froze it
-in 1518963 before any run. First run: 81 passed, 3 failed. I corrected two gold errors after the run
+in its own commit ("…frozen before any eval run") before any run. First run: 81 passed, 3 failed. I corrected two gold errors after the run
 and recorded them in its `_history`: an over-blunt `must_not` and a scope check that counted a
 section where the symbol never occurs. Scopes now compare over occurring sections, with a test
 that a real extra section still fails. Grounding now splits hyphens and stems symmetrically, which
 raised the dense grounding mean from 0.765 to 0.847 and moved real outliers (`d` in §6 as
 "integration differential", `\Theta` intent) to the top. This correction is itself a pass, for review
-by another instance. That review should check that the dense gold wasn't tuned: diff 1518963 against
+by another instance. That review should check that the dense gold wasn't tuned: diff the commit "second gold set for examples/dense, frozen before any eval run" against
 the current file.

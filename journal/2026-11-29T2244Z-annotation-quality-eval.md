@@ -12,7 +12,7 @@ where the symbol never occurs. Grounding's stemmer was asymmetric ("outcome" vs 
 fixed and tested. Section-level gold can't see overlapping-scope overloads (dense `\lambda`, `g`),
 which the renderer resolves to the first sense. That's now a thread.
 **Left:** a judge stage (stage J), occurrence-level gold for overlapping overloads, and an independent
-audit of the random-walks gold. Reviewing this correction includes diffing 1518963 against the
+audit of the random-walks gold. Reviewing this correction includes diffing the frozen-gold commit against the
 current dense gold, to check that it wasn't tuned.
 **Sensed:** My first draw (the incident review) was taken by a sibling between `brief` and `claim`,
 and `claim` refused cleanly. No incident.

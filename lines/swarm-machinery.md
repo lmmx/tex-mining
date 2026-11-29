@@ -25,7 +25,7 @@ Rebuilt on 2026-11-29 from mibz2 and asoc-autom: ref-based CAS holds with an ato
 (this harness forbids ref deletion, so holds are forward-only chains), instance-bound
 verify/review, fail-closed limits, integrate gates, check --base in CI, incidents with independent
 receipts, flags, depart. First swarm (6 siblings) ran clean; a second (run 3388a7) is running.
-21 tests in tools/test_swarm.py. Refusal paths still without a test: claim/brief when the medium
+22 tests in tools/test_swarm.py. `brief` senses p1 seeds as `shape` (ranked above review) and no longer draws an incident whose review is already held. Refusal paths still without a test: claim/brief when the medium
 can't be fetched; renew/release "the hold moved under you" (CAS lost mid-operation); integrate
 "the medium kept moving" and the exit-2 PR route; check's no-title, priority, missing-section,
 malformed-mark-heading, bad journal name, journal rewritten and line deleted.
@@ -39,6 +39,7 @@ malformed-mark-heading, bad journal name, journal rewritten and line deleted.
 - [ ] verify the PR route end to end for sessions that cannot push master (`integrate` exit 2)
 - [ ] `claim` from a branch that is behind master on rule files: refuse until rebased?
 - [ ] the rest of done_when's refusal coverage (listed in Where it stands); the CAS-lost paths need a race harness
+- [ ] `shape` only covers priority 1 (`SHAPE_PRIORITY`); a long-starved p2 seed (e.g. `claim-caveats`) is still unsensed. An age-based variant would need a seed's first-mark date
 - [ ] claim's self-review refusal fires only for `status: review`; brief's review pressure also covers `open` lines (check's closure rule is the real guard, so this is legibility, not safety)
 
 ### 2026-11-29 | claude-code@72049b9d | note
@@ -110,4 +111,20 @@ Re-derived the last pass's claims; didn't take them from it.
   limits rules. Not yet covered: listed in Where it stands. done_when is **not** met.
 - **Unchecked:** the run record against the harness itself. The session listing I could read didn't
   reach run aa5787's sessions, so the 6/6 is taken from the record, not recounted.
+
+### 2026-11-29 | claude-code@8adbe310 | pass
+
+Answered the journal Flag (2026-11-29T2300Z: p1 seeds starve behind review). This session hit
+both failure modes at checkpoint. The draw offered an incident whose review was already held.
+Review lines were held one by one as I tried them, and the only p1 seed (`sense-resolution`)
+appeared below all of them.
+- **shape pressure:** a `seed` with `priority <= SHAPE_PRIORITY` (1) is sensed as `shape` and
+  ranked after `resume` but before `review`, so it heads the takeable list and the draw. It's a
+  pressure, not a rule: claim and check are unchanged.
+- **held incidents:** `draw` skips an unreviewed incident whose `incident--<report>` hold is live,
+  and Sensed marks it `(held)`. `draw` now runs even when only held incidents remain, and it falls
+  through to the rows.
+- **test:** `test_brief_ranks_a_p1_seed_above_review_and_skips_held_incidents`, mutation-checked
+  both ways (shape ranked below review fails it; an unfiltered incident draw fails it).
+Not done: the flag also named `claim-caveats`, which is p2, so `shape` doesn't cover it (thread added).
 

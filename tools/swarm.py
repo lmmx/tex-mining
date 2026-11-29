@@ -52,6 +52,9 @@ MARK_RE = re.compile(r"^### (\d{4}-\d{2}-\d{2}) \| ([A-Za-z0-9_.-]+)(?:@([0-9a-f
 RULE_FILES = ("AGENTS.md", "CLAUDE.md", "GEMINI.md", "docs/SWARM.md", "limits.conf", "tools/swarm.py")
 DISPOSITIONS = ("transient", "duplicate", "tracked", "resolved")
 EXPLORATORY = ("explore", "synthesise", "eval")
+# a seed at this priority or more urgent is sensed as `shape`, ranked above review, so the frontier's
+# most important questions can't starve behind routine review (journal 2026-11-29T2300Z flag)
+SHAPE_PRIORITY = 1
 
 
 # ------------------------------------------------------------------ plumbing
@@ -388,7 +391,7 @@ def incidents(rev: str = REMOTE_MED) -> tuple[list[str], dict[str, dict]]:
 
 def sense(L: dict, H: dict, lim: dict, can: set[str] | None) -> dict:
     live = {k: v for k, v in H.items() if v["live"]}
-    p: dict[str, list] = {k: [] for k in ("owner", "incident", "stranded", "resume", "review", "consolidate",
+    p: dict[str, list] = {k: [] for k in ("owner", "incident", "stranded", "resume", "shape", "review", "consolidate",
                                           "finish", "open", "seed", "illegible")}
     reports, receipts = incidents()
     for r in reports:
@@ -423,6 +426,8 @@ def sense(L: dict, H: dict, lim: dict, can: set[str] | None) -> dict:
             p["finish"].append(x)
         if x["status"] == "seed":
             p["seed"].append(x)
+            if x["priority"] <= SHAPE_PRIORITY:
+                p["shape"].append(x)
         elif x["status"] == "open":
             p["open"].append(x)
     p["_sprawl"] = bool(sprawl)
@@ -493,9 +498,12 @@ def cmd_brief(a) -> int:
         print("\nHeld now:")
         for hid, h in sorted(P["_live"].items()):
             print(f"  {hid:30} {h.get('by', '?'):12} until {h.get('until')}  branch {h.get('branch', '-')}")
-    sensed = [("incident", "unreviewed incident (review it: `incident review`)", P["incident"]),
+    inc = [r + (" (held)" if f"incident--{r}" in P["_live"] else "") for r in P["incident"]]
+    sensed = [("incident", "unreviewed incident (review it: `incident review`)", inc),
               ("stranded", "lapsed hold: take over and continue from its branch", P["stranded"]),
               ("resume", "handed off: continue from the handoff mark", P["resume"]),
+              ("shape", f"p{SHAPE_PRIORITY} seed: shape it (freeze a done_when, status open) or do its first pass",
+               P["shape"]),
               ("review", "needs an independent review (a different instance from the pass's author)", P["review"]),
               ("consolidate", "consolidate: too many open threads, or an unanswered Flag", P["consolidate"]),
               ("finish", "nearly done: finish before starting something new", P["finish"])]
@@ -521,10 +529,11 @@ def cmd_brief(a) -> int:
         why_not = takeable(x, H, can, fl)
         if why_not is None:
             rows.append(x)
-    rank = {"incident": 0, "stranded": 1, "resume": 2, "review": 3, "consolidate": 4, "finish": 5, "review*": 8}
+    rank = {"incident": 0, "stranded": 1, "resume": 2, "shape": 3, "review": 4, "consolidate": 5, "finish": 6,
+            "review*": 8}
     pressure_of = {}
     me = instance()
-    for key in ("finish", "consolidate", "review", "resume"):
+    for key in ("finish", "consolidate", "review", "shape", "resume"):
         for x in P[key]:
             pass_ = needs_review(x)
             # a pass of yours needs *another* instance's review: shown, but not ranked or drawn for you
@@ -538,7 +547,7 @@ def cmd_brief(a) -> int:
         tag = pressure_of.get(x["id"], x["status"])
         print(f"  p{x['priority']} {x['id']:32} {tag:11} {len(x['open_threads']):2}  "
               f"{(lm['date'] + ' ' + lm['who'] + ' ' + lm['type']) if lm else '(no marks)'}")
-    if st not in ("quiet", "drain") and (rows or P["incident"]):
+    if st not in ("quiet", "drain"):
         print("\ndraw:", draw([x for x in rows if pressure_of.get(x["id"]) != "review*"], P))
     jfiles = sorted(p for p in ls(REMOTE_MED, "journal/") if not p.endswith("README.md"))[-4:]
     if jfiles:
@@ -548,8 +557,9 @@ def cmd_brief(a) -> int:
 
 def draw(rows: list[dict], P: dict) -> str:
     """Random among the best tier, so identical participants rarely collide (the hold settles it)."""
-    if P["incident"]:
-        return f"incident--{P['incident'][0]}  (claim it, then `incident review`)"
+    free = [r for r in P["incident"] if f"incident--{r}" not in P["_live"]]
+    if free:
+        return f"incident--{free[0]}  (claim it, then `incident review`)"
     if not rows:
         return "nothing takeable: shape a seed, review a pass, or explore (open a line)"
     if random.random() < 0.2:

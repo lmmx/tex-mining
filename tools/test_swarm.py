@@ -421,3 +421,25 @@ def test_check_incident_receipts_and_limits(origin):
     sh(a, "git", "commit", "-qam", "no limits")
     rc, out = tool(a, "check")
     assert rc == 1 and "limits.conf: missing or unreadable" in out
+
+
+def test_brief_ranks_a_p1_seed_above_review_and_skips_held_incidents(origin):
+    a, b = clone(origin, "a"), clone(origin, "b")
+    marks = "\n### 2026-01-02 | t@abcdef12 | pass\n\ntheirs\n"
+    (a / "lines" / "alpha.md").write_text(line("alpha", prio=1, marks=marks))
+    (a / "lines" / "beta.md").write_text(line("beta", status="seed", prio=1))
+    (a / "lines" / "delta.md").write_text(line("delta", status="seed", prio=2))
+    rc, out = tool(a, "incident", "new", "--kind", "tool", "--by", "t")
+    name = out.split()[0].split("/")[1]
+    sh(a, "git", "add", "-A")
+    sh(a, "git", "commit", "-qm", "seed and review")
+    sh(a, "git", "push", "-q", "origin", "master")
+    rc, out = tool(b, "brief")
+    rows = [ln.split()[1] for ln in out.splitlines() if ln.startswith("  p")]
+    assert "shape" in out and rows.index("beta") < rows.index("alpha"), out
+    assert "shape        p1 seed" in out and "delta" not in out.split("shape        ")[1].splitlines()[0]
+    assert f"draw: incident--{name}" in out
+    rc, out = tool(b, "claim", f"incident--{name}", "--by", "t")
+    assert rc == 0, out
+    rc, out = tool(clone(origin, "c"), "brief")
+    assert f"{name} (held)" in out and "draw: incident--" not in out, out

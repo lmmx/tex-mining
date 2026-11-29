@@ -1,0 +1,53 @@
+{
+ "errors": [],
+ "warnings": [
+  {
+   "job": "F001",
+   "item": "P",
+   "field": "variants[P^{(\\ell)}]",
+   "message": "109 chars exceeds soft limit 90"
+  },
+  {
+   "job": "F002",
+   "item": "\\lambda",
+   "field": "senses[1].gloss",
+   "message": "126 chars exceeds soft limit 90"
+  },
+  {
+   "job": "F003",
+   "item": "K",
+   "field": "senses[0].intent",
+   "message": "223 chars exceeds soft limit 220"
+  },
+  {
+   "job": "F004",
+   "item": "v",
+   "field": "senses[0].gloss",
+   "message": "98 chars exceeds soft limit 90"
+  },
+  {
+   "job": "F005",
+   "item": "\\eta",
+   "field": "senses[0].gloss",
+   "message": "107 chars exceeds soft limit 90"
+  },
+  {
+   "job": "F012",
+   "item": "g",
+   "field": "senses[1].gloss",
+   "message": "99 chars exceeds soft limit 90"
+  },
+  {
+   "job": "F014",
+   "item": "\\operatorname{diag}",
+   "field": "senses[0].intent",
+   "message": "221 chars exceeds soft limit 220"
+  },
+  {
+   "job": "F015",
+   "item": "\\psi",
+   "field": "variants[\\psi^{*}]",
+   "message": "104 chars exceeds soft limit 90"
+  }
+ ]
+}

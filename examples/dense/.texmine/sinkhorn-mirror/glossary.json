@@ -1,0 +1,1573 @@
+{
+ "families": {
+  "P": {
+   "id": "f27",
+   "hash": "51455e5ce794",
+   "senses": [
+    {
+     "gloss": "transport plan (coupling) of $\\mu$ and $\\nu$, an $m \\times k$ matrix of masses",
+     "intent": "the unknown of the Kantorovich and entropic problems, ranging over $\\Pi(\\mu,\\nu)$ (§1–2); its iterates $P^{(\\ell)}$ are what Sinkhorn updates and what mirror descent moves in KL geometry (§3, §5)",
+     "scope": "all",
+     "defined_at": "s21",
+     "template": null
+    }
+   ],
+   "variants": {
+    "P_{ij}": "mass sent from $x_i$ to $y_j$ under the plan",
+    "P^{\\star}": "optimal entropic plan, $\\operatorname{diag}(u) K \\operatorname{diag}(v)$",
+    "P_{ij}^{\\star}": "entry $u_i K_{ij} v_j$ of the optimal entropic plan",
+    "P^{(\\ell)}": "current Sinkhorn plan $\\operatorname{diag}(u^{(\\ell)}) K \\operatorname{diag}(v^{(\\ell)})$ at iteration $\\ell$",
+    "P^{(\\ell+1)}": "next Sinkhorn plan, the KL projection of $P^{(\\ell)}$ onto the row constraints"
+   },
+   "confidence": "high",
+   "source": "F001",
+   "agent": null
+  },
+  "\\lambda": {
+   "id": "f40",
+   "hash": "8f73bc59239f",
+   "senses": [
+    {
+     "gloss": "inverse temperature $1/\\varepsilon$ of the entropic regularisation",
+     "intent": "large $\\lambda$ means weak regularisation (cost tends to $W_c$); it sets the Gibbs kernel $K_{ij}=e^{-\\lambda C_{ij}}$, and $\\lambda M$ controls Sinkhorn's iteration bound and rate (§3, §5, §7)",
+     "scope": [
+      2,
+      3,
+      5,
+      7
+     ],
+     "defined_at": "s30",
+     "template": null
+    },
+    {
+     "gloss": "second-largest singular value of the normalised kernel $\\operatorname{diag}(a)^{-1/2} P^{\\star} \\operatorname{diag}(b)^{-1/2}$",
+     "intent": "spectral rate: $d_H$ shrinks by about $\\lambda^2$ per sweep near the fixed point, so $1-\\lambda^2$ acts like a spectral gap; it tends to one as the inverse temperature grows (§7)",
+     "scope": [
+      5,
+      7
+     ],
+     "defined_at": "s126",
+     "template": null
+    }
+   ],
+   "variants": {},
+   "confidence": "high",
+   "source": "F002",
+   "agent": null
+  },
+  "K": {
+   "id": "f45",
+   "hash": "c61e8f292428",
+   "senses": [
+    {
+     "gloss": "Gibbs kernel $e^{-C/\\varepsilon}$, the cost matrix exponentiated entrywise",
+     "intent": "the optimal plan factors as $\\operatorname{diag}(u)\\,K\\,\\operatorname{diag}(v)$, so Sinkhorn only rescales $K$; it is the KL reference in $F(P)=\\mathrm{KL}(P\\|K)$ and its projective diameter sets the contraction rate (§2–6)",
+     "scope": "all",
+     "defined_at": "s39",
+     "template": null
+    }
+   ],
+   "variants": {
+    "K_{ij}": "Gibbs kernel entry for source $x_i$ and target $y_j$, $e^{-C_{ij}/\\varepsilon}$",
+    "K_{i'j'}": "Gibbs kernel entry at $(i', j')$, used in the projective diameter $\\Delta$",
+    "K_{ij'}": "Gibbs kernel entry at $(i, j')$, used in the projective diameter $\\Delta$",
+    "K_{i'j}": "Gibbs kernel entry at $(i', j)$, used in the projective diameter $\\Delta$"
+   },
+   "confidence": "high",
+   "source": "F003",
+   "agent": null
+  },
+  "v": {
+   "id": "f48",
+   "hash": "1f9d0d88df8f",
+   "senses": [
+    {
+     "gloss": "column scaling vector $v = e^{g/\\varepsilon}$, the exponentiated dual potential $g$ on the targets",
+     "intent": "with $u$ it factors the entropic plan as $\\operatorname{diag}(u) K \\operatorname{diag}(v)$; Sinkhorn alternately updates $u$ and $v$ to fit the marginals, and the $v$-update is a KL projection onto $\\mathcal{C}_2$ (§3–5)",
+     "scope": "all",
+     "defined_at": "s42",
+     "template": null
+    }
+   ],
+   "variants": {
+    "v_{j}": "$j$-th entry of the column scaling, weighting target $y_j$",
+    "v^{(0)}": "initial column scaling, the all-ones vector $\\mathbf{1}_k$",
+    "v^{(\\ell)}": "column scaling after $\\ell$ Sinkhorn iterations",
+    "v^{(\\ell+1)}": "column scaling after the next $v$-update, $b \\oslash (K^{\\top} u^{(\\ell+1)})$"
+   },
+   "confidence": "high",
+   "source": "F004",
+   "agent": null
+  },
+  "\\eta": {
+   "id": "f66",
+   "hash": "8f78786ef486",
+   "senses": [
+    {
+     "gloss": "expectation parameters of the exponential family, $\\eta = \\nabla \\psi(\\theta) = \\mathbb{E}_{p_{\\theta}}[T]$",
+     "intent": "dual coordinate to the natural parameters $\\theta$; the bijection $\\theta \\mapsto \\eta$ (inverse $\\nabla \\psi^{*}$) supplies the two coordinate systems that the mirror-descent reading of Sinkhorn uses (§4–5)",
+     "scope": [
+      4
+     ],
+     "defined_at": "s75",
+     "template": null
+    },
+    {
+     "gloss": "step size of the mirror descent update",
+     "intent": "scales the gradient step $\\nabla \\phi(P^{(\\ell+1)}) = \\nabla \\phi(P^{(\\ell)}) - \\eta \\nabla F(P^{(\\ell)})$; Sinkhorn's alternating projections correspond to step size $\\eta = 1$",
+     "scope": [
+      5
+     ],
+     "defined_at": "s104",
+     "template": null
+    }
+   ],
+   "variants": {},
+   "confidence": "high",
+   "source": "F005",
+   "agent": null
+  },
+  "\\mathcal{X}": {
+   "id": "f1",
+   "hash": "0691273499b5",
+   "senses": [
+    {
+     "gloss": "finite set of source points $\\{x_1, \\dots, x_m\\}$",
+     "intent": "where mass starts; probability vectors on it form the simplex $\\mathcal{P}(\\mathcal{X})$ whose geometry (dual flat vs. Fisher–Rao, §5–6) the note studies",
+     "scope": "all",
+     "defined_at": "s1",
+     "template": null
+    }
+   ],
+   "variants": {},
+   "confidence": "high",
+   "source": "F006",
+   "agent": null
+  },
+  "\\mathcal{P}": {
+   "id": "f9",
+   "hash": "d81c2f868716",
+   "senses": [
+    {
+     "gloss": "set of probability vectors on a finite set (a simplex)",
+     "intent": "home of the marginals $\\mu, \\nu$; $\\mathcal{P}(\\mathcal{X})$ is the simplex of dimension $m-1$ on which the two geometries of §6 are compared. Not the coupling $P$",
+     "scope": "all",
+     "defined_at": "s3",
+     "template": null
+    }
+   ],
+   "variants": {},
+   "confidence": "high",
+   "source": "F006",
+   "agent": null
+  },
+  "m": {
+   "id": "f5",
+   "hash": "1fd32f123d34",
+   "senses": [
+    {
+     "gloss": "number of source points in $\\mathcal{X}$",
+     "intent": "sets the row dimension of cost and coupling matrices ($m \\times k$), of the dual potential $f \\in \\mathbb{R}^m$ and of $\\mathbf{1}_m$; the simplex $\\mathcal{P}(\\mathcal{X})$ has dimension $m-1$",
+     "scope": "all",
+     "defined_at": "s1",
+     "template": null
+    }
+   ],
+   "variants": {},
+   "confidence": "high",
+   "source": "F006",
+   "agent": null
+  },
+  "x": {
+   "id": "f3",
+   "hash": "1a68e1432152",
+   "senses": [
+    {
+     "gloss": "source point $x_i$ of $\\mathcal{X}$",
+     "intent": "indexes the rows of the cost matrix $C_{ij} = c(x_i, y_j)$ and the coupling $P_{ij}$ (mass sent from $x_i$ to $y_j$); weights are $a_i = \\mu(x_i)$",
+     "scope": [
+      0,
+      1
+     ],
+     "defined_at": "s1",
+     "template": "source point number {sub}"
+    },
+    {
+     "gloss": "generic positive vector compared in the Hilbert projective metric",
+     "intent": "dummy arguments of $d_H(x, x')$, the metric in which Sinkhorn's contraction is measured (§5); explicitly not points of $\\mathcal{X}$",
+     "scope": [
+      5
+     ],
+     "defined_at": "s116",
+     "template": null
+    }
+   ],
+   "variants": {
+    "x'": "second positive vector compared in $d_H$",
+    "x'_{i}": "$i$-th entry of the positive vector $x'$"
+   },
+   "confidence": "high",
+   "source": "F006",
+   "agent": null
+  },
+  "\\mu": {
+   "id": "f11",
+   "hash": "c49eec3ea829",
+   "senses": [
+    {
+     "gloss": "source marginal, a probability vector on $\\mathcal{X}$ with weights $a_i$",
+     "intent": "fixes the row sums $P\\mathbf{1}_k = a$ of every admissible coupling in $\\Pi(\\mu, \\nu)$; one of the two constraints Sinkhorn alternately enforces",
+     "scope": "all",
+     "defined_at": "s6",
+     "template": null
+    }
+   ],
+   "variants": {},
+   "confidence": "high",
+   "source": "F006",
+   "agent": null
+  },
+  "\\mathcal{Y}": {
+   "id": "f6",
+   "hash": "33af82c80ed1",
+   "senses": [
+    {
+     "gloss": "finite set of target points $\\{y_1, \\dots, y_k\\}$",
+     "intent": "where mass is delivered; the target marginal $\\nu$ lives on $\\mathcal{P}(\\mathcal{Y})$ and the ground cost $c$ is defined on $\\mathcal{X} \\times \\mathcal{Y}$",
+     "scope": "all",
+     "defined_at": "s2",
+     "template": null
+    }
+   ],
+   "variants": {},
+   "confidence": "high",
+   "source": "F006",
+   "agent": null
+  },
+  "c": {
+   "id": "f18",
+   "hash": "22248dcb188b",
+   "senses": [
+    {
+     "gloss": "ground cost: price of moving one unit of mass from $x_i$ to $y_j$",
+     "intent": "its values form the cost matrix $C$ that the transport problem $W_c$ minimises against; the entropic cost approaches $W_c$ as $\\lambda \\to \\infty$",
+     "scope": "all",
+     "defined_at": "s10",
+     "template": null
+    }
+   ],
+   "variants": {},
+   "confidence": "high",
+   "source": "F006",
+   "agent": null
+  },
+  "\\nu": {
+   "id": "f13",
+   "hash": "b478711ac1fd",
+   "senses": [
+    {
+     "gloss": "target marginal, a probability vector on $\\mathcal{Y}$ with weights $b_j$",
+     "intent": "fixes the column sums $P^{\\top}\\mathbf{1}_m = b$ of every coupling in $\\Pi(\\mu, \\nu)$; the second constraint Sinkhorn alternately enforces",
+     "scope": "all",
+     "defined_at": "s7",
+     "template": null
+    }
+   ],
+   "variants": {},
+   "confidence": "high",
+   "source": "F006",
+   "agent": null
+  },
+  "y": {
+   "id": "f7",
+   "hash": "9ea8eb0f9ee2",
+   "senses": [
+    {
+     "gloss": "target point $y_j$ of $\\mathcal{Y}$",
+     "intent": "indexes the columns of the cost matrix $C_{ij} = c(x_i, y_j)$ and of a plan; its weight is $b_j = \\nu(y_j)$",
+     "scope": "all",
+     "defined_at": "s2",
+     "template": "target point number {sub}"
+    }
+   ],
+   "variants": {},
+   "confidence": "medium",
+   "source": "F007",
+   "agent": null
+  },
+  "j": {
+   "id": "f17",
+   "hash": "3933bcd3563c",
+   "senses": [
+    {
+     "gloss": "index of a target point $y_j$ (column index)",
+     "intent": "bound index over targets in sums and entries such as $C_{ij}$, $P_{ij}$, $b_j$; in §4 the pair $z = (i, j)$ is the sample of the exponential family. Otherwise a throwaway index",
+     "scope": "all",
+     "defined_at": null,
+     "template": null
+    }
+   ],
+   "variants": {
+    "j'": "another target index, distinct from $j$"
+   },
+   "confidence": "medium",
+   "source": "F007",
+   "agent": null
+  },
+  "k": {
+   "id": "f8",
+   "hash": "1b9122d60d00",
+   "senses": [
+    {
+     "gloss": "number of target points in $\\mathcal{Y}$",
+     "intent": "sets the column dimension of $C$ and of plans ($m \\times k$), of the dual potential $g \\in \\mathbb{R}^k$, and the length of $\\mathbf{1}_k$ used in the row-sum constraint $P\\mathbf{1}_k = a$",
+     "scope": "all",
+     "defined_at": "s2",
+     "template": null
+    }
+   ],
+   "variants": {},
+   "confidence": "high",
+   "source": "F007",
+   "agent": null
+  },
+  "b": {
+   "id": "f16",
+   "hash": "74487d2d6eb0",
+   "senses": [
+    {
+     "gloss": "weight vector of the target marginal $\\nu$, $b_j = \\nu(y_j)$",
+     "intent": "the required column sums of a plan ($P^{\\top}\\mathbf{1}_m = b$); enforced by the $v$-update in Sinkhorn and by projection onto $\\mathcal{C}_2$ in the mirror-descent view (§5)",
+     "scope": "all",
+     "defined_at": "s9",
+     "template": "weight of target point {sub}"
+    }
+   ],
+   "variants": {},
+   "confidence": "high",
+   "source": "F007",
+   "agent": null
+  },
+  "C": {
+   "id": "f22",
+   "hash": "adcd7bb564a8",
+   "senses": [
+    {
+     "gloss": "cost matrix with entries $C_{ij} = c(x_i, y_j)$",
+     "intent": "the linear objective $\\langle C, P \\rangle$ of both the Kantorovich and entropic problems; its largest entry $M$ enters the iteration bound (§3). Distinct from the constraint sets $\\mathcal{C}_1, \\mathcal{C}_2$",
+     "scope": "all",
+     "defined_at": "s13",
+     "template": "cost of moving mass from point {sub.0} to point {sub.1}"
+    }
+   ],
+   "variants": {},
+   "confidence": "high",
+   "source": "F007",
+   "agent": null
+  },
+  "i": {
+   "id": "f15",
+   "hash": "c49ba227f18f",
+   "senses": [
+    {
+     "gloss": "index of a source point $x_i$ (row index)",
+     "intent": "bound index over sources in sums and entries such as $C_{ij}$, $P_{ij}$, $a_i$; in §4 the pair $z = (i, j)$ is the sample of the exponential family. Otherwise a throwaway index",
+     "scope": "all",
+     "defined_at": null,
+     "template": null
+    }
+   ],
+   "variants": {
+    "i'": "another source index, distinct from $i$"
+   },
+   "confidence": "medium",
+   "source": "F007",
+   "agent": null
+  },
+  "\\mathbf{1}": {
+   "id": "f29",
+   "hash": "700601f179d1",
+   "senses": [
+    {
+     "gloss": "all-ones vector of the indicated length",
+     "intent": "turns marginal constraints into matrix form: $P\\mathbf{1}_k = a$ (row sums) and $P^{\\top}\\mathbf{1}_m = b$ (column sums); $\\mathbf{1}_k$ also initialises Sinkhorn, $v^{(0)} = \\mathbf{1}_k$",
+     "scope": "all",
+     "defined_at": "s19",
+     "template": "all-ones vector of length {sub}"
+    }
+   ],
+   "variants": {},
+   "confidence": "high",
+   "source": "F007",
+   "agent": null
+  },
+  "a": {
+   "id": "f14",
+   "hash": "21be4169e436",
+   "senses": [
+    {
+     "gloss": "weight vector of the source marginal $\\mu$, $a_i = \\mu(x_i)$",
+     "intent": "the required row sums of a plan ($P\\mathbf{1}_k = a$); enforced by the $u$-update in Sinkhorn, by projection onto $\\mathcal{C}_1$ (§5), and $\\min a_i b_j$ enters the iteration bound $R$ (§3)",
+     "scope": "all",
+     "defined_at": "s8",
+     "template": "weight of source point {sub}"
+    }
+   ],
+   "variants": {},
+   "confidence": "high",
+   "source": "F008",
+   "agent": null
+  },
+  "M": {
+   "id": "f24",
+   "hash": "4e7e94ae4726",
+   "senses": [
+    {
+     "gloss": "largest single price, $\\max_{i,j} C_{ij}$",
+     "intent": "with $\\lambda$ it forms $\\lambda M$, which drives the iteration bound $R$ (§3) and the contraction rate via $\\Delta \\le 2\\lambda M$ (§5): the price of asking for a sharp plan (§7)",
+     "scope": "all",
+     "defined_at": "s15",
+     "template": null
+    }
+   ],
+   "variants": {},
+   "confidence": "high",
+   "source": "F009",
+   "agent": null
+  },
+  "\\tau": {
+   "id": "f54",
+   "hash": "9a2eeb57a6f3",
+   "senses": [
+    {
+     "gloss": "stopping tolerance on the marginal error $\\delta_{\\ell}$",
+     "intent": "Sinkhorn stops at the first $\\ell$ with $\\delta_{\\ell} \\le \\tau$; it appears in the half-sweep bound $L \\le 2 + 4R/\\tau$",
+     "scope": [
+      3
+     ],
+     "defined_at": "s58",
+     "template": null
+    },
+    {
+     "gloss": "time step of a discretisation of the Wasserstein or Fisher–Rao flow",
+     "intent": "one implicit Fisher–Rao step of size $\\tau$ for $\\mathrm{KL}(\\cdot \\,\\|\\, K)$ is a Sinkhorn half-sweep, while a Wasserstein step is an entropic transport problem with $\\varepsilon \\propto \\tau$",
+     "scope": [
+      6
+     ],
+     "defined_at": "s139",
+     "template": null
+    }
+   ],
+   "variants": {},
+   "confidence": "high",
+   "source": "F009",
+   "agent": null
+  },
+  "R": {
+   "id": "f57",
+   "hash": "9ddb75761463",
+   "senses": [
+    {
+     "gloss": "bound on the spread of the dual potentials, $\\lambda M - \\log \\min_{i,j} a_i b_j$",
+     "intent": "controls the half-sweep count via $L \\le 2 + 4R/\\tau$; grows as $\\varepsilon$ shrinks, making the accuracy–speed trade-off of §3 explicit",
+     "scope": "all",
+     "defined_at": "s62",
+     "template": null
+    }
+   ],
+   "variants": {},
+   "confidence": "medium",
+   "source": "F009",
+   "agent": null
+  },
+  "\\delta": {
+   "id": "f53",
+   "hash": "acd21eb8ff29",
+   "senses": [
+    {
+     "gloss": "marginal error after $\\ell$ half-sweeps, $\\| P^{(\\ell)} \\mathbf{1}_k - a \\|_1$",
+     "intent": "the convergence measure of Sinkhorn: iteration stops once $\\delta_{\\ell} \\le \\tau$, defining the half-sweep count $L$",
+     "scope": [
+      3
+     ],
+     "defined_at": "s57",
+     "template": "marginal error after {sub} half-sweeps"
+    },
+    {
+     "gloss": "variation symbol in the first variation $\\frac{\\delta F}{\\delta \\rho}$",
+     "intent": "part of the notation for the first variation of the energy $F$, which drives both the Wasserstein and Fisher–Rao gradient flows",
+     "scope": [
+      6
+     ],
+     "defined_at": "s136",
+     "template": null
+    }
+   ],
+   "variants": {},
+   "confidence": "high",
+   "source": "F009",
+   "agent": null
+  },
+  "\\ell": {
+   "id": "f52",
+   "hash": "6d7489d592ad",
+   "senses": [
+    {
+     "gloss": "Sinkhorn iteration (half-sweep) counter",
+     "intent": "indexes the iterates $u^{(\\ell)}$, $v^{(\\ell)}$, $P^{(\\ell)}$ and errors $\\delta_{\\ell}$; in §5 it is the mirror-descent step index, each step a KL projection",
+     "scope": "all",
+     "defined_at": "s50",
+     "template": null
+    }
+   ],
+   "variants": {},
+   "confidence": "medium",
+   "source": "F009",
+   "agent": null
+  },
+  "L": {
+   "id": "f56",
+   "hash": "9460dcaaf9f3",
+   "senses": [
+    {
+     "gloss": "number of half-sweeps until $\\delta_{\\ell} \\le \\tau$",
+     "intent": "the cost of Sinkhorn; bounded by $2 + 4R/\\tau$, so it grows with $\\lambda M$ as $\\varepsilon$ shrinks. Distinct from the Lagrangian $\\mathcal{L}$",
+     "scope": "all",
+     "defined_at": "s61",
+     "template": null
+    }
+   ],
+   "variants": {},
+   "confidence": "high",
+   "source": "F009",
+   "agent": null
+  },
+  "F": {
+   "id": "f76",
+   "hash": "0d03f4d6e036",
+   "senses": [
+    {
+     "gloss": "objective of mirror descent, here $F(P) = \\mathrm{KL}(P \\,\\|\\, K)$",
+     "intent": "Sinkhorn's alternating Bregman projections are mirror descent on $F$ over $\\mathcal{C}_1 \\cap \\mathcal{C}_2$ with step size $\\eta = 1$: the note's central identification",
+     "scope": [
+      5
+     ],
+     "defined_at": "s113",
+     "template": null
+    },
+    {
+     "gloss": "energy on densities whose gradient flows are compared",
+     "intent": "its Wasserstein and Fisher–Rao gradient flows contrast moving vs. creating mass; for $F = \\mathrm{KL}(\\cdot \\,\\|\\, K)$ an implicit Fisher–Rao step is a Sinkhorn half-sweep",
+     "scope": [
+      6
+     ],
+     "defined_at": "s141",
+     "template": null
+    }
+   ],
+   "variants": {},
+   "confidence": "high",
+   "source": "F009",
+   "agent": null
+  },
+  "\\rho": {
+   "id": "f85",
+   "hash": "a750f69f7f29",
+   "senses": [
+    {
+     "gloss": "density along a curve indexed by flow time $t$ (written $\\rho_t$)",
+     "intent": "the evolving mass distribution whose Wasserstein and Fisher–Rao gradient flows of the energy $F$ are contrasted: one moves mass through space, the other creates and destroys it in place (§6)",
+     "scope": [
+      6
+     ],
+     "defined_at": "s132",
+     "template": "density on the curve at flow time {sub}"
+    }
+   ],
+   "variants": {
+    "\\rho": "generic density, the argument of the energy $F$ and its first variation"
+   },
+   "confidence": "high",
+   "source": "F010",
+   "agent": null
+  },
+  "\\Pi": {
+   "id": "f26",
+   "hash": "78cd2dd14c86",
+   "senses": [
+    {
+     "gloss": "transport polytope: nonnegative $m \\times k$ plans with row sums $a$ and column sums $b$",
+     "intent": "the feasible set over which both the Kantorovich problem $W_c$ (§1) and the entropic problem $W_{\\varepsilon}$ (§2) minimise; its marginal constraints are what Sinkhorn's rescalings enforce",
+     "scope": "all",
+     "defined_at": "s18",
+     "template": null
+    }
+   ],
+   "variants": {},
+   "confidence": "high",
+   "source": "F011",
+   "agent": null
+  },
+  "W": {
+   "id": "f31",
+   "hash": "cdd9f6498925",
+   "senses": [
+    {
+     "gloss": "optimal transport cost between $\\mu$ and $\\nu$ (subscript names the problem)",
+     "intent": "$W_c$ is the exact Kantorovich cost (§1); $W_{\\varepsilon}$ is its entropy-regularised version (§2), which approaches $W_c$ as $\\lambda = 1/\\varepsilon \\to \\infty$ and is what Sinkhorn actually solves",
+     "scope": "all",
+     "defined_at": "s24",
+     "template": null
+    }
+   ],
+   "variants": {
+    "W_{c}": "Kantorovich (unregularised) transport cost for ground cost $c$",
+    "W_{\\varepsilon}": "entropic transport cost with regularisation strength $\\varepsilon$"
+   },
+   "confidence": "high",
+   "source": "F011",
+   "agent": null
+  },
+  "H": {
+   "id": "f36",
+   "hash": "a524db4a683a",
+   "senses": [
+    {
+     "gloss": "entropy of a plan, $H(P) = -\\sum_{i,j} P_{ij}(\\log P_{ij} - 1)$",
+     "intent": "the regulariser: subtracting $\\varepsilon H(P)$ turns the transport LP into a strictly convex problem whose solution factors as a Gibbs kernel rescaled on both sides, enabling Sinkhorn (§2–3)",
+     "scope": "all",
+     "defined_at": "s27",
+     "template": null
+    }
+   ],
+   "variants": {},
+   "confidence": "high",
+   "source": "F012",
+   "agent": null
+  },
+  "d": {
+   "id": "f80",
+   "hash": "fe1ba6f2bb63",
+   "senses": [
+    {
+     "gloss": "Hilbert projective metric on positive vectors (written $d_H$; $H$ here is not the entropy)",
+     "intent": "the distance in which Sinkhorn's sweeps contract; near the fixed point it shrinks by roughly $\\lambda^2$ per sweep, so $1 - \\lambda^2$ acts like a spectral gap (§5)",
+     "scope": [
+      5
+     ],
+     "defined_at": "s115",
+     "template": null
+    },
+    {
+     "gloss": "integration differential, as in $d\\rho_t$",
+     "intent": "notation only: integrates the first variation against the current density to subtract its mean in the Fisher–Rao flow (§6)",
+     "scope": [
+      6
+     ],
+     "defined_at": null,
+     "template": null
+    }
+   ],
+   "variants": {
+    "d_{H}": "Hilbert projective metric on positive vectors"
+   },
+   "confidence": "high",
+   "source": "F012",
+   "agent": null
+  },
+  "\\varepsilon": {
+   "id": "f38",
+   "hash": "148c8839b7ba",
+   "senses": [
+    {
+     "gloss": "entropic regularisation strength, $\\varepsilon > 0$",
+     "intent": "trades accuracy for speed: small $\\varepsilon$ keeps the plan near the unregularised one but makes $\\lambda M = M/\\varepsilon$ and the constant $L$ large (§3); in §6 it is proportional to the flow's time step $\\tau$",
+     "scope": "all",
+     "defined_at": "s28",
+     "template": null
+    }
+   ],
+   "variants": {},
+   "confidence": "high",
+   "source": "F012",
+   "agent": null
+  },
+  "t": {
+   "id": "f86",
+   "hash": "9f83f9e738fa",
+   "senses": [
+    {
+     "gloss": "flow time, $t \\ge 0$",
+     "intent": "parametrises the curve of densities $\\rho_t$ along the Wasserstein and Fisher–Rao gradient flows compared in §6; $\\partial_t$ is the time derivative",
+     "scope": [
+      6
+     ],
+     "defined_at": "s138",
+     "template": null
+    }
+   ],
+   "variants": {},
+   "confidence": "high",
+   "source": "F012",
+   "agent": null
+  },
+  "f": {
+   "id": "f41",
+   "hash": "034d6bef8625",
+   "senses": [
+    {
+     "gloss": "dual potential for the source marginal, $f \\in \\mathbb{R}^m$",
+     "intent": "Lagrange multiplier for the row constraints; exponentiated as $u = e^{f/\\varepsilon}$ it gives the row scaling, and $(f, g)/\\varepsilon$ is the natural parameter in the exponential-family view (§4)",
+     "scope": "all",
+     "defined_at": "s34",
+     "template": null
+    }
+   ],
+   "variants": {
+    "f_{i}": "dual potential at source point $x_i$"
+   },
+   "confidence": "high",
+   "source": "F012",
+   "agent": null
+  },
+  "g": {
+   "id": "f42",
+   "hash": "a1f3aa730d1d",
+   "senses": [
+    {
+     "gloss": "dual potential for the target marginal, $g \\in \\mathbb{R}^k$",
+     "intent": "Lagrange multiplier for the column constraints; $v = e^{g/\\varepsilon}$ gives the column scaling, and with $f$ forms the natural parameter $(f, g)/\\varepsilon$ (§4)",
+     "scope": [
+      2,
+      4
+     ],
+     "defined_at": "s35",
+     "template": null
+    },
+    {
+     "gloss": "Fisher metric on $\\mathcal{M}$: Hessian of the log-partition function $\\psi$ in natural coordinates",
+     "intent": "the Riemannian geometry of the model; to second order the Bregman divergence $D_{\\psi}$ is half its squared length, linking KL steps to Fisher–Rao curvature (§4, §6)",
+     "scope": [
+      4
+     ],
+     "defined_at": "s82",
+     "template": null
+    }
+   ],
+   "variants": {
+    "g_{j}": "dual potential at target point $y_j$",
+    "g_{\\theta}": "Fisher metric at natural parameter $\\theta$"
+   },
+   "confidence": "high",
+   "source": "F012",
+   "agent": null
+  },
+  "e": {
+   "id": "f46",
+   "hash": "4c6efcdbaac4",
+   "senses": [
+    {
+     "gloss": "base of the natural exponential (entrywise exponential here)",
+     "intent": "builds the Gibbs kernel $K = e^{-C/\\varepsilon}$ and the scalings $u = e^{f/\\varepsilon}$, $v = e^{g/\\varepsilon}$; superscripts are powers",
+     "scope": "all",
+     "defined_at": null,
+     "template": null
+    }
+   ],
+   "variants": {},
+   "confidence": "medium",
+   "source": "F013",
+   "agent": null
+  },
+  "\\mathcal{L}": {
+   "id": "f43",
+   "hash": "0d1892424b9e",
+   "senses": [
+    {
+     "gloss": "Lagrangian of the entropic problem in plan $P$ and dual potentials $f, g$ (not $L$)",
+     "intent": "setting its derivative in $P_{ij}$ to zero gives $\\varepsilon \\log P_{ij} = f_i + g_j - C_{ij}$, which yields the Gibbs-kernel factorisation of the optimal plan (§2)",
+     "scope": [
+      2
+     ],
+     "defined_at": "s36",
+     "template": null
+    }
+   ],
+   "variants": {},
+   "confidence": "high",
+   "source": "F013",
+   "agent": null
+  },
+  "u": {
+   "id": "f47",
+   "hash": "db7d9676efd9",
+   "senses": [
+    {
+     "gloss": "row scaling vector, $u = e^{f/\\varepsilon}$; $u^{(\\ell)}$ is its Sinkhorn iterate",
+     "intent": "with $v$ it rescales the Gibbs kernel so that $P^{\\star} = \\operatorname{diag}(u) K \\operatorname{diag}(v)$; Sinkhorn alternately updates $u = a \\oslash (Kv)$, which §5 shows is exactly a KL projection",
+     "scope": "all",
+     "defined_at": "s41",
+     "template": null
+    }
+   ],
+   "variants": {
+    "u^{(\\ell)}": "row scaling after $\\ell$ Sinkhorn iterations",
+    "u^{(\\ell+1)}": "row scaling after the next update, $a \\oslash (K v^{(\\ell)})$",
+    "u_{i}": "row scaling factor for source point $x_i$"
+   },
+   "confidence": "high",
+   "source": "F014",
+   "agent": null
+  },
+  "\\operatorname{diag}": {
+   "id": "f50",
+   "hash": "438a0de3b0b4",
+   "senses": [
+    {
+     "gloss": "diagonal matrix with the given vector on its diagonal",
+     "intent": "expresses the two-sided rescaling of the kernel: plans have the form $\\operatorname{diag}(u) K \\operatorname{diag}(v)$; also normalises $P^{\\star}$ by $\\operatorname{diag}(a)^{-1/2}$, $\\operatorname{diag}(b)^{-1/2}$ in §5",
+     "scope": "all",
+     "defined_at": null,
+     "template": null
+    }
+   ],
+   "variants": {},
+   "confidence": "medium",
+   "source": "F014",
+   "agent": null
+  },
+  "p": {
+   "id": "f58",
+   "hash": "fcf5c706f38f",
+   "senses": [
+    {
+     "gloss": "member of the exponential family with natural parameter $\\theta$",
+     "intent": "the distributions forming the statistical manifold $\\mathcal{M}$; KL between two members equals the Bregman divergence of $\\psi$, which is what links Sinkhorn to mirror descent (§4–5)",
+     "scope": "all",
+     "defined_at": "s67",
+     "template": "exponential-family distribution with natural parameter ${sub}$"
+    }
+   ],
+   "variants": {},
+   "confidence": "high",
+   "source": "F015",
+   "agent": null
+  },
+  "\\theta": {
+   "id": "f59",
+   "hash": "e15bb78985d9",
+   "senses": [
+    {
+     "gloss": "natural parameter of the exponential family",
+     "intent": "one of the two coordinate systems on $\\mathcal{M}$; the Fisher metric is the Hessian of $\\psi$ in these coordinates, and for transport it is $(f,g)/\\varepsilon$, the scaled dual potentials (§4–5)",
+     "scope": "all",
+     "defined_at": "s70",
+     "template": null
+    }
+   ],
+   "variants": {
+    "\\theta'": "a second natural parameter, compared against $\\theta$ in the Bregman divergence"
+   },
+   "confidence": "high",
+   "source": "F015",
+   "agent": null
+  },
+  "\\psi": {
+   "id": "f63",
+   "hash": "9505c818e245",
+   "senses": [
+    {
+     "gloss": "log-partition function of the exponential family",
+     "intent": "strictly convex potential whose gradient maps natural to expectation parameters, whose Hessian is the Fisher metric, and whose Bregman divergence is KL; for transport it is the log total mass of the scaled plan",
+     "scope": "all",
+     "defined_at": "s71",
+     "template": null
+    }
+   ],
+   "variants": {
+    "\\psi^{*}": "convex conjugate of the log-partition function; its gradient maps expectation back to natural parameters"
+   },
+   "confidence": "high",
+   "source": "F015",
+   "agent": null
+  },
+  "T": {
+   "id": "f62",
+   "hash": "a03a178bff7b",
+   "senses": [
+    {
+     "gloss": "sufficient statistic of the exponential family",
+     "intent": "its expectation gives the expectation parameters $\\eta$; for transport it is the pair of indicator vectors of $i$ and $j$, so $\\eta$ becomes the two marginals of the plan",
+     "scope": "all",
+     "defined_at": "s69",
+     "template": null
+    }
+   ],
+   "variants": {},
+   "confidence": "high",
+   "source": "F015",
+   "agent": null
+  },
+  "z": {
+   "id": "f60",
+   "hash": "31d3a2c59be4",
+   "senses": [
+    {
+     "gloss": "outcome of the exponential-family distribution",
+     "intent": "the random outcome the family is defined over; in the transport instance it is an index pair $(i,j)$ of the coupling",
+     "scope": "all",
+     "defined_at": "s93",
+     "template": null
+    }
+   ],
+   "variants": {},
+   "confidence": "high",
+   "source": "F015",
+   "agent": null
+  },
+  "\\Theta": {
+   "id": "f64",
+   "hash": "e06b74bc10fa",
+   "senses": [
+    {
+     "gloss": "set of admissible natural parameters",
+     "intent": "domain of $\\theta$ indexing the family $\\mathcal{M}$; not otherwise used",
+     "scope": "all",
+     "defined_at": null,
+     "template": null
+    }
+   ],
+   "variants": {},
+   "confidence": "medium",
+   "source": "F015",
+   "agent": null
+  },
+  "\\mathcal{M}": {
+   "id": "f65",
+   "hash": "3ade0e9bea0b",
+   "senses": [
+    {
+     "gloss": "statistical manifold of the exponential family $\\{p_\\theta\\}$ (not the max cost $M$)",
+     "intent": "the space carrying natural and expectation coordinates and the Fisher metric; the geometric stage on which Sinkhorn is read as mirror descent (§4–6)",
+     "scope": "all",
+     "defined_at": "s72",
+     "template": null
+    }
+   ],
+   "variants": {},
+   "confidence": "high",
+   "source": "F015",
+   "agent": null
+  },
+  "\\mathrm{KL}": {
+   "id": "f74",
+   "hash": "da6fc52d64bd",
+   "senses": [
+    {
+     "gloss": "Kullback–Leibler divergence",
+     "intent": "the divergence Sinkhorn minimises: each half-sweep is a KL projection onto a marginal constraint, so Sinkhorn is mirror descent on $\\mathrm{KL}(P\\,\\|\\,K)$; it equals the Bregman divergence of $\\psi$ (§4–6)",
+     "scope": "all",
+     "defined_at": null,
+     "template": null
+    }
+   ],
+   "variants": {},
+   "confidence": "medium",
+   "source": "F016",
+   "agent": null
+  },
+  "\\xi": {
+   "id": "f71",
+   "hash": "6d7b97524ef8",
+   "senses": [
+    {
+     "gloss": "tangent vector to $\\mathcal{M}$, first argument of the Fisher metric $g_\\theta$",
+     "intent": "dummy argument used only to state the Fisher metric as the Hessian of $\\psi$; not used elsewhere",
+     "scope": "all",
+     "defined_at": null,
+     "template": null
+    }
+   ],
+   "variants": {},
+   "confidence": "high",
+   "source": "F017",
+   "agent": null
+  },
+  "\\zeta": {
+   "id": "f72",
+   "hash": "223e16acd3ac",
+   "senses": [
+    {
+     "gloss": "tangent vector to $\\mathcal{M}$, second argument of the Fisher metric $g_\\theta$",
+     "intent": "dummy argument used only to state the Fisher metric as the Hessian of $\\psi$; not used elsewhere",
+     "scope": "all",
+     "defined_at": null,
+     "template": null
+    }
+   ],
+   "variants": {},
+   "confidence": "high",
+   "source": "F017",
+   "agent": null
+  },
+  "D": {
+   "id": "f73",
+   "hash": "5a8ac3c4cef5",
+   "senses": [
+    {
+     "gloss": "Bregman divergence of the log-partition function $\\psi$",
+     "intent": "the divergence matched to the Fisher geometry: it equals KL with arguments swapped and is half the squared $g$-length to second order, so Bregman projections become the KL projections of Sinkhorn (§4–5)",
+     "scope": "all",
+     "defined_at": "s88",
+     "template": "Bregman divergence of ${sub}$"
+    }
+   ],
+   "variants": {},
+   "confidence": "high",
+   "source": "F017",
+   "agent": null
+  },
+  "\\phi": {
+   "id": "f77",
+   "hash": "18208732c881",
+   "senses": [
+    {
+     "gloss": "mirror map, here the negative entropy $\\sum_{i,j} P_{ij}\\log P_{ij}$ of a plan",
+     "intent": "its Bregman divergence is KL between plans, which makes mirror descent with $\\phi$ the natural method for KL objectives and lets Sinkhorn be read as mirror descent (§5)",
+     "scope": "all",
+     "defined_at": "s102",
+     "template": null
+    }
+   ],
+   "variants": {},
+   "confidence": "high",
+   "source": "F018",
+   "agent": null
+  },
+  "\\mathcal{C}": {
+   "id": "f78",
+   "hash": "11c993405db2",
+   "senses": [
+    {
+     "gloss": "affine constraint set of plans with one prescribed marginal (not the cost matrix $C$)",
+     "intent": "the two sets Sinkhorn alternately projects onto in KL: the $u$-update projects onto $\\mathcal{C}_1$, the $v$-update onto $\\mathcal{C}_2$; their intersection holds the couplings (§5)",
+     "scope": "all",
+     "defined_at": "s107",
+     "template": null
+    }
+   ],
+   "variants": {
+    "\\mathcal{C}_{1}": "plans with row sums $a$: $P\\mathbf{1}_k = a$",
+    "\\mathcal{C}_{2}": "plans with column sums $b$: $P^{\\top}\\mathbf{1}_m = b$"
+   },
+   "confidence": "high",
+   "source": "F018",
+   "agent": null
+  },
+  "\\operatorname*{argmin}": {
+   "id": "f79",
+   "hash": "230cc12ce8ed",
+   "senses": [
+    {
+     "gloss": "minimiser over the constraint set",
+     "intent": "expresses the $u$-update as a KL projection onto $\\mathcal{C}_1$",
+     "scope": "all",
+     "defined_at": null,
+     "template": null
+    }
+   ],
+   "variants": {},
+   "confidence": "high",
+   "source": "F018",
+   "agent": null
+  },
+  "\\Delta": {
+   "id": "f81",
+   "hash": "6b965756e0d7",
+   "senses": [
+    {
+     "gloss": "projective diameter of the Gibbs kernel $K$",
+     "intent": "controls Birkhoff's contraction factor $\\kappa = \\tanh(\\Delta/4)$; since $\\Delta \\le 2\\lambda M$ it ties Sinkhorn's linear convergence rate to the cost scale (§5)",
+     "scope": "all",
+     "defined_at": "s121",
+     "template": null
+    }
+   ],
+   "variants": {},
+   "confidence": "high",
+   "source": "F018",
+   "agent": null
+  },
+  "\\kappa": {
+   "id": "f82",
+   "hash": "f56f611043be",
+   "senses": [
+    {
+     "gloss": "Birkhoff contraction factor $\\tanh(\\Delta/4) < 1$ of multiplication by $K$",
+     "intent": "sets the speed of Sinkhorn: the iteration converges linearly at rate $\\kappa^2$ per sweep (§5)",
+     "scope": "all",
+     "defined_at": "s123",
+     "template": null
+    }
+   ],
+   "variants": {},
+   "confidence": "high",
+   "source": "F018",
+   "agent": null
+  },
+  "=": {
+   "id": "f2",
+   "hash": "80f0964c980d",
+   "source": "builtin",
+   "confidence": "high",
+   "senses": [
+    {
+     "gloss": "equals",
+     "intent": "",
+     "scope": "all"
+    }
+   ],
+   "variants": {}
+  },
+  "\\dots": {
+   "id": "f4",
+   "hash": "4e54fc7b426b",
+   "source": "builtin",
+   "confidence": "high",
+   "senses": [
+    {
+     "gloss": "and so on",
+     "intent": "",
+     "scope": "all"
+    }
+   ],
+   "variants": {}
+  },
+  "-": {
+   "id": "f10",
+   "hash": "44207b77a1db",
+   "source": "builtin",
+   "confidence": "high",
+   "senses": [
+    {
+     "gloss": "minus",
+     "intent": "",
+     "scope": "all"
+    }
+   ],
+   "variants": {}
+  },
+  "\\in": {
+   "id": "f12",
+   "hash": "35b854402dec",
+   "source": "builtin",
+   "confidence": "high",
+   "senses": [
+    {
+     "gloss": "is an element of",
+     "intent": "",
+     "scope": "all"
+    }
+   ],
+   "variants": {}
+  },
+  "\\times": {
+   "id": "f19",
+   "hash": "1f391950307f",
+   "source": "builtin",
+   "confidence": "high",
+   "senses": [
+    {
+     "gloss": "times / Cartesian product",
+     "intent": "",
+     "scope": "all"
+    }
+   ],
+   "variants": {}
+  },
+  "\\to": {
+   "id": "f20",
+   "hash": "4c35bed60fda",
+   "source": "builtin",
+   "confidence": "high",
+   "senses": [
+    {
+     "gloss": "maps to / tends to",
+     "intent": "",
+     "scope": "all"
+    }
+   ],
+   "variants": {}
+  },
+  "\\infty": {
+   "id": "f21",
+   "hash": "1f31d565a7f1",
+   "source": "builtin",
+   "confidence": "high",
+   "senses": [
+    {
+     "gloss": "infinity",
+     "intent": "",
+     "scope": "all"
+    }
+   ],
+   "variants": {}
+  },
+  "\\mathbb{R}": {
+   "id": "f23",
+   "hash": "b35194cb248b",
+   "source": "builtin",
+   "confidence": "high",
+   "senses": [
+    {
+     "gloss": "the real numbers",
+     "intent": "",
+     "scope": "all"
+    }
+   ],
+   "variants": {}
+  },
+  "\\max": {
+   "id": "f25",
+   "hash": "e89e5c3c7d10",
+   "source": "builtin",
+   "confidence": "high",
+   "senses": [
+    {
+     "gloss": "maximum",
+     "intent": "",
+     "scope": "all"
+    }
+   ],
+   "variants": {}
+  },
+  "\\ge": {
+   "id": "f28",
+   "hash": "472baf1f4516",
+   "source": "builtin",
+   "confidence": "high",
+   "senses": [
+    {
+     "gloss": "is greater than or equal to",
+     "intent": "",
+     "scope": "all"
+    }
+   ],
+   "variants": {}
+  },
+  "\\top": {
+   "id": "f30",
+   "hash": "8a739cccc668",
+   "source": "builtin",
+   "confidence": "high",
+   "senses": [
+    {
+     "gloss": "true / top",
+     "intent": "",
+     "scope": "all"
+    }
+   ],
+   "variants": {}
+  },
+  "\\min": {
+   "id": "f32",
+   "hash": "95b7972c3bf6",
+   "source": "builtin",
+   "confidence": "high",
+   "senses": [
+    {
+     "gloss": "minimum",
+     "intent": "",
+     "scope": "all"
+    }
+   ],
+   "variants": {}
+  },
+  "\\langle": {
+   "id": "f33",
+   "hash": "43030ed4d9e0",
+   "source": "builtin",
+   "confidence": "high",
+   "senses": [
+    {
+     "gloss": "angle bracket (inner product / tuple)",
+     "intent": "",
+     "scope": "all"
+    }
+   ],
+   "variants": {}
+  },
+  "\\rangle": {
+   "id": "f34",
+   "hash": "cdb025566383",
+   "source": "builtin",
+   "confidence": "high",
+   "senses": [
+    {
+     "gloss": "angle bracket",
+     "intent": "",
+     "scope": "all"
+    }
+   ],
+   "variants": {}
+  },
+  "\\sum": {
+   "id": "f35",
+   "hash": "9e037e414426",
+   "source": "builtin",
+   "confidence": "high",
+   "senses": [
+    {
+     "gloss": "sum over",
+     "intent": "",
+     "scope": "all"
+    }
+   ],
+   "variants": {}
+  },
+  "\\log": {
+   "id": "f37",
+   "hash": "5dc26ae81595",
+   "source": "builtin",
+   "confidence": "high",
+   "senses": [
+    {
+     "gloss": "logarithm",
+     "intent": "",
+     "scope": "all"
+    }
+   ],
+   "variants": {}
+  },
+  ">": {
+   "id": "f39",
+   "hash": "7f587d7303d2",
+   "source": "builtin",
+   "confidence": "high",
+   "senses": [
+    {
+     "gloss": "is greater than",
+     "intent": "",
+     "scope": "all"
+    }
+   ],
+   "variants": {}
+  },
+  "+": {
+   "id": "f44",
+   "hash": "f47e1bc1385e",
+   "source": "builtin",
+   "confidence": "high",
+   "senses": [
+    {
+     "gloss": "plus",
+     "intent": "",
+     "scope": "all"
+    }
+   ],
+   "variants": {}
+  },
+  "\\star": {
+   "id": "f49",
+   "hash": "a038526a5df3",
+   "source": "builtin",
+   "confidence": "high",
+   "senses": [
+    {
+     "gloss": "operation",
+     "intent": "",
+     "scope": "all"
+    }
+   ],
+   "variants": {}
+  },
+  "\\odot": {
+   "id": "f51",
+   "hash": "db619e6344e3",
+   "source": "builtin",
+   "confidence": "high",
+   "senses": [
+    {
+     "gloss": "element-wise product",
+     "intent": "",
+     "scope": "all"
+    }
+   ],
+   "variants": {}
+  },
+  "\\le": {
+   "id": "f55",
+   "hash": "12f7d50a2d76",
+   "source": "builtin",
+   "confidence": "high",
+   "senses": [
+    {
+     "gloss": "is less than or equal to",
+     "intent": "",
+     "scope": "all"
+    }
+   ],
+   "variants": {}
+  },
+  "\\exp": {
+   "id": "f61",
+   "hash": "bd4fb2e03f56",
+   "source": "builtin",
+   "confidence": "high",
+   "senses": [
+    {
+     "gloss": "exponential",
+     "intent": "",
+     "scope": "all"
+    }
+   ],
+   "variants": {}
+  },
+  "\\nabla": {
+   "id": "f67",
+   "hash": "b30f68389be1",
+   "source": "builtin",
+   "confidence": "high",
+   "senses": [
+    {
+     "gloss": "gradient (nabla)",
+     "intent": "",
+     "scope": "all"
+    }
+   ],
+   "variants": {}
+  },
+  "\\mathbb{E}": {
+   "id": "f68",
+   "hash": "6a15464df9bf",
+   "source": "builtin",
+   "confidence": "high",
+   "senses": [
+    {
+     "gloss": "expectation",
+     "intent": "",
+     "scope": "all"
+    }
+   ],
+   "variants": {}
+  },
+  "\\mapsto": {
+   "id": "f69",
+   "hash": "133b627f50ee",
+   "source": "builtin",
+   "confidence": "high",
+   "senses": [
+    {
+     "gloss": "is sent to",
+     "intent": "",
+     "scope": "all"
+    }
+   ],
+   "variants": {}
+  },
+  "*": {
+   "id": "f70",
+   "hash": "dc0841918b4b",
+   "source": "builtin",
+   "confidence": "high",
+   "senses": [
+    {
+     "gloss": "times / convolution / operation",
+     "intent": "",
+     "scope": "all"
+    }
+   ],
+   "variants": {}
+  },
+  "\\|": {
+   "id": "f75",
+   "hash": "8345ed40a770",
+   "source": "builtin",
+   "confidence": "high",
+   "senses": [
+    {
+     "gloss": "norm",
+     "intent": "",
+     "scope": "all"
+    }
+   ],
+   "variants": {}
+  },
+  "\\tanh": {
+   "id": "f83",
+   "hash": "5926c419ef3f",
+   "source": "builtin",
+   "confidence": "high",
+   "senses": [
+    {
+     "gloss": "hyperbolic tangent",
+     "intent": "",
+     "scope": "all"
+    }
+   ],
+   "variants": {}
+  },
+  "<": {
+   "id": "f84",
+   "hash": "d3e83b2acd94",
+   "source": "builtin",
+   "confidence": "high",
+   "senses": [
+    {
+     "gloss": "is less than",
+     "intent": "",
+     "scope": "all"
+    }
+   ],
+   "variants": {}
+  },
+  "\\partial": {
+   "id": "f87",
+   "hash": "aac24e69038a",
+   "source": "builtin",
+   "confidence": "high",
+   "senses": [
+    {
+     "gloss": "partial derivative / boundary",
+     "intent": "",
+     "scope": "all"
+    }
+   ],
+   "variants": {}
+  },
+  "\\cdot": {
+   "id": "f88",
+   "hash": "7dfd0e113fc0",
+   "source": "builtin",
+   "confidence": "high",
+   "senses": [
+    {
+     "gloss": "times / inner product",
+     "intent": "",
+     "scope": "all"
+    }
+   ],
+   "variants": {}
+  },
+  "\\int": {
+   "id": "f89",
+   "hash": "169ad8e9ee95",
+   "source": "builtin",
+   "confidence": "high",
+   "senses": [
+    {
+     "gloss": "integral",
+     "intent": "",
+     "scope": "all"
+    }
+   ],
+   "variants": {}
+  }
+ },
+ "equations": {},
+ "subexprs": {},
+ "asides": {},
+ "version": 1,
+ "doc_sha": "46628252f41e",
+ "updated": "2026-11-29T14:55:43+00:00"
+}

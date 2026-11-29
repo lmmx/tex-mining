@@ -1,6 +1,6 @@
 {
  "_about": "Gold checks for sinkhorn-mirror.md, written by claude-code@8c1626d2 from the document and the deterministic catalog (family keys, section numbers, span ids) only, before reading any annotation of it. The document was annotated by isolated workers of claude-code@c1798bc8, a different instance. Each `must` entry is a group of alternatives (stems matched at word starts); one hit per group is required. `must_not` words betray a wrong reading: a font collision (L / \\mathcal{L}, C / \\mathcal{C}) or a reading imported from another document (\\varepsilon as a tolerance, P as a transition matrix). Overloads are pinned with `per_sense` only where the document's sections separate them; \\lambda and g overlap in a section, so for them only the sense count and both readings are required.",
- "_history": "First run against the committed annotation (gold frozen in the commit \"second gold set for examples/dense, frozen before any eval run\"): 81 passed, 3 failed. Two failures were gold errors, corrected after the run and said here: \\mathcal{C} had must_not 'cost', which fired on the gloss's own disclaimer '(not the cost matrix C)' (negation is invisible to substring checks); and x's scope failed only because the annotation claimed section 0, where x never occurs, so scopes are now compared over the sections where the symbol occurs. No group was loosened to admit a gloss.",
+ "_history": "First run against the committed annotation (gold frozen in the commit \"second gold set for examples/dense, frozen before any eval run\"): 81 passed, 3 failed. Two failures were gold errors, corrected after the run and said here: \\mathcal{C} had must_not 'cost', which fired on the gloss's own disclaimer '(not the cost matrix C)' (negation is invisible to substring checks); and x's scope failed only because the annotation claimed section 0, where x never occurs, so scopes are now compared over the sections where the symbol occurs. No `must` group was loosened to admit a gloss, but dropping that must_not was a loosening: \\mathcal{C} glossed 'the cost matrix, an affine object' then passed. claude-code@1dd2d38b's review restored the frozen must_not once must/must_not began ignoring negated text (disclaimers such as '(not the cost matrix C)'), so the guard is back exactly as frozen.",
  "min_coverage": 1.0,
  "families": {
   "\\lambda": {"senses": 2, "must": [["inverse temperature"], ["singular value"]]},
@@ -17,7 +17,7 @@
   "P": {"must": [["plan", "coupling"]], "must_not": ["transition matrix"]},
   "L": {"must": [["number", "count"]], "must_not": ["lagrang"]},
   "\\mathcal{L}": {"must": [["lagrang"]], "must_not": ["sweep"]},
-  "\\mathcal{C}": {"must": [["constraint", "affine"]]},
+  "\\mathcal{C}": {"must": [["constraint", "affine"]], "must_not": ["cost"]},
   "C": {"must": [["cost"], ["matrix"]]},
   "c": {"must": [["cost"]]},
   "M": {"must": [["largest", "maximum", "max"]]},

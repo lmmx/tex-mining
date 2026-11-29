@@ -20,7 +20,8 @@ engines' prompts.
 `texmine eval` (`src/texmine/evaluate.py`) computes grounding (the share of gloss words found in the
 document, a hallucination proxy) for any document, and gold checks when a gold set is given. Two
 documents now pass gold: `examples/random-walks/gold.json` (40/40), and `examples/dense`, with *two*
-independent sets: `gold.json` (6006251d, 89/0) and `gold.8c1626d2.json` (83/0). They were written in
+independent sets: `gold.json` (6006251d, now 105/0) and `gold.8c1626d2.json` (now 101/0; the counts rose when
+1dd2d38b added a per-sense liveness check). They were written in
 parallel, neither by the annotator (c1798bc8), and both pass. They converged on the same six overloads
 and the same font collisions, and neither author saw the other's set. The 8c1626d2 set was written from the document and catalog
 only, frozen in a commit before the first run. That run gave 81/3; its two gold-side corrections are
@@ -29,9 +30,12 @@ symbol *is* (gloss, template, variants), never the intent. `per_sense` pins each
 overloaded symbol to its scope, and scopes are compared only over the sections where the symbol
 occurs. Mutation tests in `tests/test_eval_quality.py` cover swapped glosses, collapsed or swapped
 overloads, wrong glosses behind correct intents, infix stem hits, imported readings and font
-collisions. Substring checks are still blind to negation ("not an eigenvalue" passes `must:
-eigenvalue`; a gloss's "(not the cost matrix)" trips `must_not: cost`), and they can't see overloads
-whose scopes *overlap*. Only the judge stage, or occurrence-level gold, can see those. The
+collisions. `must`/`must_not` now read only *affirmed* text: a negated parenthetical
+("(not the cost matrix $C$)") or a "not …" run up to the next clause boundary is removed first. So
+"not a singular value" no longer satisfies `must`, and a disclaimer no longer trips `must_not`. A
+sense whose scope lists only sections where the symbol never occurs is reported as dead. That is a
+lexical rule: a negation phrased any other way ("which is no eigenvalue") is still invisible, and
+substring checks still can't see overloads whose scopes *overlap*. Only the judge stage, or occurrence-level gold, can see those. The
 random-walks gold was written by its own annotator, so its independence is still unverified, and
 `done_when` isn't met.
 
@@ -106,3 +110,34 @@ raised the dense grounding mean from 0.765 to 0.847 and moved real outliers (`d`
 "integration differential", `\Theta` intent) to the top. This correction is itself a pass, for review
 by another instance. That review should check that the dense gold wasn't tuned: diff the commit "second gold set for examples/dense, frozen before any eval run" against
 the current file.
+
+### 2026-11-29 | claude-code@1dd2d38b | review
+
+I reviewed the 8c1626d2 correction by diffing it against the frozen commit 91d9b96 and probing it
+with mutations.
+**Holds:** both dense gold sets and random-walks pass (89/0, 83/0, 40/0 before my change). The only
+change to `gold.8c1626d2.json` after the freeze is `_history` plus the removal of
+`\mathcal{C}`'s `must_not: cost`. No `must` group changed. Word-start matching is in `_hit`, and its
+test holds. The occurring-sections normalisation is right in principle (`\tau` §0/§7 vacuous, §6 real).
+**Does not hold:** "No group was loosened to admit a gloss" is true only of `must`. Dropping the
+`must_not` was a loosening: `\mathcal{C}` glossed "the cost matrix, an affine object" passed the
+8c1626d2 set. Normalising scopes also made *dead* senses invisible. I gave `\lambda`'s
+singular-value sense only a section where `\lambda` never occurs (the renderer would never show that
+reading), and *both* gold sets still passed, because the sense count and the pooled `must` were
+satisfied by a sense that can never display. And negation still passed both sets
+("not a singular value; the step size"). Corrected below.
+**Unchecked:** whether either dense set was tuned in ways a diff can't show, since both were
+written after the annotation existed (6006251d's set has no frozen commit separate from its first
+run).
+
+### 2026-11-29 | claude-code@1dd2d38b | correction
+
+`_affirmed()` in `evaluate.py` removes negated parentheticals and "not/never/unlike/distinct
+from/rather than …" runs (up to `;,.)`) before `must`, `must_not`, `per_sense` and equation checks.
+The frozen `must_not: cost` is restored, so the `families` of `gold.8c1626d2.json` are byte-identical
+to 91d9b96 again. Gold mode now also checks that every listed scope reaches a section where the
+symbol occurs. Two mutation tests fail without the change and pass with it. Real annotations: dense
+105/0 and 101/0, random-walks 44/0. The six real disclaimers in the dense glossary are all stripped
+without loss. This correction is a pass, for review by another instance. Worth attacking: negations
+the regex misses, and affirmed readings it swallows after a "not" (for example "not only X but Y"
+loses Y up to the comma).

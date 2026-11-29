@@ -134,3 +134,34 @@ def test_grounding_stems_inflections_and_hyphens_symmetrically():
     vocab = doc_vocabulary("the outcomes, two densities, the rows, a spectral gap")
     for gloss in ("an outcome", "a density", "a row", "the spectral-gap"):
         assert grounding(gloss, vocab)[0] == 1.0, gloss
+
+
+def _dense_fails(mutate, gold="gold.8c1626d2.json"):
+    src, cat, gl, g = _load_dense(gold)
+    bad = copy.deepcopy(gl)
+    mutate(bad["families"], cat["families"])
+    return evaluate(src, cat, bad, g)["gold"]["failures"]
+
+
+def test_negated_reading_neither_satisfies_must_nor_trips_must_not():
+    def negate(f, _):
+        for x in f["\\lambda"]["senses"]:
+            if "singular" in x["gloss"]:
+                x["gloss"] = "not a singular value; the step size"
+    for name in ("gold.json", "gold.8c1626d2.json"):
+        assert any(x.startswith("\\lambda:") for x in _dense_fails(negate, name)), name
+
+    def affirm_cost(f, _):
+        f["\\mathcal{C}"]["senses"][0]["gloss"] = "the cost matrix, an affine object"
+    assert any("'cost'" in x for x in _dense_fails(affirm_cost))
+    # the committed gloss carries the disclaimer "(not the cost matrix $C$)" and passes (see above)
+
+
+def test_dead_sense_cannot_carry_a_reading():
+    def kill(f, cf):
+        occurs = cf["\\lambda"]["sections"]
+        dead = next(x for x in range(20) if x not in occurs)
+        for x in f["\\lambda"]["senses"]:
+            x["scope"] = [dead] if "singular" in x["gloss"] else sorted(occurs)
+    for name in ("gold.json", "gold.8c1626d2.json"):
+        assert any("never occurs" in x for x in _dense_fails(kill, name)), name

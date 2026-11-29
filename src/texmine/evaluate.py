@@ -78,6 +78,21 @@ def _hit(group: list[str], text: str) -> bool:
     return any(re.search(r"(?<![a-z])" + re.escape(g.lower()), t) for g in group)
 
 
+# a disclaimer names what the symbol is *not*: "(not the cost matrix $C$)", "not an eigenvalue;".
+# Those words are removed before ``must``/``must_not`` read a gloss, so a disclaimer neither trips
+# ``must_not`` nor satisfies ``must``. Only a parenthetical that opens with a negation, or a "not ..."
+# run up to the next clause boundary, is removed; anything affirmed elsewhere is still read.
+_NEGATED = re.compile(
+    r"\((?:not|unlike|distinct from|rather than|as opposed to)\b[^)]*\)"
+    r"|(?<![a-z])(?:not|never|unlike|distinct from|rather than|as opposed to)\b[^;,.)]*",
+    re.I,
+)
+
+
+def _affirmed(text: str) -> str:
+    return _NEGATED.sub(" ", text or "")
+
+
 def evaluate(source: str, cat: dict, gl: dict, gold: dict | None = None) -> dict:
     vocab = doc_vocabulary(source)
     rows = []
@@ -150,6 +165,14 @@ def _gold(cat: dict, gl: dict, gold: dict) -> dict:
         # legitimately name the thing it must not be confused with ("distinct from the energy E")
         identity = " ".join(f"{s.get('gloss', '')} {s.get('template') or ''}" for s in senses)
         identity += " " + " ".join((e.get("variants") or {}).values())
+        identity = _affirmed(identity)
+        # a sense scoped only to sections where the symbol never occurs is dead: it is never shown,
+        # yet it would count toward ``senses`` and carry a reading for ``must``
+        if occurs:
+            for i, s in enumerate(senses):
+                sc = s.get("scope")
+                if isinstance(sc, list):
+                    check(any(x in occurs for x in sc), f"{key}: sense {i} is scoped {sc}, where {key} never occurs")
         for grp in g.get("must", []):
             check(_hit(grp, identity), f"{key}: none of {grp} in its gloss")
         # per-sense checks: the sense covering exactly this scope must say this. Pooled ``must`` and
@@ -160,7 +183,7 @@ def _gold(cat: dict, gl: dict, gold: dict) -> dict:
             if not match:
                 fails.append(f"{key}: no sense scoped {want}")
                 continue
-            text = " ".join(f"{s.get('gloss', '')} {s.get('template') or ''}" for s in match)
+            text = _affirmed(" ".join(f"{s.get('gloss', '')} {s.get('template') or ''}" for s in match))
             for grp in ps.get("must", []):
                 check(_hit(grp, text), f"{key}: the sense scoped {want} has none of {grp} in its gloss")
         for bad in g.get("must_not", []):
@@ -173,7 +196,7 @@ def _gold(cat: dict, gl: dict, gold: dict) -> dict:
         if e is None:
             fails.append(f"{sid}: equation not annotated")
             continue
-        text = f"{e.get('gloss', '')} {e.get('intent', '')}"
+        text = _affirmed(f"{e.get('gloss', '')} {e.get('intent', '')}")
         for grp in g.get("must", []):
             check(_hit(grp, text), f"{sid}: none of {grp} in its gloss")
         for bad in g.get("must_not", []):

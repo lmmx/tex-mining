@@ -12,7 +12,10 @@ Two layers:
    - ``senses``: the number of senses (the overloading test);
    - ``scopes``: which sections each sense covers;
    - ``defined_at``: acceptable definition spans (any-of);
-   - ``must``: per sense, groups of alternatives, each group needing at least one hit;
+   - ``must``: groups of alternatives, each needing at least one hit in what the symbol *is*
+     (gloss, template, variants), never satisfied by the intent alone;
+   - ``per_sense``: ``{scope, must}`` for overloaded symbols: the sense with exactly that scope must
+     hit each group (catches readings swapped between sections);
    - ``must_not``: words that betray a wrong reading, checked against what the symbol *is* (gloss,
      template, variants), not its intent, which may name what it must not be confused with;
    - ``template_slots``: slots the template must use;
@@ -120,14 +123,25 @@ def _gold(cat: dict, gl: dict, gold: dict) -> dict:
         if "defined_at" in g:
             das = {s.get("defined_at") for s in senses}
             check(bool(das & set(g["defined_at"])), f"{key}: defined_at {sorted(map(str, das))} not in {g['defined_at']}")
-        text_all = " ".join(f"{s.get('gloss', '')} {s.get('intent', '')} {s.get('template') or ''}" for s in senses)
-        text_all += " " + " ".join((e.get("variants") or {}).values())
-        for grp in g.get("must", []):
-            check(_hit(grp, text_all), f"{key}: none of {grp} in its annotation")
-        # a wrong reading shows in what the symbol *is* (gloss, template, variant glosses); an intent
-        # may legitimately name the thing it must not be confused with ("distinct from the energy E")
+        # what the symbol *is* lives in its gloss, template and variant glosses. ``must`` and
+        # ``must_not`` are both checked there, not in the intent: a correct intent must not rescue a
+        # wrong gloss ("the circle constant" for a stationary distribution), and an intent may
+        # legitimately name the thing it must not be confused with ("distinct from the energy E")
         identity = " ".join(f"{s.get('gloss', '')} {s.get('template') or ''}" for s in senses)
         identity += " " + " ".join((e.get("variants") or {}).values())
+        for grp in g.get("must", []):
+            check(_hit(grp, identity), f"{key}: none of {grp} in its gloss")
+        # per-sense checks: the sense covering exactly this scope must say this. Pooled ``must`` and
+        # sorted ``scopes`` cannot tell an overloaded symbol whose readings are swapped between sections
+        for ps in g.get("per_sense", []):
+            want = sorted(ps["scope"]) if isinstance(ps.get("scope"), list) else ["all"]
+            match = [s for s in senses if (sorted(s["scope"]) if isinstance(s.get("scope"), list) else ["all"]) == want]
+            if not match:
+                fails.append(f"{key}: no sense scoped {want}")
+                continue
+            text = " ".join(f"{s.get('gloss', '')} {s.get('template') or ''}" for s in match)
+            for grp in ps.get("must", []):
+                check(_hit(grp, text), f"{key}: the sense scoped {want} has none of {grp} in its gloss")
         for bad in g.get("must_not", []):
             check(bad.lower() not in identity.lower(), f"{key}: its gloss says {bad!r} (a wrong reading)")
         for slot in g.get("template_slots", []):

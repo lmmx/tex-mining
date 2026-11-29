@@ -51,3 +51,22 @@ def test_gold_catches_missing_annotation():
     del bad["families"]["\\gamma"]
     rep = evaluate(src, cat, bad, gold)
     assert rep["coverage"] < 1.0 and any("\\gamma" in x for x in rep["gold"]["failures"])
+
+
+def test_gold_catches_senses_swapped_between_sections():
+    src, cat, gl, gold = _load()
+    bad = copy.deepcopy(gl)
+    s = bad["families"]["n"]["senses"]
+    s[0]["scope"], s[1]["scope"] = s[1]["scope"], s[0]["scope"]
+    rep = evaluate(src, cat, bad, gold)
+    assert any(x.startswith("n: the sense scoped") for x in rep["gold"]["failures"])
+
+
+def test_correct_intent_does_not_rescue_a_wrong_gloss():
+    src, cat, gl, gold = _load()
+    for key, wrong in (("\\mathcal{E}", "the error term of the approximation"), ("\\gamma", "a path in the graph")):
+        bad = copy.deepcopy(gl)
+        for s in bad["families"][key]["senses"]:
+            s["gloss"] = wrong  # intent left intact: it still names the right concept
+        rep = evaluate(src, cat, bad, gold)
+        assert any(x.startswith(f"{key}:") for x in rep["gold"]["failures"]), key
